@@ -1,0 +1,304 @@
+{
+  "id": "sistema-alarme",
+  "resumo": "Dispara som e luz quando há movimento. Um botão silencia o som.",
+  "conteudo": {
+    "nome": "Sistema de alarme",
+    "autor": "",
+    "turma": "",
+    "ideia": {
+      "descricao": "Alarme com sensor de presença. O LED acende e o buzzer toca com movimento. Enquanto o botão está pressionado, o som para.",
+      "requisitos": [
+        {
+          "id": "r1",
+          "texto": "Detectar movimento"
+        },
+        {
+          "id": "r2",
+          "texto": "Acender o LED e tocar o buzzer"
+        },
+        {
+          "id": "r3",
+          "texto": "Silenciar o som com o botão pressionado"
+        }
+      ]
+    },
+    "placaId": "arduino-uno",
+    "itens": [
+      {
+        "id": "m1",
+        "ref": "U1",
+        "componenteId": "hc-sr501",
+        "parametros": {}
+      },
+      {
+        "id": "m2",
+        "ref": "SW1",
+        "componenteId": "botao",
+        "parametros": {}
+      },
+      {
+        "id": "m3",
+        "ref": "LED1",
+        "componenteId": "led",
+        "parametros": {
+          "cor": "Vermelho"
+        }
+      },
+      {
+        "id": "m4",
+        "ref": "BZ1",
+        "componenteId": "buzzer",
+        "parametros": {
+          "tipo": "Ativo"
+        }
+      },
+      {
+        "id": "m13",
+        "ref": "R1",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "220 Ω"
+        }
+      },
+      {
+        "id": "m16",
+        "ref": "Q1",
+        "componenteId": "transistor-2n2222",
+        "parametros": {}
+      },
+      {
+        "id": "m17",
+        "ref": "R2",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "1 kΩ"
+        }
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "m7",
+        "de": {
+          "item": "placa",
+          "pino": "5V"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m8",
+        "de": {
+          "item": "m1",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m9",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO8"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "OUT"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m10",
+        "de": {
+          "item": "m2",
+          "pino": "2"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m11",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO7"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m12",
+        "de": {
+          "item": "m3",
+          "pino": "K"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m14",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO4"
+        },
+        "para": {
+          "item": "m13",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m15",
+        "de": {
+          "item": "m13",
+          "pino": "2"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "A"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m18",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO2"
+        },
+        "para": {
+          "item": "m17",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m19",
+        "de": {
+          "item": "m17",
+          "pino": "2"
+        },
+        "para": {
+          "item": "m16",
+          "pino": "B"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m20",
+        "de": {
+          "item": "m16",
+          "pino": "E"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m21",
+        "de": {
+          "item": "m4",
+          "pino": "-"
+        },
+        "para": {
+          "item": "m16",
+          "pino": "C"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m22",
+        "de": {
+          "item": "placa",
+          "pino": "5V"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "+"
+        },
+        "sinal": null,
+        "cor": null
+      }
+    ],
+    "posicoes": {},
+    "materiais": {
+      "ajustes": {},
+      "extras": []
+    },
+    "logica": {
+      "intervaloMs": 2000,
+      "regras": [
+        {
+          "id": "m5",
+          "condicoes": [
+            {
+              "item": "m1",
+              "leitura": "movimento",
+              "op": "sim",
+              "valor": 0
+            }
+          ],
+          "acao": {
+            "item": "m3",
+            "comando": "ligar",
+            "argumento": ""
+          }
+        },
+        {
+          "id": "m6",
+          "condicoes": [
+            {
+              "item": "m1",
+              "leitura": "movimento",
+              "op": "sim",
+              "valor": 0
+            },
+            {
+              "item": "m2",
+              "leitura": "pressionado",
+              "op": "nao",
+              "valor": 0
+            }
+          ],
+          "acao": {
+            "item": "m4",
+            "comando": "tocar",
+            "argumento": ""
+          }
+        }
+      ],
+      "mqtt": null
+    },
+    "codigo": {
+      "didatico": true,
+      "manual": null,
+      "versoes": []
+    }
+  }
+}

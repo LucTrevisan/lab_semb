@@ -1,0 +1,69 @@
+{
+  "id": "bateria-18650",
+  "nome": "Bateria Li-ion 18650",
+  "categoria": "alimentacao",
+  "descricao": "Célula recarregável de 3,7 V nominais: 4,2 V carregada e 3,0 V descarregada.",
+  "prefixo": "BT",
+  "forma": "bateria",
+  "cor": "#2f8f6b",
+  "pinos": [
+    {
+      "id": "+",
+      "nome": "+",
+      "tipo": "alimentacao",
+      "descricao": "Polo positivo",
+      "fornece": {
+        "parametro": "celulas",
+        "valores": {
+          "1 (3,7 V)": 4.2,
+          "2 (7,4 V)": 8.4
+        }
+      }
+    },
+    {
+      "id": "-",
+      "nome": "-",
+      "tipo": "gnd",
+      "descricao": "Polo negativo"
+    }
+  ],
+  "tensao": {
+    "min": 3,
+    "max": 4.2
+  },
+  "corrente": null,
+  "parametros": [
+    {
+      "id": "celulas",
+      "nome": "Células em série",
+      "opcoes": [
+        "1 (3,7 V)",
+        "2 (7,4 V)"
+      ],
+      "padrao": "1 (3,7 V)"
+    }
+  ],
+  "cuidados": [
+    "Curto-circuito causa incêndio. Use suporte, fusível e circuito de proteção.",
+    "Carregue somente com carregador próprio para Li-ion."
+  ],
+  "exemplos": [
+    "Robô móvel",
+    "Sensor remoto"
+  ],
+  "bibliotecas": [],
+  "datasheet": null,
+  "termos": [
+    "bateria",
+    "baterias",
+    "18650"
+  ],
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      77,
+      21,
+      19
+    ]
+  }
+}

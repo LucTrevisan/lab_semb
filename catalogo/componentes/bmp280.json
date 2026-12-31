@@ -1,0 +1,163 @@
+{
+  "id": "bmp280",
+  "nome": "Sensor de pressão BMP280",
+  "categoria": "sensor",
+  "descricao": "Mede pressão atmosférica de 300 a 1100 hPa e temperatura. Permite estimar altitude.",
+  "prefixo": "U",
+  "forma": "modulo",
+  "cor": "#5b3f8c",
+  "pinos": [
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "SCL",
+      "nome": "SCL",
+      "tipo": "i2c",
+      "descricao": "Clock do barramento I2C",
+      "nivel": "vcc",
+      "aberta": true,
+      "maximoV": 3.6
+    },
+    {
+      "id": "SDA",
+      "nome": "SDA",
+      "tipo": "i2c",
+      "descricao": "Dados do barramento I2C",
+      "nivel": "vcc",
+      "aberta": true,
+      "maximoV": 3.6
+    },
+    {
+      "id": "CSB",
+      "nome": "CSB",
+      "tipo": "spi",
+      "descricao": "Seleção do chip em SPI. Em nível alto, usa I2C",
+      "maximoV": 3.6
+    },
+    {
+      "id": "SDO",
+      "nome": "SDO",
+      "tipo": "spi",
+      "descricao": "Define o endereço I2C: 0x76 em GND, 0x77 em VCC",
+      "maximoV": 3.6
+    }
+  ],
+  "tensao": {
+    "min": 1.71,
+    "max": 3.6,
+    "nota": "Faixa do chip. Módulos sem regulador não aceitam 5 V."
+  },
+  "corrente": {
+    "tipicaMa": 0.003,
+    "maximaMa": 1.2
+  },
+  "parametros": [],
+  "cuidados": [
+    "Ligue em 3,3 V, inclusive os sinais I2C."
+  ],
+  "exemplos": [
+    "Estação meteorológica",
+    "Altímetro"
+  ],
+  "bibliotecas": [
+    "Adafruit BMP280 Library"
+  ],
+  "datasheet": {
+    "titulo": "BMP280",
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf"
+  },
+  "termos": [
+    "bmp280",
+    "bmp 280"
+  ],
+  "termosGenericos": [
+    "pressao",
+    "pressao atmosferica",
+    "barometro"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "SDA",
+        "de": [
+          "SDA"
+        ],
+        "uso": "sda"
+      },
+      {
+        "id": "SCL",
+        "de": [
+          "SCL"
+        ],
+        "uso": "scl"
+      }
+    ],
+    "montagem": [
+      {
+        "de": "CSB",
+        "para": "logica"
+      },
+      {
+        "de": "SDO",
+        "para": "gnd"
+      }
+    ],
+    "inclui": [
+      "<Adafruit_BMP280.h>"
+    ],
+    "globais": [
+      "Adafruit_BMP280 [[v]]_sensor;",
+      "bool [[v]]_pronto = false;"
+    ],
+    "setup": [
+      "//~ Endereço 0x76 com SDO no GND. Com SDO em 3,3 V, use 0x77.",
+      "[[v]]_pronto = [[v]]_sensor.begin(0x76);"
+    ],
+    "ler": [
+      "if ([[v]]_pronto) {",
+      "  [[v]]_temperatura = [[v]]_sensor.readTemperature();",
+      "  [[v]]_pressao = [[v]]_sensor.readPressure() / 100.0;",
+      "}"
+    ],
+    "ok": "[[v]]_pronto",
+    "leituras": [
+      {
+        "id": "temperatura",
+        "nome": "Temperatura",
+        "tipo": "numero",
+        "unidade": "°C",
+        "casas": 1
+      },
+      {
+        "id": "pressao",
+        "nome": "Pressão",
+        "tipo": "numero",
+        "unidade": "hPa",
+        "casas": 1
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      15.5,
+      3,
+      11.5
+    ]
+  },
+  "enderecoI2c": {
+    "pino": "SDO",
+    "baixo": "0x76",
+    "alto": "0x77"
+  }
+}

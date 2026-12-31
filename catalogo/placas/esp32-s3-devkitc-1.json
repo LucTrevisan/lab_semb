@@ -1,0 +1,844 @@
+{
+  "id": "esp32-s3-devkitc-1",
+  "nome": "ESP32-S3 DevKitC-1",
+  "resumo": "Placa com muitos GPIOs, USB nativo e dois núcleos. Indicada para displays, câmera e aplicações de IA embarcada.",
+  "mcu": {
+    "modelo": "ESP32-S3 (módulo ESP32-S3-WROOM-1)",
+    "nucleo": "Xtensa LX7, 2 núcleos, 32 bits",
+    "clockMHz": 240,
+    "flash": "8 MB (varia com o módulo)",
+    "ram": "512 KB, com PSRAM opcional"
+  },
+  "semFio": [
+    "Wi-Fi 2,4 GHz",
+    "Bluetooth 5 (BLE)"
+  ],
+  "usb": "Duas portas: UART e USB nativo",
+  "dimensoesMm": {
+    "largura": 25.5,
+    "comprimento": 63
+  },
+  "tensaoLogica": 3.3,
+  "toleraEntrada5V": false,
+  "prefixoGpio": "GPIO",
+  "correnteGpio": {
+    "maximaMa": 40,
+    "nota": "Limite do datasheet para fornecer corrente (28 mA para drenar). Em projeto, fique em até 20 mA e use transistor para cargas maiores.",
+    "recomendadaMa": 20,
+    "totalMa": null
+  },
+  "alimentacao": [
+    {
+      "pino": "USB",
+      "faixa": "5 V",
+      "nota": "Qualquer uma das duas portas alimenta a placa."
+    },
+    {
+      "pino": "5V",
+      "faixa": "5 V",
+      "nota": "Passa pelo regulador da placa. Não use junto com o cabo USB."
+    },
+    {
+      "pino": "3V3",
+      "faixa": "3,3 V",
+      "nota": "Saída do regulador para sensores. Não aplique mais que 3,6 V."
+    }
+  ],
+  "remapeavel": [
+    "pwm",
+    "i2c",
+    "spi",
+    "uart"
+  ],
+  "ladoUsb": "base",
+  "cor": "#1b2024",
+  "fqbn": "esp32:esp32:esp32s3",
+  "limitacoes": [
+    "Os GPIOs não toleram 5 V.",
+    "GPIO0, 3, 45 e 46 definem o modo de inicialização.",
+    "GPIO35, 36 e 37 ficam indisponíveis em módulos com PSRAM octal.",
+    "Não tem Bluetooth clássico nem DAC.",
+    "O LED RGB da placa usa GPIO48 na versão 1.0 e GPIO38 na versão 1.1."
+  ],
+  "datasheet": {
+    "titulo": "ESP32-S3 Series Datasheet",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+  },
+  "documentacao": {
+    "titulo": "Guia da ESP32-S3-DevKitC-1",
+    "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html"
+  },
+  "pinos": [
+    {
+      "id": "3V3_1",
+      "rotulo": "3V3",
+      "tipo": "alimentacao",
+      "tensao": "3,3 V",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq",
+      "limiteMa": 300
+    },
+    {
+      "id": "3V3_2",
+      "rotulo": "3V3",
+      "tipo": "alimentacao",
+      "tensao": "3,3 V",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq",
+      "limiteMa": 300
+    },
+    {
+      "id": "RST",
+      "rotulo": "RST",
+      "tipo": "controle",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Em nível baixo, reinicia a placa."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO4",
+      "rotulo": "4",
+      "tipo": "gpio",
+      "gpio": 4,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH3"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T4"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO5",
+      "rotulo": "5",
+      "tipo": "gpio",
+      "gpio": 5,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH4"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T5"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO6",
+      "rotulo": "6",
+      "tipo": "gpio",
+      "gpio": 6,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH5"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T6"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO7",
+      "rotulo": "7",
+      "tipo": "gpio",
+      "gpio": 7,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH6"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T7"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO15",
+      "rotulo": "15",
+      "tipo": "gpio",
+      "gpio": 15,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH4"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO16",
+      "rotulo": "16",
+      "tipo": "gpio",
+      "gpio": 16,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH5"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO17",
+      "rotulo": "17",
+      "tipo": "gpio",
+      "gpio": 17,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH6"
+        },
+        {
+          "tipo": "uart",
+          "nome": "TX1"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO18",
+      "rotulo": "18",
+      "tipo": "gpio",
+      "gpio": 18,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH7"
+        },
+        {
+          "tipo": "uart",
+          "nome": "RX1"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO8",
+      "rotulo": "8",
+      "tipo": "gpio",
+      "gpio": 8,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "i2c",
+          "nome": "SDA"
+        },
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH7"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T8"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO3",
+      "rotulo": "3",
+      "tipo": "gpio",
+      "gpio": 3,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH2"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T3"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Pino de inicialização: seleciona a fonte do JTAG."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO46",
+      "rotulo": "46",
+      "tipo": "gpio",
+      "gpio": 46,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Pino de inicialização: mantenha em nível baixo ou sem ligação ao ligar."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO9",
+      "rotulo": "9",
+      "tipo": "gpio",
+      "gpio": 9,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "i2c",
+          "nome": "SCL"
+        },
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH8"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T9"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO10",
+      "rotulo": "10",
+      "tipo": "gpio",
+      "gpio": 10,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "spi",
+          "nome": "SS"
+        },
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH9"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T10"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO11",
+      "rotulo": "11",
+      "tipo": "gpio",
+      "gpio": 11,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "spi",
+          "nome": "MOSI"
+        },
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH0"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T11"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO12",
+      "rotulo": "12",
+      "tipo": "gpio",
+      "gpio": 12,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "spi",
+          "nome": "SCK"
+        },
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH1"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T12"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO13",
+      "rotulo": "13",
+      "tipo": "gpio",
+      "gpio": 13,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "spi",
+          "nome": "MISO"
+        },
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH2"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T13"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO14",
+      "rotulo": "14",
+      "tipo": "gpio",
+      "gpio": 14,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH3"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T14"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "5V",
+      "rotulo": "5V",
+      "tipo": "alimentacao",
+      "tensao": "5 V",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq",
+      "limiteMa": 400
+    },
+    {
+      "id": "GND1",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GND2",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO43",
+      "rotulo": "TX",
+      "tipo": "gpio",
+      "gpio": 43,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "uart",
+          "nome": "TX0"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Usado pela gravação e pelo monitor serial na porta UART."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO44",
+      "rotulo": "RX",
+      "tipo": "gpio",
+      "gpio": 44,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "uart",
+          "nome": "RX0"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Usado pela gravação e pelo monitor serial na porta UART."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO1",
+      "rotulo": "1",
+      "tipo": "gpio",
+      "gpio": 1,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH0"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T1"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO2",
+      "rotulo": "2",
+      "tipo": "gpio",
+      "gpio": 2,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH1"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T2"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO42",
+      "rotulo": "42",
+      "tipo": "gpio",
+      "gpio": 42,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "jtag",
+          "nome": "MTMS"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO41",
+      "rotulo": "41",
+      "tipo": "gpio",
+      "gpio": 41,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "jtag",
+          "nome": "MTDI"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO40",
+      "rotulo": "40",
+      "tipo": "gpio",
+      "gpio": 40,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "jtag",
+          "nome": "MTDO"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO39",
+      "rotulo": "39",
+      "tipo": "gpio",
+      "gpio": 39,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "jtag",
+          "nome": "MTCK"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO38",
+      "rotulo": "38",
+      "tipo": "gpio",
+      "gpio": 38,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Aciona o LED RGB na versão 1.1 da placa."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO37",
+      "rotulo": "37",
+      "tipo": "gpio",
+      "gpio": 37,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Ocupado pela memória nos módulos com PSRAM octal (final R8). Nesse caso, não use."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO36",
+      "rotulo": "36",
+      "tipo": "gpio",
+      "gpio": 36,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Ocupado pela memória nos módulos com PSRAM octal (final R8). Nesse caso, não use."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO35",
+      "rotulo": "35",
+      "tipo": "gpio",
+      "gpio": 35,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Ocupado pela memória nos módulos com PSRAM octal (final R8). Nesse caso, não use."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO0",
+      "rotulo": "0",
+      "tipo": "gpio",
+      "gpio": 0,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Pino de inicialização ligado ao botão BOOT: em nível baixo ao ligar, entra em modo de gravação."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO45",
+      "rotulo": "45",
+      "tipo": "gpio",
+      "gpio": 45,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Pino de inicialização: define a tensão da memória flash. Não force nível alto ao ligar."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO48",
+      "rotulo": "48",
+      "tipo": "gpio",
+      "gpio": 48,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Aciona o LED RGB na versão 1.0 da placa."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO47",
+      "rotulo": "47",
+      "tipo": "gpio",
+      "gpio": 47,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO21",
+      "rotulo": "21",
+      "tipo": "gpio",
+      "gpio": 21,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO20",
+      "rotulo": "20",
+      "tipo": "gpio",
+      "gpio": 20,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "usb",
+          "nome": "D+"
+        },
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH9"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Linha D+ do USB nativo. Usar como GPIO desativa essa porta."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO19",
+      "rotulo": "19",
+      "tipo": "gpio",
+      "gpio": 19,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "usb",
+          "nome": "D-"
+        },
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH8"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Linha D− do USB nativo. Usar como GPIO desativa essa porta."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GND3",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GND4",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    }
+  ],
+  "termos": [
+    "esp32-s3",
+    "esp32 s3"
+  ],
+  "entreFileiras": 9
+}

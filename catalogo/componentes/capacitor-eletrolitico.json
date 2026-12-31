@@ -1,0 +1,62 @@
+{
+  "id": "capacitor-eletrolitico",
+  "nome": "Capacitor eletrolítico",
+  "categoria": "passivo",
+  "descricao": "Armazena energia e estabiliza a alimentação de motores e módulos.",
+  "prefixo": "C",
+  "forma": "capacitor-eletrolitico",
+  "cor": "#27436b",
+  "pinos": [
+    {
+      "id": "+",
+      "nome": "+",
+      "tipo": "passivo",
+      "descricao": "Positivo, terminal mais longo"
+    },
+    {
+      "id": "-",
+      "nome": "-",
+      "tipo": "passivo",
+      "descricao": "Negativo, lado da faixa"
+    }
+  ],
+  "tensao": {
+    "min": 0,
+    "max": 25,
+    "nota": "Conforme o valor impresso no corpo."
+  },
+  "corrente": null,
+  "parametros": [
+    {
+      "id": "valor",
+      "nome": "Capacitância",
+      "opcoes": [
+        "10 µF",
+        "47 µF",
+        "100 µF",
+        "470 µF",
+        "1000 µF"
+      ],
+      "padrao": "100 µF"
+    }
+  ],
+  "cuidados": [
+    "Tem polaridade: invertido, pode estourar.",
+    "Escolha tensão nominal bem acima da tensão do circuito."
+  ],
+  "exemplos": [
+    "Estabilização de fonte",
+    "Reserva de energia para servo"
+  ],
+  "bibliotecas": [],
+  "datasheet": null,
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      8,
+      8,
+      12
+    ],
+    "passo": 2
+  }
+}

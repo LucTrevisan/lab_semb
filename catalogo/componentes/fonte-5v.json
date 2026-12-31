@@ -1,0 +1,65 @@
+{
+  "id": "fonte-5v",
+  "nome": "Fonte de 5 V",
+  "categoria": "alimentacao",
+  "descricao": "Fonte chaveada para circuitos com motores, relés ou muitos LEDs.",
+  "prefixo": "PS",
+  "forma": "fonte",
+  "cor": "#2b3135",
+  "pinos": [
+    {
+      "id": "V+",
+      "nome": "V+",
+      "tipo": "alimentacao",
+      "descricao": "Saída de 5 V",
+      "fornece": 5
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    }
+  ],
+  "tensao": {
+    "min": 5,
+    "max": 5
+  },
+  "corrente": null,
+  "parametros": [
+    {
+      "id": "corrente",
+      "nome": "Corrente",
+      "opcoes": [
+        "1 A",
+        "2 A",
+        "3 A",
+        "5 A"
+      ],
+      "padrao": "2 A"
+    }
+  ],
+  "cuidados": [
+    "Una o GND da fonte ao GND da placa.",
+    "Confira a polaridade do conector com multímetro."
+  ],
+  "exemplos": [
+    "Alimentar servos",
+    "Alimentar fita de LED"
+  ],
+  "bibliotecas": [],
+  "datasheet": null,
+  "termos": [
+    "fonte de 5 v",
+    "fonte 5v",
+    "fonte externa"
+  ],
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      45,
+      30,
+      28
+    ]
+  }
+}

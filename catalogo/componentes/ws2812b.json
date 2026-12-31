@@ -1,0 +1,148 @@
+{
+  "id": "ws2812b",
+  "nome": "Fita de LED endereçável WS2812B",
+  "categoria": "atuador",
+  "descricao": "LEDs RGB controlados individualmente por um único fio de dados.",
+  "prefixo": "LED",
+  "forma": "fita-led",
+  "cor": "#f4f6f7",
+  "pinos": [
+    {
+      "id": "5V",
+      "nome": "5V",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "DIN",
+      "nome": "DIN",
+      "tipo": "digital",
+      "descricao": "Entrada de dados",
+      "altoMinimo": 0.7
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    }
+  ],
+  "tensao": {
+    "min": 3.7,
+    "max": 5.3
+  },
+  "corrente": {
+    "maximaMa": 60,
+    "nota": "Por LED, em branco com brilho máximo.",
+    "multiplicar": "quantidade"
+  },
+  "parametros": [
+    {
+      "id": "quantidade",
+      "nome": "LEDs",
+      "opcoes": [
+        "8",
+        "16",
+        "30",
+        "60"
+      ],
+      "padrao": "8"
+    }
+  ],
+  "cuidados": [
+    "Use fonte externa acima de poucos LEDs e una os GNDs.",
+    "Com lógica de 3,3 V e fita em 5 V, use conversor de nível em DIN.",
+    "Coloque capacitor de 1000 µF na alimentação e resistor de 330 Ω em DIN."
+  ],
+  "exemplos": [
+    "Painel luminoso",
+    "Indicador de nível"
+  ],
+  "bibliotecas": [
+    "Adafruit NeoPixel"
+  ],
+  "datasheet": {
+    "titulo": "WS2812B",
+    "url": "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf"
+  },
+  "termos": [
+    "ws2812b",
+    "ws2812",
+    "neopixel",
+    "fita de led",
+    "fita led"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "DIN",
+        "de": [
+          "DIN"
+        ],
+        "uso": "saida",
+        "serie": "330 Ω"
+      }
+    ],
+    "montagem": [
+      {
+        "de": "5V",
+        "para": "fonte"
+      }
+    ],
+    "inclui": [
+      "<Adafruit_NeoPixel.h>"
+    ],
+    "globais": [
+      "Adafruit_NeoPixel [[v]]_fita([[param.quantidade]], [[PINO.DIN]], NEO_GRB + NEO_KHZ800);"
+    ],
+    "setup": [
+      "[[v]]_fita.begin();",
+      "//~ Brilho de 0 a 255. Valores altos pedem fonte externa.",
+      "[[v]]_fita.setBrightness(50);",
+      "[[v]]_fita.show();"
+    ],
+    "comandos": [
+      {
+        "id": "cor",
+        "nome": "Acender em cor",
+        "argumento": {
+          "tipo": "opcao",
+          "nome": "Cor",
+          "padrao": "verde",
+          "opcoes": {
+            "vermelho": "255, 0, 0",
+            "verde": "0, 255, 0",
+            "azul": "0, 0, 255",
+            "amarelo": "255, 255, 0",
+            "roxo": "255, 0, 255",
+            "ciano": "0, 255, 255",
+            "branco": "255, 255, 255"
+          }
+        },
+        "codigo": [
+          "[[v]]_fita.fill([[v]]_fita.Color([[ARG]]));",
+          "[[v]]_fita.show();"
+        ]
+      },
+      {
+        "id": "desligar",
+        "nome": "Desligar",
+        "codigo": [
+          "[[v]]_fita.clear();",
+          "[[v]]_fita.show();"
+        ]
+      }
+    ],
+    "repouso": {
+      "comando": "desligar"
+    }
+  },
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      133,
+      10,
+      2
+    ]
+  }
+}

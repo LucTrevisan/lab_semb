@@ -1,0 +1,266 @@
+{
+  "id": "controle-iluminacao",
+  "resumo": "Acende uma fita de LED quando o ambiente escurece.",
+  "conteudo": {
+    "nome": "Controle de iluminação",
+    "autor": "",
+    "turma": "",
+    "ideia": {
+      "descricao": "Luminária automática. O LDR mede a luz e a fita acende em branco abaixo de 30 %. O botão acende a fita a qualquer momento.",
+      "requisitos": [
+        {
+          "id": "r1",
+          "texto": "Medir a luminosidade"
+        },
+        {
+          "id": "r2",
+          "texto": "Acender a fita no escuro"
+        },
+        {
+          "id": "r3",
+          "texto": "Acender a fita com o botão pressionado"
+        }
+      ]
+    },
+    "placaId": "arduino-nano",
+    "itens": [
+      {
+        "id": "m1",
+        "ref": "PS1",
+        "componenteId": "fonte-5v",
+        "parametros": {
+          "corrente": "2 A"
+        }
+      },
+      {
+        "id": "m2",
+        "ref": "R1",
+        "componenteId": "ldr",
+        "parametros": {}
+      },
+      {
+        "id": "m3",
+        "ref": "SW1",
+        "componenteId": "botao",
+        "parametros": {}
+      },
+      {
+        "id": "m4",
+        "ref": "LED1",
+        "componenteId": "ws2812b",
+        "parametros": {
+          "quantidade": "8"
+        }
+      },
+      {
+        "id": "m9",
+        "ref": "R2",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "10 kΩ"
+        }
+      },
+      {
+        "id": "m17",
+        "ref": "R3",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "330 Ω"
+        }
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "m7",
+        "de": {
+          "item": "m1",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m8",
+        "de": {
+          "item": "m2",
+          "pino": "1"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "5V"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m10",
+        "de": {
+          "item": "m2",
+          "pino": "2"
+        },
+        "para": {
+          "item": "m9",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m11",
+        "de": {
+          "item": "m9",
+          "pino": "2"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m12",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO14"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "2"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m13",
+        "de": {
+          "item": "m3",
+          "pino": "2"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m14",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO8"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m15",
+        "de": {
+          "item": "m4",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m16",
+        "de": {
+          "item": "m4",
+          "pino": "5V"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "V+"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m18",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO7"
+        },
+        "para": {
+          "item": "m17",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m19",
+        "de": {
+          "item": "m17",
+          "pino": "2"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "DIN"
+        },
+        "sinal": null,
+        "cor": null
+      }
+    ],
+    "posicoes": {},
+    "materiais": {
+      "ajustes": {},
+      "extras": []
+    },
+    "logica": {
+      "intervaloMs": 500,
+      "regras": [
+        {
+          "id": "m5",
+          "condicoes": [
+            {
+              "item": "m3",
+              "leitura": "pressionado",
+              "op": "sim",
+              "valor": 0
+            }
+          ],
+          "acao": {
+            "item": "m4",
+            "comando": "cor",
+            "argumento": "branco"
+          }
+        },
+        {
+          "id": "m6",
+          "condicoes": [
+            {
+              "item": "m2",
+              "leitura": "luz",
+              "op": "menor",
+              "valor": 30
+            }
+          ],
+          "acao": {
+            "item": "m4",
+            "comando": "cor",
+            "argumento": "branco"
+          }
+        }
+      ],
+      "mqtt": null
+    },
+    "codigo": {
+      "didatico": true,
+      "manual": null,
+      "versoes": []
+    }
+  }
+}

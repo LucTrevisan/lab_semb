@@ -1,0 +1,101 @@
+{
+  "id": "nrf24l01",
+  "nome": "Rádio 2,4 GHz nRF24L01+",
+  "categoria": "comunicacao",
+  "descricao": "Comunicação ponto a ponto entre placas, sem depender de Wi-Fi.",
+  "prefixo": "U",
+  "forma": "modulo",
+  "cor": "#22272a",
+  "pinos": [
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação de 3,3 V"
+    },
+    {
+      "id": "CE",
+      "nome": "CE",
+      "tipo": "digital",
+      "descricao": "Ativa transmissão ou recepção",
+      "maximoV": 5.25
+    },
+    {
+      "id": "CSN",
+      "nome": "CSN",
+      "tipo": "spi",
+      "descricao": "Seleção do chip",
+      "maximoV": 5.25
+    },
+    {
+      "id": "SCK",
+      "nome": "SCK",
+      "tipo": "spi",
+      "descricao": "Clock",
+      "maximoV": 5.25
+    },
+    {
+      "id": "MOSI",
+      "nome": "MOSI",
+      "tipo": "spi",
+      "descricao": "Dados para o módulo",
+      "maximoV": 5.25
+    },
+    {
+      "id": "MISO",
+      "nome": "MISO",
+      "tipo": "spi",
+      "descricao": "Dados do módulo",
+      "nivel": 3.3
+    },
+    {
+      "id": "IRQ",
+      "nome": "IRQ",
+      "tipo": "digital",
+      "descricao": "Interrupção, opcional",
+      "nivel": 3.3
+    }
+  ],
+  "tensao": {
+    "min": 1.9,
+    "max": 3.6
+  },
+  "corrente": {
+    "tipicaMa": 12,
+    "maximaMa": 14
+  },
+  "parametros": [],
+  "cuidados": [
+    "Alimentar com 5 V queima o módulo.",
+    "Coloque capacitor de 10 µF entre VCC e GND."
+  ],
+  "exemplos": [
+    "Controle remoto",
+    "Rede de sensores"
+  ],
+  "bibliotecas": [
+    "RF24"
+  ],
+  "datasheet": {
+    "titulo": "nRF24L01+",
+    "url": "https://cdn.sparkfun.com/assets/3/d/8/5/1/nRF24L01P_Product_Specification_1_0.pdf"
+  },
+  "termos": [
+    "nrf24l01",
+    "nrf24"
+  ],
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      15,
+      29,
+      4
+    ]
+  }
+}

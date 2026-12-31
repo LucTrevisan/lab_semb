@@ -1,0 +1,386 @@
+{
+  "id": "robo-seguidor-linha",
+  "resumo": "Segue uma linha preta com dois sensores de reflexão e dois motores.",
+  "conteudo": {
+    "nome": "Robô seguidor de linha",
+    "autor": "",
+    "turma": "",
+    "ideia": {
+      "descricao": "Robô com dois sensores voltados para o chão, um de cada lado do centro. Quando um deles perde a linha, o robô corrige a direção.",
+      "requisitos": [
+        {
+          "id": "r1",
+          "texto": "Avançar com os dois sensores sobre a linha"
+        },
+        {
+          "id": "r2",
+          "texto": "Corrigir para o lado do sensor que ainda vê a linha"
+        },
+        {
+          "id": "r3",
+          "texto": "Parar quando a linha acabar"
+        }
+      ]
+    },
+    "placaId": "arduino-uno",
+    "itens": [
+      {
+        "id": "m1",
+        "ref": "BT1",
+        "componenteId": "bateria-18650",
+        "parametros": {
+          "celulas": "2 (7,4 V)"
+        }
+      },
+      {
+        "id": "m2",
+        "ref": "U1",
+        "componenteId": "tcrt5000",
+        "parametros": {}
+      },
+      {
+        "id": "m3",
+        "ref": "U2",
+        "componenteId": "tcrt5000",
+        "parametros": {}
+      },
+      {
+        "id": "m4",
+        "ref": "U3",
+        "componenteId": "l298n",
+        "parametros": {}
+      },
+      {
+        "id": "m5",
+        "ref": "M1",
+        "componenteId": "motor-dc-tt",
+        "parametros": {}
+      },
+      {
+        "id": "m6",
+        "ref": "M2",
+        "componenteId": "motor-dc-tt",
+        "parametros": {}
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "m10",
+        "de": {
+          "item": "m1",
+          "pino": "-"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m11",
+        "de": {
+          "item": "placa",
+          "pino": "5V"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m12",
+        "de": {
+          "item": "m2",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m13",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO8"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "DO"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m14",
+        "de": {
+          "item": "placa",
+          "pino": "5V"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m15",
+        "de": {
+          "item": "m3",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m16",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO7"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "DO"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m17",
+        "de": {
+          "item": "m4",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m18",
+        "de": {
+          "item": "m4",
+          "pino": "12V"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "+"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m19",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO9"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "ENA"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m20",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO4"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "IN1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m21",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO2"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "IN2"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m22",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO6"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "IN3"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m23",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO5"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "IN4"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m24",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO3"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "ENB"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m25",
+        "de": {
+          "item": "m4",
+          "pino": "OUT1"
+        },
+        "para": {
+          "item": "m5",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m26",
+        "de": {
+          "item": "m4",
+          "pino": "OUT2"
+        },
+        "para": {
+          "item": "m5",
+          "pino": "2"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m27",
+        "de": {
+          "item": "m4",
+          "pino": "OUT3"
+        },
+        "para": {
+          "item": "m6",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m28",
+        "de": {
+          "item": "m4",
+          "pino": "OUT4"
+        },
+        "para": {
+          "item": "m6",
+          "pino": "2"
+        },
+        "sinal": null,
+        "cor": null
+      }
+    ],
+    "posicoes": {},
+    "materiais": {
+      "ajustes": {},
+      "extras": []
+    },
+    "logica": {
+      "intervaloMs": 500,
+      "regras": [
+        {
+          "id": "m7",
+          "condicoes": [
+            {
+              "item": "m2",
+              "leitura": "linha",
+              "op": "sim",
+              "valor": 0
+            },
+            {
+              "item": "m3",
+              "leitura": "linha",
+              "op": "sim",
+              "valor": 0
+            }
+          ],
+          "acao": {
+            "item": "m4",
+            "comando": "frente",
+            "argumento": "150"
+          }
+        },
+        {
+          "id": "m8",
+          "condicoes": [
+            {
+              "item": "m2",
+              "leitura": "linha",
+              "op": "sim",
+              "valor": 0
+            }
+          ],
+          "acao": {
+            "item": "m4",
+            "comando": "esquerda",
+            "argumento": "150"
+          }
+        },
+        {
+          "id": "m9",
+          "condicoes": [
+            {
+              "item": "m3",
+              "leitura": "linha",
+              "op": "sim",
+              "valor": 0
+            }
+          ],
+          "acao": {
+            "item": "m4",
+            "comando": "direita",
+            "argumento": "150"
+          }
+        }
+      ],
+      "mqtt": null
+    },
+    "codigo": {
+      "didatico": true,
+      "manual": null,
+      "versoes": []
+    }
+  }
+}

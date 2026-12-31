@@ -1,0 +1,158 @@
+{
+  "id": "ina219",
+  "nome": "Medidor de corrente e tensão INA219",
+  "categoria": "sensor",
+  "descricao": "Mede tensão de 0 a 26 V e corrente contínua de até ±3,2 A, por I2C.",
+  "prefixo": "U",
+  "forma": "modulo",
+  "cor": "#3b4fa0",
+  "pinos": [
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "SCL",
+      "nome": "SCL",
+      "tipo": "i2c",
+      "descricao": "Clock do barramento I2C",
+      "nivel": "vcc",
+      "aberta": true
+    },
+    {
+      "id": "SDA",
+      "nome": "SDA",
+      "tipo": "i2c",
+      "descricao": "Dados do barramento I2C",
+      "nivel": "vcc",
+      "aberta": true
+    },
+    {
+      "id": "VIN+",
+      "nome": "VIN+",
+      "tipo": "potencia",
+      "descricao": "Lado da fonte"
+    },
+    {
+      "id": "VIN-",
+      "nome": "VIN-",
+      "tipo": "potencia",
+      "descricao": "Lado da carga"
+    }
+  ],
+  "tensao": {
+    "min": 3,
+    "max": 5.5
+  },
+  "corrente": {
+    "tipicaMa": 0.7,
+    "maximaMa": 1
+  },
+  "parametros": [],
+  "cuidados": [
+    "Somente corrente contínua. Nunca ligue à rede elétrica.",
+    "O medidor fica em série com a carga."
+  ],
+  "exemplos": [
+    "Monitoramento de energia em corrente contínua",
+    "Consumo de bateria"
+  ],
+  "bibliotecas": [
+    "Adafruit INA219"
+  ],
+  "datasheet": {
+    "titulo": "INA219",
+    "url": "https://www.ti.com/lit/ds/symlink/ina219.pdf"
+  },
+  "termos": [
+    "ina219",
+    "ina 219"
+  ],
+  "termosGenericos": [
+    "consumo de energia",
+    "monitoramento de energia"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "SDA",
+        "de": [
+          "SDA"
+        ],
+        "uso": "sda"
+      },
+      {
+        "id": "SCL",
+        "de": [
+          "SCL"
+        ],
+        "uso": "scl"
+      }
+    ],
+    "inclui": [
+      "<Adafruit_INA219.h>"
+    ],
+    "globais": [
+      "Adafruit_INA219 [[v]]_sensor;",
+      "bool [[v]]_pronto = false;"
+    ],
+    "setup": [
+      "[[v]]_pronto = [[v]]_sensor.begin();"
+    ],
+    "ler": [
+      "if ([[v]]_pronto) {",
+      "  [[v]]_tensao = [[v]]_sensor.getBusVoltage_V();",
+      "  [[v]]_corrente = [[v]]_sensor.getCurrent_mA();",
+      "  [[v]]_potencia = [[v]]_sensor.getPower_mW();",
+      "}"
+    ],
+    "ok": "[[v]]_pronto",
+    "leituras": [
+      {
+        "id": "tensao",
+        "nome": "Tensão",
+        "tipo": "numero",
+        "unidade": "V",
+        "casas": 2
+      },
+      {
+        "id": "corrente",
+        "nome": "Corrente",
+        "tipo": "numero",
+        "unidade": "mA",
+        "casas": 1
+      },
+      {
+        "id": "potencia",
+        "nome": "Potência",
+        "tipo": "numero",
+        "unidade": "mW",
+        "casas": 0
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      25.5,
+      4,
+      22
+    ]
+  },
+  "enderecoI2c": "0x40",
+  "conduz": [
+    {
+      "a": "VIN+",
+      "b": "VIN-",
+      "modo": "sempre"
+    }
+  ]
+}

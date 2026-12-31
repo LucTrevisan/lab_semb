@@ -1,0 +1,112 @@
+{
+  "id": "ds18b20",
+  "nome": "Sensor de temperatura DS18B20",
+  "categoria": "sensor",
+  "descricao": "Termômetro digital de −55 a 125 °C no barramento 1-Wire. Vários sensores podem dividir o mesmo pino.",
+  "prefixo": "U",
+  "forma": "to92",
+  "cor": "#2a2e31",
+  "pinos": [
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "DQ",
+      "nome": "DQ",
+      "tipo": "digital",
+      "descricao": "Dados 1-Wire, com pull-up",
+      "aberta": true
+    },
+    {
+      "id": "VDD",
+      "nome": "VDD",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    }
+  ],
+  "tensao": {
+    "min": 3,
+    "max": 5.5
+  },
+  "corrente": {
+    "tipicaMa": 1,
+    "maximaMa": 1.5,
+    "nota": "Durante a conversão."
+  },
+  "parametros": [],
+  "cuidados": [
+    "Precisa de resistor de 4,7 kΩ entre DQ e VDD.",
+    "Inverter VDD e GND aquece o sensor rapidamente."
+  ],
+  "exemplos": [
+    "Temperatura de líquidos, na versão à prova de água",
+    "Vários pontos de medição em um só fio"
+  ],
+  "bibliotecas": [
+    "OneWire",
+    "DallasTemperature"
+  ],
+  "datasheet": {
+    "titulo": "DS18B20",
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf"
+  },
+  "termos": [
+    "ds18b20"
+  ],
+  "termosGenericos": [
+    "temperatura da agua",
+    "sonda de temperatura"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "DQ",
+        "de": [
+          "DQ"
+        ],
+        "uso": "entrada",
+        "pullup": "4,7 kΩ"
+      }
+    ],
+    "inclui": [
+      "<OneWire.h>",
+      "<DallasTemperature.h>"
+    ],
+    "globais": [
+      "OneWire [[v]]_barramento([[PINO.DQ]]);",
+      "DallasTemperature [[v]]_sensor(&[[v]]_barramento);"
+    ],
+    "setup": [
+      "[[v]]_sensor.begin();",
+      "//~ 10 bits: passos de 0,25 °C e conversão em cerca de 0,2 s.",
+      "[[v]]_sensor.setResolution(10);"
+    ],
+    "minimoMs": 1000,
+    "ler": [
+      "[[v]]_sensor.requestTemperatures();",
+      "float lida = [[v]]_sensor.getTempCByIndex(0);",
+      "if (lida != DEVICE_DISCONNECTED_C) [[v]]_temperatura = lida;"
+    ],
+    "ok": "lida != DEVICE_DISCONNECTED_C",
+    "leituras": [
+      {
+        "id": "temperatura",
+        "nome": "Temperatura",
+        "tipo": "numero",
+        "unidade": "°C",
+        "casas": 1
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      4.7,
+      3.7,
+      4.7
+    ]
+  }
+}

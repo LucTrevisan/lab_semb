@@ -1,0 +1,29 @@
+{
+  "id": "protoboard-830",
+  "nome": "Protoboard 830 pontos",
+  "categoria": "prototipagem",
+  "descricao": "Matriz de contatos para montar circuitos sem solda.",
+  "prefixo": "BB",
+  "forma": "protoboard",
+  "cor": "#f3f4f2",
+  "pinos": [],
+  "tensao": {
+    "min": 0,
+    "max": 36,
+    "nota": "Valor usual. Consulte o fabricante."
+  },
+  "corrente": {
+    "maximaMa": 1000,
+    "nota": "Por contato, valor usual. Não use para motores de alta corrente."
+  },
+  "parametros": [],
+  "cuidados": [
+    "Em alguns modelos, as trilhas de alimentação são interrompidas no meio."
+  ],
+  "exemplos": [
+    "Montagem de protótipos",
+    "Aulas práticas"
+  ],
+  "bibliotecas": [],
+  "datasheet": null
+}

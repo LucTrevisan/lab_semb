@@ -1,0 +1,121 @@
+{
+  "id": "hc-sr04",
+  "nome": "Sensor ultrassônico HC-SR04",
+  "categoria": "sensor",
+  "descricao": "Mede distância de 2 a 400 cm pelo tempo de retorno de um pulso ultrassônico.",
+  "prefixo": "U",
+  "forma": "ultrassom",
+  "cor": "#2c6fa8",
+  "pinos": [
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "TRIG",
+      "nome": "TRIG",
+      "tipo": "digital",
+      "descricao": "Entrada: pulso de 10 µs inicia a medição"
+    },
+    {
+      "id": "ECHO",
+      "nome": "ECHO",
+      "tipo": "digital",
+      "descricao": "Saída: pulso proporcional à distância",
+      "nivel": "vcc"
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    }
+  ],
+  "tensao": {
+    "min": 4.5,
+    "max": 5.5
+  },
+  "corrente": {
+    "tipicaMa": 15
+  },
+  "parametros": [],
+  "cuidados": [
+    "ECHO sai em 5 V. Em ESP32 e Pico, use divisor resistivo ou conversor de nível.",
+    "Superfícies macias ou inclinadas podem não refletir o som."
+  ],
+  "exemplos": [
+    "Robô desvia-obstáculos",
+    "Sensor de vaga de estacionamento",
+    "Nível de reservatório"
+  ],
+  "bibliotecas": [],
+  "datasheet": {
+    "titulo": "HC-SR04",
+    "url": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf"
+  },
+  "termos": [
+    "hc-sr04",
+    "hcsr04",
+    "ultrassonico",
+    "ultrassom",
+    "sensor ultrassonico"
+  ],
+  "termosGenericos": [
+    "distancia",
+    "obstaculo"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "TRIG",
+        "de": [
+          "TRIG"
+        ],
+        "uso": "saida"
+      },
+      {
+        "id": "ECHO",
+        "de": [
+          "ECHO"
+        ],
+        "uso": "entrada"
+      }
+    ],
+    "setup": [
+      "pinMode([[PINO.TRIG]], OUTPUT);",
+      "pinMode([[PINO.ECHO]], INPUT);"
+    ],
+    "minimoMs": 60,
+    "ler": [
+      "//~ Um pulso de 10 µs no TRIG dispara o som. O ECHO fica alto até ele voltar.",
+      "digitalWrite([[PINO.TRIG]], LOW);",
+      "delayMicroseconds(2);",
+      "digitalWrite([[PINO.TRIG]], HIGH);",
+      "delayMicroseconds(10);",
+      "digitalWrite([[PINO.TRIG]], LOW);",
+      "unsigned long pulso = pulseIn([[PINO.ECHO]], HIGH, 25000);",
+      "//~ O som percorre 0,0343 cm por µs, ida e volta.",
+      "if (pulso > 0) [[v]]_distancia = pulso * 0.0343 / 2;"
+    ],
+    "ok": "pulso > 0",
+    "leituras": [
+      {
+        "id": "distancia",
+        "nome": "Distância",
+        "tipo": "numero",
+        "unidade": "cm",
+        "casas": 1
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      45,
+      4,
+      20
+    ]
+  }
+}

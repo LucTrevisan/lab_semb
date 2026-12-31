@@ -1,0 +1,518 @@
+{
+  "id": "arduino-nano",
+  "nome": "Arduino Nano",
+  "resumo": "Mesmo microcontrolador do Uno em formato que encaixa na protoboard.",
+  "mcu": {
+    "modelo": "ATmega328P",
+    "nucleo": "AVR, 1 núcleo, 8 bits",
+    "clockMHz": 16,
+    "flash": "32 KB",
+    "ram": "2 KB"
+  },
+  "semFio": [],
+  "usb": "Mini-USB",
+  "dimensoesMm": {
+    "largura": 18,
+    "comprimento": 45
+  },
+  "tensaoLogica": 5,
+  "toleraEntrada5V": true,
+  "prefixoGpio": "D",
+  "correnteGpio": {
+    "maximaMa": 40,
+    "nota": "Limite absoluto por pino. Em projeto, fique em até 20 mA por pino e 200 mA no total do chip.",
+    "recomendadaMa": 20,
+    "totalMa": 200
+  },
+  "alimentacao": [
+    {
+      "pino": "USB",
+      "faixa": "5 V",
+      "nota": "Forma mais simples de alimentar durante a aula."
+    },
+    {
+      "pino": "VIN",
+      "faixa": "7 a 12 V",
+      "nota": "Passa pelo regulador da placa."
+    },
+    {
+      "pino": "5V",
+      "faixa": "5 V",
+      "nota": "Saída para módulos. Não alimente motores por este pino."
+    },
+    {
+      "pino": "3V3",
+      "faixa": "3,3 V",
+      "nota": "Vem do conversor USB e fornece cerca de 50 mA."
+    }
+  ],
+  "remapeavel": [],
+  "ladoUsb": "topo",
+  "cor": "#1f6f78",
+  "fqbn": "arduino:avr:nano",
+  "limitacoes": [
+    "Não tem Wi-Fi nem Bluetooth.",
+    "A6 e A7 são somente analógicos.",
+    "PWM só em D3, D5, D6, D9, D10 e D11.",
+    "Placas compatíveis podem exigir a opção \"Old Bootloader\" e o driver CH340."
+  ],
+  "datasheet": {
+    "titulo": "Arduino Nano Datasheet",
+    "url": "https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf"
+  },
+  "documentacao": {
+    "titulo": "Documentação do Arduino Nano",
+    "url": "https://docs.arduino.cc/hardware/nano/"
+  },
+  "pinos": [
+    {
+      "id": "GPIO13",
+      "rotulo": "D13",
+      "tipo": "gpio",
+      "gpio": 13,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "spi",
+          "nome": "SCK"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Ligado ao LED da placa."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "3V3",
+      "rotulo": "3V3",
+      "tipo": "alimentacao",
+      "tensao": "3,3 V",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq",
+      "limiteMa": 50
+    },
+    {
+      "id": "AREF",
+      "rotulo": "AREF",
+      "tipo": "controle",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Referência do conversor analógico. Aceita no máximo 5 V."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO14",
+      "rotulo": "A0",
+      "tipo": "gpio",
+      "gpio": 14,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "A0"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO15",
+      "rotulo": "A1",
+      "tipo": "gpio",
+      "gpio": 15,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "A1"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO16",
+      "rotulo": "A2",
+      "tipo": "gpio",
+      "gpio": 16,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "A2"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO17",
+      "rotulo": "A3",
+      "tipo": "gpio",
+      "gpio": 17,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "A3"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO18",
+      "rotulo": "A4",
+      "tipo": "gpio",
+      "gpio": 18,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "A4"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "SDA"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO19",
+      "rotulo": "A5",
+      "tipo": "gpio",
+      "gpio": 19,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "A5"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "SCL"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO20",
+      "rotulo": "A6",
+      "tipo": "gpio",
+      "gpio": 20,
+      "direcao": "entrada",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "A6"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Somente leitura analógica: não funciona como pino digital."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO21",
+      "rotulo": "A7",
+      "tipo": "gpio",
+      "gpio": 21,
+      "direcao": "entrada",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "A7"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Somente leitura analógica: não funciona como pino digital."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "5V",
+      "rotulo": "5V",
+      "tipo": "alimentacao",
+      "tensao": "5 V",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq",
+      "limiteMa": 450
+    },
+    {
+      "id": "RST1",
+      "rotulo": "RST",
+      "tipo": "controle",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Em nível baixo, reinicia a placa."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GND1",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "VIN",
+      "rotulo": "VIN",
+      "tipo": "alimentacao",
+      "tensao": "7 a 12 V",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO12",
+      "rotulo": "D12",
+      "tipo": "gpio",
+      "gpio": 12,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "spi",
+          "nome": "MISO"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO11",
+      "rotulo": "D11",
+      "tipo": "gpio",
+      "gpio": 11,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM"
+        },
+        {
+          "tipo": "spi",
+          "nome": "MOSI"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO10",
+      "rotulo": "D10",
+      "tipo": "gpio",
+      "gpio": 10,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SS"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO9",
+      "rotulo": "D9",
+      "tipo": "gpio",
+      "gpio": 9,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO8",
+      "rotulo": "D8",
+      "tipo": "gpio",
+      "gpio": 8,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO7",
+      "rotulo": "D7",
+      "tipo": "gpio",
+      "gpio": 7,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO6",
+      "rotulo": "D6",
+      "tipo": "gpio",
+      "gpio": 6,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO5",
+      "rotulo": "D5",
+      "tipo": "gpio",
+      "gpio": 5,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO4",
+      "rotulo": "D4",
+      "tipo": "gpio",
+      "gpio": 4,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO3",
+      "rotulo": "D3",
+      "tipo": "gpio",
+      "gpio": 3,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Interrupção externa INT1."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO2",
+      "rotulo": "D2",
+      "tipo": "gpio",
+      "gpio": 2,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Interrupção externa INT0."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GND2",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "RST2",
+      "rotulo": "RST",
+      "tipo": "controle",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Em nível baixo, reinicia a placa."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO0",
+      "rotulo": "RX0",
+      "tipo": "gpio",
+      "gpio": 0,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "uart",
+          "nome": "RX"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Ligado ao conversor USB. Um circuito neste pino pode impedir a gravação."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO1",
+      "rotulo": "TX1",
+      "tipo": "gpio",
+      "gpio": 1,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "uart",
+          "nome": "TX"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Ligado ao conversor USB. Um circuito neste pino pode impedir a gravação e gera nível variável durante o upload."
+        }
+      ],
+      "lado": "dir"
+    }
+  ],
+  "termos": [
+    "arduino nano"
+  ],
+  "entreFileiras": 6
+}

@@ -1,0 +1,143 @@
+{
+  "id": "oled-ssd1306",
+  "nome": "Display OLED 0,96\" SSD1306",
+  "categoria": "display",
+  "descricao": "Tela monocromática de 128 × 64 pontos por I2C, legível sem luz de fundo.",
+  "prefixo": "DS",
+  "forma": "oled",
+  "cor": "#1b3f7a",
+  "pinos": [
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "SCL",
+      "nome": "SCL",
+      "tipo": "i2c",
+      "descricao": "Clock do barramento I2C",
+      "nivel": "vcc",
+      "aberta": true
+    },
+    {
+      "id": "SDA",
+      "nome": "SDA",
+      "tipo": "i2c",
+      "descricao": "Dados do barramento I2C",
+      "nivel": "vcc",
+      "aberta": true
+    }
+  ],
+  "tensao": {
+    "min": 3.3,
+    "max": 5,
+    "nota": "Faixa do módulo com regulador."
+  },
+  "corrente": {
+    "tipicaMa": 15,
+    "maximaMa": 25
+  },
+  "parametros": [
+    {
+      "id": "endereco",
+      "nome": "Endereço I2C",
+      "opcoes": [
+        "0x3C",
+        "0x3D"
+      ],
+      "padrao": "0x3C"
+    }
+  ],
+  "cuidados": [
+    "A ordem de VCC e GND muda entre fabricantes. Confira a serigrafia.",
+    "Em placas de 3,3 V, alimente com 3,3 V."
+  ],
+  "exemplos": [
+    "Exibição de medições",
+    "Menu de configuração"
+  ],
+  "bibliotecas": [
+    "Adafruit SSD1306",
+    "Adafruit GFX Library"
+  ],
+  "datasheet": {
+    "titulo": "SSD1306",
+    "url": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf"
+  },
+  "termos": [
+    "oled",
+    "display oled",
+    "ssd1306"
+  ],
+  "termosGenericos": [
+    "display",
+    "tela"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "SDA",
+        "de": [
+          "SDA"
+        ],
+        "uso": "sda"
+      },
+      {
+        "id": "SCL",
+        "de": [
+          "SCL"
+        ],
+        "uso": "scl"
+      }
+    ],
+    "inclui": [
+      "<Adafruit_GFX.h>",
+      "<Adafruit_SSD1306.h>"
+    ],
+    "globais": [
+      "Adafruit_SSD1306 [[v]]_tela(128, 64, &Wire, -1);",
+      "bool [[v]]_pronta = false;"
+    ],
+    "setup": [
+      "[[v]]_pronta = [[v]]_tela.begin(SSD1306_SWITCHCAPVCC, [[param.endereco]], true, false);",
+      "if (![[v]]_pronta) Serial.println(\"Display [[ref]] não respondeu\");"
+    ],
+    "tela": {
+      "linhas": 8,
+      "colunas": 21,
+      "inicio": [
+        "if ([[v]]_pronta) {",
+        "  [[v]]_tela.clearDisplay();",
+        "  [[v]]_tela.setTextSize(1);",
+        "  [[v]]_tela.setTextColor(SSD1306_WHITE);",
+        "  [[v]]_tela.setCursor(0, 0);"
+      ],
+      "linha": [
+        "  [[v]]_tela.println([[TEXTO]]);"
+      ],
+      "fim": [
+        "  [[v]]_tela.display();",
+        "}"
+      ]
+    }
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      27.3,
+      4,
+      27.8
+    ]
+  },
+  "enderecoI2c": {
+    "parametro": "endereco"
+  }
+}

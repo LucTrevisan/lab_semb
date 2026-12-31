@@ -1,0 +1,431 @@
+{
+  "id": "monitor-ambiente-esp32c3",
+  "resumo": "Mede temperatura e umidade, mostra os valores no display e sinaliza a condição com um LED RGB.",
+  "conteudo": {
+    "nome": "Sistema inteligente de monitoramento de ambiente",
+    "autor": "",
+    "turma": "",
+    "ideia": {
+      "descricao": "Dispositivo de bancada que mede a temperatura e a umidade de um ambiente, exibe os valores em um display OLED e indica por cor se a condição está confortável, em atenção ou fora do limite. Os dados também saem pelo monitor serial e podem ser enviados por MQTT.",
+      "requisitos": [
+        {
+          "id": "req-1",
+          "texto": "Ler a temperatura e a umidade com o DHT22 a cada 2 segundos ou mais"
+        },
+        {
+          "id": "req-2",
+          "texto": "Exibir os dois valores no display OLED"
+        },
+        {
+          "id": "req-3",
+          "texto": "Indicar a faixa de conforto com o LED RGB"
+        },
+        {
+          "id": "req-4",
+          "texto": "Enviar as leituras pelo monitor serial"
+        },
+        {
+          "id": "req-5",
+          "texto": "Sinalizar falha de leitura do sensor"
+        },
+        {
+          "id": "req-6",
+          "texto": "Permitir envio por MQTT, como opção"
+        }
+      ]
+    },
+    "placaId": "esp32-c3-super-mini",
+    "itens": [
+      {
+        "id": "modelo-u1",
+        "ref": "U1",
+        "componenteId": "dht22",
+        "parametros": {}
+      },
+      {
+        "id": "modelo-ds1",
+        "ref": "DS1",
+        "componenteId": "oled-ssd1306",
+        "parametros": {
+          "endereco": "0x3C"
+        }
+      },
+      {
+        "id": "modelo-led1",
+        "ref": "LED1",
+        "componenteId": "led-rgb",
+        "parametros": {
+          "tipo": "Catodo comum"
+        }
+      },
+      {
+        "id": "modelo-r1",
+        "ref": "R1",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "220 Ω"
+        }
+      },
+      {
+        "id": "modelo-r2",
+        "ref": "R2",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "220 Ω"
+        }
+      },
+      {
+        "id": "modelo-r3",
+        "ref": "R3",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "220 Ω"
+        }
+      },
+      {
+        "id": "modelo-r4",
+        "ref": "R4",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "10 kΩ"
+        }
+      },
+      {
+        "id": "modelo-bb1",
+        "ref": "BB1",
+        "componenteId": "protoboard-830",
+        "parametros": {}
+      },
+      {
+        "id": "modelo-w1",
+        "ref": "W1",
+        "componenteId": "jumpers",
+        "parametros": {
+          "tipo": "Macho-macho"
+        }
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "lig-1",
+        "de": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "para": {
+          "item": "modelo-u1",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-2",
+        "de": {
+          "item": "placa",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "modelo-u1",
+          "pino": "GND"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-3",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO10"
+        },
+        "para": {
+          "item": "modelo-u1",
+          "pino": "DATA"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-4",
+        "de": {
+          "item": "modelo-u1",
+          "pino": "DATA"
+        },
+        "para": {
+          "item": "modelo-r4",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-5",
+        "de": {
+          "item": "modelo-r4",
+          "pino": "2"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-6",
+        "de": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "para": {
+          "item": "modelo-ds1",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-7",
+        "de": {
+          "item": "placa",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "modelo-ds1",
+          "pino": "GND"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-8",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO6"
+        },
+        "para": {
+          "item": "modelo-ds1",
+          "pino": "SDA"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-9",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO7"
+        },
+        "para": {
+          "item": "modelo-ds1",
+          "pino": "SCL"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-10",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO0"
+        },
+        "para": {
+          "item": "modelo-r1",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-11",
+        "de": {
+          "item": "modelo-r1",
+          "pino": "2"
+        },
+        "para": {
+          "item": "modelo-led1",
+          "pino": "R"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-12",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO1"
+        },
+        "para": {
+          "item": "modelo-r2",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-13",
+        "de": {
+          "item": "modelo-r2",
+          "pino": "2"
+        },
+        "para": {
+          "item": "modelo-led1",
+          "pino": "G"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-14",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO3"
+        },
+        "para": {
+          "item": "modelo-r3",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-15",
+        "de": {
+          "item": "modelo-r3",
+          "pino": "2"
+        },
+        "para": {
+          "item": "modelo-led1",
+          "pino": "B"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "lig-16",
+        "de": {
+          "item": "modelo-led1",
+          "pino": "COM"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND"
+        },
+        "sinal": null,
+        "cor": null
+      }
+    ],
+    "posicoes": {},
+    "materiais": {
+      "ajustes": {},
+      "extras": []
+    },
+    "logica": {
+      "intervaloMs": 2000,
+      "regras": [
+        {
+          "id": "regra-1",
+          "condicoes": [
+            {
+              "item": "modelo-u1",
+              "leitura": "temperatura",
+              "op": "falha",
+              "valor": 0
+            }
+          ],
+          "acao": {
+            "item": "modelo-led1",
+            "comando": "cor",
+            "argumento": "roxo"
+          }
+        },
+        {
+          "id": "regra-2",
+          "condicoes": [
+            {
+              "item": "modelo-u1",
+              "leitura": "temperatura",
+              "op": "maior",
+              "valor": 30
+            }
+          ],
+          "acao": {
+            "item": "modelo-led1",
+            "comando": "cor",
+            "argumento": "vermelho"
+          }
+        },
+        {
+          "id": "regra-3",
+          "condicoes": [
+            {
+              "item": "modelo-u1",
+              "leitura": "temperatura",
+              "op": "maior",
+              "valor": 26
+            }
+          ],
+          "acao": {
+            "item": "modelo-led1",
+            "comando": "cor",
+            "argumento": "amarelo"
+          }
+        },
+        {
+          "id": "regra-4",
+          "condicoes": [
+            {
+              "item": "modelo-u1",
+              "leitura": "umidade",
+              "op": "menor",
+              "valor": 30
+            }
+          ],
+          "acao": {
+            "item": "modelo-led1",
+            "comando": "cor",
+            "argumento": "amarelo"
+          }
+        },
+        {
+          "id": "regra-5",
+          "condicoes": [
+            {
+              "item": "modelo-u1",
+              "leitura": "temperatura",
+              "op": "menor",
+              "valor": 18
+            }
+          ],
+          "acao": {
+            "item": "modelo-led1",
+            "comando": "cor",
+            "argumento": "azul"
+          }
+        },
+        {
+          "id": "regra-6",
+          "condicoes": [
+            {
+              "item": "modelo-u1",
+              "leitura": "temperatura",
+              "op": "maior",
+              "valor": 17
+            }
+          ],
+          "acao": {
+            "item": "modelo-led1",
+            "comando": "cor",
+            "argumento": "verde"
+          }
+        }
+      ],
+      "mqtt": null
+    },
+    "codigo": {
+      "didatico": true,
+      "manual": null,
+      "versoes": []
+    }
+  }
+}

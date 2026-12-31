@@ -1,0 +1,72 @@
+{
+  "id": "mosfet-irlz44n",
+  "nome": "MOSFET canal N IRLZ44N",
+  "categoria": "semicondutor",
+  "descricao": "Chave para cargas de corrente alta, com acionamento em nível lógico.",
+  "prefixo": "Q",
+  "forma": "to220",
+  "cor": "#24282b",
+  "pinos": [
+    {
+      "id": "G",
+      "nome": "G",
+      "tipo": "passivo",
+      "descricao": "Porta: comando"
+    },
+    {
+      "id": "D",
+      "nome": "D",
+      "tipo": "passivo",
+      "descricao": "Dreno: lado da carga"
+    },
+    {
+      "id": "S",
+      "nome": "S",
+      "tipo": "passivo",
+      "descricao": "Fonte: GND"
+    }
+  ],
+  "tensao": {
+    "min": 0,
+    "max": 55,
+    "nota": "Tensão máxima entre dreno e fonte."
+  },
+  "corrente": {
+    "maximaMa": 47000,
+    "nota": "Limite do chip com dissipação ideal. Sem dissipador, fique em poucos ampères."
+  },
+  "parametros": [],
+  "cuidados": [
+    "Coloque 10 kΩ entre G e S para mantê-lo desligado na inicialização.",
+    "Com 3,3 V na porta, a condução é parcial. Verifique o aquecimento.",
+    "Com carga indutiva, use diodo de proteção."
+  ],
+  "exemplos": [
+    "Controle de fita de LED",
+    "Acionamento de bomba"
+  ],
+  "bibliotecas": [],
+  "datasheet": {
+    "titulo": "IRLZ44N",
+    "url": "https://www.infineon.com/dgdl/irlz44npbf.pdf?fileId=5546d462533600a40153567217c32725"
+  },
+  "termos": [
+    "irlz44n",
+    "mosfet"
+  ],
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      10.4,
+      4.6,
+      15
+    ]
+  },
+  "conduz": [
+    {
+      "a": "D",
+      "b": "S",
+      "modo": "comutado"
+    }
+  ]
+}

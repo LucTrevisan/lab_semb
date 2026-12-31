@@ -1,0 +1,108 @@
+{
+  "id": "buzzer",
+  "nome": "Buzzer",
+  "categoria": "atuador",
+  "descricao": "Emite som. O ativo toca ao receber tensão. O passivo precisa de um sinal com frequência.",
+  "prefixo": "BZ",
+  "forma": "buzzer",
+  "cor": "#1f2325",
+  "pinos": [
+    {
+      "id": "+",
+      "nome": "+",
+      "tipo": "digital",
+      "descricao": "Terminal positivo"
+    },
+    {
+      "id": "-",
+      "nome": "-",
+      "tipo": "gnd",
+      "descricao": "Terminal negativo"
+    }
+  ],
+  "tensao": {
+    "min": 3,
+    "max": 5
+  },
+  "corrente": {
+    "tipicaMa": 20,
+    "maximaMa": 30
+  },
+  "parametros": [
+    {
+      "id": "tipo",
+      "nome": "Tipo",
+      "opcoes": [
+        "Ativo",
+        "Passivo"
+      ],
+      "padrao": "Ativo"
+    }
+  ],
+  "cuidados": [
+    "Acima do limite do GPIO, acione com transistor."
+  ],
+  "exemplos": [
+    "Alarme sonoro",
+    "Aviso de tecla"
+  ],
+  "bibliotecas": [],
+  "datasheet": null,
+  "termos": [
+    "buzzer",
+    "bipe",
+    "campainha"
+  ],
+  "termosGenericos": [
+    "alarme sonoro",
+    "sirene",
+    "alarme"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "SINAL",
+        "de": [
+          "+",
+          "-"
+        ],
+        "uso": "saida"
+      }
+    ],
+    "acionamento": "transistor",
+    "setup": [
+      "pinMode([[PINO.SINAL]], OUTPUT);",
+      "digitalWrite([[PINO.SINAL]], [[DESLIGADO.SINAL]]);"
+    ],
+    "comandos": [
+      {
+        "id": "tocar",
+        "nome": "Tocar",
+        "codigo": [
+          "{?tipo=Ativo} digitalWrite([[PINO.SINAL]], [[LIGADO.SINAL]]);",
+          "{?tipo=Passivo} tone([[PINO.SINAL]], 2000);"
+        ]
+      },
+      {
+        "id": "desligar",
+        "nome": "Desligar",
+        "codigo": [
+          "{?tipo=Passivo} noTone([[PINO.SINAL]]);",
+          "digitalWrite([[PINO.SINAL]], [[DESLIGADO.SINAL]]);"
+        ]
+      }
+    ],
+    "repouso": {
+      "comando": "desligar"
+    }
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      12,
+      12,
+      9.5
+    ],
+    "passo": 3
+  }
+}

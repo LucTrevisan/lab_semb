@@ -1,0 +1,97 @@
+{
+  "id": "potenciometro",
+  "nome": "Potenciômetro linear",
+  "categoria": "entrada",
+  "descricao": "Resistor variável de três terminais. Como divisor, fornece uma tensão ajustável.",
+  "prefixo": "RV",
+  "forma": "potenciometro",
+  "cor": "#2f6fd0",
+  "pinos": [
+    {
+      "id": "1",
+      "nome": "1",
+      "tipo": "passivo",
+      "descricao": "Extremo: ligue ao GND"
+    },
+    {
+      "id": "2",
+      "nome": "2",
+      "tipo": "analogico",
+      "descricao": "Cursor: tensão ajustável"
+    },
+    {
+      "id": "3",
+      "nome": "3",
+      "tipo": "passivo",
+      "descricao": "Extremo: ligue à alimentação da lógica"
+    }
+  ],
+  "tensao": null,
+  "corrente": null,
+  "parametros": [
+    {
+      "id": "valor",
+      "nome": "Resistência",
+      "opcoes": [
+        "1 kΩ",
+        "10 kΩ",
+        "100 kΩ"
+      ],
+      "padrao": "10 kΩ"
+    }
+  ],
+  "cuidados": [
+    "Ligue o extremo a 3,3 V em ESP32 e Pico, nunca a 5 V."
+  ],
+  "exemplos": [
+    "Ajuste de limiar",
+    "Controle de velocidade"
+  ],
+  "bibliotecas": [],
+  "datasheet": null,
+  "termos": [
+    "potenciometro"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "SINAL",
+        "de": [
+          "2"
+        ],
+        "uso": "analogico"
+      }
+    ],
+    "montagem": [
+      {
+        "de": "1",
+        "para": "gnd"
+      },
+      {
+        "de": "3",
+        "para": "logica"
+      }
+    ],
+    "ler": [
+      "[[v]]_posicao = analogRead([[PINO.SINAL]]) * 100.0 / [[ADC_MAX]];"
+    ],
+    "leituras": [
+      {
+        "id": "posicao",
+        "nome": "Posição",
+        "tipo": "numero",
+        "unidade": "%",
+        "casas": 0
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      17,
+      6,
+      20
+    ],
+    "passo": 2
+  }
+}

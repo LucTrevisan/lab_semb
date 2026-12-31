@@ -1,0 +1,18 @@
+services:
+  openlab:
+    build: .
+    image: openlab
+    init: true
+    restart: unless-stopped
+    # Fixo: faz parte do certificado. Se mudar, o certificado instalado nos computadores dos alunos deixa de valer.
+    hostname: openlab
+    # A configuração fica no arquivo .env. Copie o .env.example. Sem ele, o acesso é só neste computador e sem HTTPS.
+    ports:
+      - "${OPENLAB_ESCUTA:-127.0.0.1}:8080:8080"
+      - "${OPENLAB_ESCUTA:-127.0.0.1}:8443:8443"
+    environment: [HTTPS, OPENLAB_ENDERECOS, OPENLAB_IA, OPENLAB_IA_URL, OPENLAB_IA_MODELO, OPENLAB_IA_CHAVE]
+    volumes:
+      - dados:/app/dados
+      - ./catalogo:/app/catalogo:ro
+volumes:
+  dados:

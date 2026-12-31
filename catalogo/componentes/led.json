@@ -1,0 +1,125 @@
+{
+  "id": "led",
+  "nome": "LED 5 mm",
+  "categoria": "atuador",
+  "descricao": "Diodo emissor de luz para sinalização.",
+  "prefixo": "LED",
+  "forma": "led",
+  "cor": "#d8342c",
+  "pinos": [
+    {
+      "id": "A",
+      "nome": "A",
+      "tipo": "passivo",
+      "descricao": "Anodo (+), terminal mais longo"
+    },
+    {
+      "id": "K",
+      "nome": "K",
+      "tipo": "passivo",
+      "descricao": "Catodo (−), lado chanfrado"
+    }
+  ],
+  "tensao": {
+    "min": 1.8,
+    "max": 3.4,
+    "nota": "Queda de tensão: cerca de 2 V no vermelho e 3 V no azul e no branco."
+  },
+  "corrente": {
+    "tipicaMa": 10,
+    "maximaMa": 20
+  },
+  "parametros": [
+    {
+      "id": "cor",
+      "nome": "Cor",
+      "opcoes": [
+        "Vermelho",
+        "Verde",
+        "Amarelo",
+        "Azul",
+        "Branco"
+      ],
+      "padrao": "Vermelho"
+    }
+  ],
+  "cuidados": [
+    "Sempre use resistor em série.",
+    "Invertido, não acende."
+  ],
+  "exemplos": [
+    "Indicador de estado",
+    "Semáforo"
+  ],
+  "bibliotecas": [],
+  "datasheet": null,
+  "termos": [
+    "led"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "SINAL",
+        "de": [
+          "A",
+          "K"
+        ],
+        "uso": "saida",
+        "serie": "220 Ω"
+      }
+    ],
+    "montagem": [
+      {
+        "de": "K",
+        "para": "gnd"
+      }
+    ],
+    "setup": [
+      "pinMode([[PINO.SINAL]], OUTPUT);",
+      "digitalWrite([[PINO.SINAL]], [[DESLIGADO.SINAL]]);"
+    ],
+    "comandos": [
+      {
+        "id": "ligar",
+        "nome": "Ligar",
+        "codigo": [
+          "digitalWrite([[PINO.SINAL]], [[LIGADO.SINAL]]);"
+        ]
+      },
+      {
+        "id": "desligar",
+        "nome": "Desligar",
+        "codigo": [
+          "digitalWrite([[PINO.SINAL]], [[DESLIGADO.SINAL]]);"
+        ]
+      }
+    ],
+    "repouso": {
+      "comando": "desligar"
+    }
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      5,
+      5,
+      8.6
+    ]
+  },
+  "diodos": [
+    {
+      "a": "A",
+      "k": "K",
+      "vf": {
+        "parametro": "cor",
+        "valores": {
+          "Vermelho": 2,
+          "Verde": 2.1,
+          "Amarelo": 2,
+          "Azul": 3,
+          "Branco": 3
+        }
+      }
+    }
+  ]
+}

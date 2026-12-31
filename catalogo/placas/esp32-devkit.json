@@ -1,0 +1,673 @@
+{
+  "id": "esp32-devkit",
+  "nome": "ESP32 DevKit V1 (30 pinos)",
+  "resumo": "Placa de uso geral com Wi-Fi e Bluetooth clássico. Boa escolha para projetos de IoT com vários periféricos.",
+  "mcu": {
+    "modelo": "ESP32 (módulo ESP-WROOM-32)",
+    "nucleo": "Xtensa LX6, 2 núcleos, 32 bits",
+    "clockMHz": 240,
+    "flash": "4 MB",
+    "ram": "520 KB"
+  },
+  "semFio": [
+    "Wi-Fi 2,4 GHz",
+    "Bluetooth 4.2 (clássico e BLE)"
+  ],
+  "usb": "Micro-USB ou USB-C, conforme o fabricante",
+  "dimensoesMm": {
+    "largura": 28,
+    "comprimento": 52
+  },
+  "tensaoLogica": 3.3,
+  "toleraEntrada5V": false,
+  "prefixoGpio": "GPIO",
+  "correnteGpio": {
+    "maximaMa": 40,
+    "nota": "Limite do datasheet para fornecer corrente (28 mA para drenar). Em projeto, fique em até 20 mA e use transistor para cargas maiores.",
+    "recomendadaMa": 20,
+    "totalMa": null
+  },
+  "alimentacao": [
+    {
+      "pino": "USB",
+      "faixa": "5 V",
+      "nota": "Forma mais simples de alimentar durante a aula."
+    },
+    {
+      "pino": "VIN",
+      "faixa": "5 V",
+      "nota": "Passa pelo regulador da placa. Tensões maiores aquecem o regulador. Não ligue ao mesmo tempo que o USB."
+    },
+    {
+      "pino": "3V3",
+      "faixa": "3,3 V",
+      "nota": "Saída do regulador para sensores. Não aplique mais que 3,6 V."
+    }
+  ],
+  "remapeavel": [
+    "pwm",
+    "i2c",
+    "spi",
+    "uart"
+  ],
+  "ladoUsb": "base",
+  "cor": "#23282c",
+  "fqbn": "esp32:esp32:esp32doit-devkit-v1",
+  "limitacoes": [
+    "Os GPIOs não toleram 5 V.",
+    "GPIO34, 35, 36 e 39 são somente entrada.",
+    "O ADC2 é compartilhado com o Wi-Fi.",
+    "Há versões de 30, 36 e 38 pinos com ordem diferente. Confira a serigrafia da sua placa."
+  ],
+  "datasheet": {
+    "titulo": "ESP32 Series Datasheet",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+  },
+  "documentacao": {
+    "titulo": "Referência de GPIO do ESP32",
+    "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html"
+  },
+  "pinos": [
+    {
+      "id": "EN",
+      "rotulo": "EN",
+      "tipo": "controle",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Habilita o chip. Em nível baixo, reinicia a placa."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO36",
+      "rotulo": "VP",
+      "tipo": "gpio",
+      "gpio": 36,
+      "direcao": "entrada",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH0"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Somente entrada: não aciona cargas e não tem pull-up nem pull-down interno."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO39",
+      "rotulo": "VN",
+      "tipo": "gpio",
+      "gpio": 39,
+      "direcao": "entrada",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH3"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Somente entrada: não aciona cargas e não tem pull-up nem pull-down interno."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO34",
+      "rotulo": "D34",
+      "tipo": "gpio",
+      "gpio": 34,
+      "direcao": "entrada",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH6"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Somente entrada: não aciona cargas e não tem pull-up nem pull-down interno."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO35",
+      "rotulo": "D35",
+      "tipo": "gpio",
+      "gpio": 35,
+      "direcao": "entrada",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH7"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Somente entrada: não aciona cargas e não tem pull-up nem pull-down interno."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO32",
+      "rotulo": "D32",
+      "tipo": "gpio",
+      "gpio": 32,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH4"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T9"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO33",
+      "rotulo": "D33",
+      "tipo": "gpio",
+      "gpio": 33,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH5"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T8"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO25",
+      "rotulo": "D25",
+      "tipo": "gpio",
+      "gpio": 25,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH8"
+        },
+        {
+          "tipo": "dac",
+          "nome": "DAC1"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO26",
+      "rotulo": "D26",
+      "tipo": "gpio",
+      "gpio": 26,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH9"
+        },
+        {
+          "tipo": "dac",
+          "nome": "DAC2"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO27",
+      "rotulo": "D27",
+      "tipo": "gpio",
+      "gpio": 27,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH7"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T7"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO14",
+      "rotulo": "D14",
+      "tipo": "gpio",
+      "gpio": 14,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH6"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T6"
+        },
+        {
+          "tipo": "spi",
+          "nome": "HSPI SCK"
+        },
+        {
+          "tipo": "jtag",
+          "nome": "TMS"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        },
+        {
+          "nivel": "info",
+          "texto": "Emite pulsos durante a inicialização."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO12",
+      "rotulo": "D12",
+      "tipo": "gpio",
+      "gpio": 12,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH5"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T5"
+        },
+        {
+          "tipo": "spi",
+          "nome": "HSPI MISO"
+        },
+        {
+          "tipo": "jtag",
+          "nome": "TDI"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Pino de inicialização: se estiver em nível alto ao ligar, a placa pode não iniciar."
+        },
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO13",
+      "rotulo": "D13",
+      "tipo": "gpio",
+      "gpio": 13,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH4"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T4"
+        },
+        {
+          "tipo": "spi",
+          "nome": "HSPI MOSI"
+        },
+        {
+          "tipo": "jtag",
+          "nome": "TCK"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GND1",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "VIN",
+      "rotulo": "VIN",
+      "tipo": "alimentacao",
+      "tensao": "5 V",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq",
+      "limiteMa": 400
+    },
+    {
+      "id": "GPIO23",
+      "rotulo": "D23",
+      "tipo": "gpio",
+      "gpio": 23,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "spi",
+          "nome": "MOSI"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO22",
+      "rotulo": "D22",
+      "tipo": "gpio",
+      "gpio": 22,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "i2c",
+          "nome": "SCL"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO1",
+      "rotulo": "TX0",
+      "tipo": "gpio",
+      "gpio": 1,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "uart",
+          "nome": "TX0"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Usado pela gravação e pelo monitor serial via USB."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO3",
+      "rotulo": "RX0",
+      "tipo": "gpio",
+      "gpio": 3,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "uart",
+          "nome": "RX0"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Usado pela gravação e pelo monitor serial via USB."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO21",
+      "rotulo": "D21",
+      "tipo": "gpio",
+      "gpio": 21,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "i2c",
+          "nome": "SDA"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO19",
+      "rotulo": "D19",
+      "tipo": "gpio",
+      "gpio": 19,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "spi",
+          "nome": "MISO"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO18",
+      "rotulo": "D18",
+      "tipo": "gpio",
+      "gpio": 18,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "spi",
+          "nome": "SCK"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO5",
+      "rotulo": "D5",
+      "tipo": "gpio",
+      "gpio": 5,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "spi",
+          "nome": "SS"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Pino de inicialização: mantenha em nível alto ou sem ligação ao ligar."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO17",
+      "rotulo": "TX2",
+      "tipo": "gpio",
+      "gpio": 17,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "uart",
+          "nome": "TX2"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO16",
+      "rotulo": "RX2",
+      "tipo": "gpio",
+      "gpio": 16,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "uart",
+          "nome": "RX2"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO4",
+      "rotulo": "D4",
+      "tipo": "gpio",
+      "gpio": 4,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH0"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T0"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO2",
+      "rotulo": "D2",
+      "tipo": "gpio",
+      "gpio": 2,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH2"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T2"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Pino de inicialização: nível alto ao ligar pode impedir a gravação. Em muitas placas aciona o LED azul."
+        },
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO15",
+      "rotulo": "D15",
+      "tipo": "gpio",
+      "gpio": 15,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH3"
+        },
+        {
+          "tipo": "touch",
+          "nome": "T3"
+        },
+        {
+          "tipo": "spi",
+          "nome": "HSPI SS"
+        },
+        {
+          "tipo": "jtag",
+          "nome": "TDO"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Pino de inicialização: em nível baixo ao ligar, silencia as mensagens de boot."
+        },
+        {
+          "nivel": "info",
+          "texto": "O ADC2 não pode ser usado enquanto o Wi-Fi está ativo. Prefira pinos do ADC1."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GND2",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "3V3",
+      "rotulo": "3V3",
+      "tipo": "alimentacao",
+      "tensao": "3,3 V",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir",
+      "limiteMa": 300
+    }
+  ],
+  "termos": [
+    "esp32"
+  ],
+  "entreFileiras": null,
+  "fileirasMm": 25.4
+}

@@ -1,0 +1,364 @@
+{
+  "id": "monitor-temperatura",
+  "resumo": "Mostra a temperatura no LCD e avisa por LED e som acima do limite.",
+  "conteudo": {
+    "nome": "Monitoramento de temperatura",
+    "autor": "",
+    "turma": "",
+    "ideia": {
+      "descricao": "Termômetro com DS18B20 e display LCD. Acima de 30 °C acende o LED e, acima de 40 °C, toca o buzzer.",
+      "requisitos": [
+        {
+          "id": "r1",
+          "texto": "Medir a temperatura com o DS18B20"
+        },
+        {
+          "id": "r2",
+          "texto": "Mostrar a temperatura no LCD"
+        },
+        {
+          "id": "r3",
+          "texto": "Acender o LED acima de 30 °C"
+        },
+        {
+          "id": "r4",
+          "texto": "Tocar o buzzer acima de 40 °C"
+        }
+      ]
+    },
+    "placaId": "arduino-uno",
+    "itens": [
+      {
+        "id": "m1",
+        "ref": "U1",
+        "componenteId": "ds18b20",
+        "parametros": {}
+      },
+      {
+        "id": "m2",
+        "ref": "DS1",
+        "componenteId": "lcd-1602-i2c",
+        "parametros": {
+          "endereco": "0x27"
+        }
+      },
+      {
+        "id": "m3",
+        "ref": "LED1",
+        "componenteId": "led",
+        "parametros": {
+          "cor": "Vermelho"
+        }
+      },
+      {
+        "id": "m4",
+        "ref": "BZ1",
+        "componenteId": "buzzer",
+        "parametros": {
+          "tipo": "Ativo"
+        }
+      },
+      {
+        "id": "m14",
+        "ref": "R1",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "4,7 kΩ"
+        }
+      },
+      {
+        "id": "m18",
+        "ref": "R2",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "220 Ω"
+        }
+      },
+      {
+        "id": "m21",
+        "ref": "Q1",
+        "componenteId": "transistor-2n2222",
+        "parametros": {}
+      },
+      {
+        "id": "m22",
+        "ref": "R3",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "1 kΩ"
+        }
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "m7",
+        "de": {
+          "item": "m2",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m8",
+        "de": {
+          "item": "placa",
+          "pino": "5V"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m9",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO18"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "SDA"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m10",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO19"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "SCL"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m11",
+        "de": {
+          "item": "m1",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m12",
+        "de": {
+          "item": "placa",
+          "pino": "5V"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "VDD"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m13",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO8"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "DQ"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m15",
+        "de": {
+          "item": "m1",
+          "pino": "DQ"
+        },
+        "para": {
+          "item": "m14",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m16",
+        "de": {
+          "item": "m14",
+          "pino": "2"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "5V"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m17",
+        "de": {
+          "item": "m3",
+          "pino": "K"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m19",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO7"
+        },
+        "para": {
+          "item": "m18",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m20",
+        "de": {
+          "item": "m18",
+          "pino": "2"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "A"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m23",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO4"
+        },
+        "para": {
+          "item": "m22",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m24",
+        "de": {
+          "item": "m22",
+          "pino": "2"
+        },
+        "para": {
+          "item": "m21",
+          "pino": "B"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m25",
+        "de": {
+          "item": "m21",
+          "pino": "E"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m26",
+        "de": {
+          "item": "m4",
+          "pino": "-"
+        },
+        "para": {
+          "item": "m21",
+          "pino": "C"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m27",
+        "de": {
+          "item": "placa",
+          "pino": "5V"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "+"
+        },
+        "sinal": null,
+        "cor": null
+      }
+    ],
+    "posicoes": {},
+    "materiais": {
+      "ajustes": {},
+      "extras": []
+    },
+    "logica": {
+      "intervaloMs": 2000,
+      "regras": [
+        {
+          "id": "m5",
+          "condicoes": [
+            {
+              "item": "m1",
+              "leitura": "temperatura",
+              "op": "maior",
+              "valor": 30
+            }
+          ],
+          "acao": {
+            "item": "m3",
+            "comando": "ligar",
+            "argumento": ""
+          }
+        },
+        {
+          "id": "m6",
+          "condicoes": [
+            {
+              "item": "m1",
+              "leitura": "temperatura",
+              "op": "maior",
+              "valor": 40
+            }
+          ],
+          "acao": {
+            "item": "m4",
+            "comando": "tocar",
+            "argumento": ""
+          }
+        }
+      ],
+      "mqtt": null
+    },
+    "codigo": {
+      "didatico": true,
+      "manual": null,
+      "versoes": []
+    }
+  }
+}

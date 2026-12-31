@@ -1,0 +1,33 @@
+{
+  "id": "jumpers",
+  "nome": "Kit de jumpers",
+  "categoria": "prototipagem",
+  "descricao": "Fios com terminais para ligar placas, módulos e protoboard.",
+  "prefixo": "W",
+  "forma": "jumper",
+  "cor": "#d8342c",
+  "pinos": [],
+  "tensao": null,
+  "corrente": null,
+  "parametros": [
+    {
+      "id": "tipo",
+      "nome": "Terminais",
+      "opcoes": [
+        "Macho-macho",
+        "Macho-fêmea",
+        "Fêmea-fêmea"
+      ],
+      "padrao": "Macho-macho"
+    }
+  ],
+  "cuidados": [
+    "Padronize: vermelho para alimentação e preto para GND.",
+    "Os fios comuns são finos: evite correntes acima de 1 A."
+  ],
+  "exemplos": [
+    "Ligações na protoboard"
+  ],
+  "bibliotecas": [],
+  "datasheet": null
+}

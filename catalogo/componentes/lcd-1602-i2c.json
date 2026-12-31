@@ -1,0 +1,130 @@
+{
+  "id": "lcd-1602-i2c",
+  "nome": "Display LCD 16×2 com I2C",
+  "categoria": "display",
+  "descricao": "Display de duas linhas e 16 caracteres, com adaptador PCF8574.",
+  "prefixo": "DS",
+  "forma": "lcd",
+  "cor": "#2f7d4a",
+  "pinos": [
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "SDA",
+      "nome": "SDA",
+      "tipo": "i2c",
+      "descricao": "Dados do barramento I2C",
+      "nivel": "vcc",
+      "aberta": true
+    },
+    {
+      "id": "SCL",
+      "nome": "SCL",
+      "tipo": "i2c",
+      "descricao": "Clock do barramento I2C",
+      "nivel": "vcc",
+      "aberta": true
+    }
+  ],
+  "tensao": {
+    "min": 4.5,
+    "max": 5.5
+  },
+  "corrente": {
+    "tipicaMa": 25,
+    "nota": "Com a luz de fundo ligada."
+  },
+  "parametros": [
+    {
+      "id": "endereco",
+      "nome": "Endereço I2C",
+      "opcoes": [
+        "0x27",
+        "0x3F"
+      ],
+      "padrao": "0x27"
+    }
+  ],
+  "cuidados": [
+    "Os pull-ups do módulo vão a 5 V. Em ESP32 e Pico, use conversor de nível.",
+    "Se nada aparece, ajuste o contraste no trimpot."
+  ],
+  "exemplos": [
+    "Painel de contagem",
+    "Mensagem ao operador"
+  ],
+  "bibliotecas": [
+    "LiquidCrystal I2C"
+  ],
+  "datasheet": {
+    "titulo": "PCF8574",
+    "url": "https://www.ti.com/lit/ds/symlink/pcf8574.pdf"
+  },
+  "termos": [
+    "lcd",
+    "display lcd",
+    "lcd 16x2",
+    "lcd 1602"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "SDA",
+        "de": [
+          "SDA"
+        ],
+        "uso": "sda"
+      },
+      {
+        "id": "SCL",
+        "de": [
+          "SCL"
+        ],
+        "uso": "scl"
+      }
+    ],
+    "inclui": [
+      "<LiquidCrystal_I2C.h>"
+    ],
+    "globais": [
+      "LiquidCrystal_I2C [[v]]_tela([[param.endereco]], 16, 2);"
+    ],
+    "setup": [
+      "[[v]]_tela.init();",
+      "[[v]]_tela.backlight();"
+    ],
+    "tela": {
+      "linhas": 2,
+      "colunas": 16,
+      "inicio": [
+        "[[v]]_tela.clear();"
+      ],
+      "linha": [
+        "[[v]]_tela.setCursor(0, [[LINHA]]);",
+        "[[v]]_tela.print([[TEXTO]]);"
+      ],
+      "fim": []
+    }
+  },
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      80,
+      36,
+      12
+    ]
+  },
+  "enderecoI2c": {
+    "parametro": "endereco"
+  }
+}

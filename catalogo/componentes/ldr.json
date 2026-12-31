@@ -1,0 +1,89 @@
+{
+  "id": "ldr",
+  "nome": "Sensor de luz LDR",
+  "categoria": "sensor",
+  "descricao": "Resistor cujo valor diminui com a luz: cerca de 1 MΩ no escuro e poucos kΩ na claridade.",
+  "prefixo": "R",
+  "forma": "ldr",
+  "cor": "#c98a4b",
+  "pinos": [
+    {
+      "id": "1",
+      "nome": "1",
+      "tipo": "passivo",
+      "descricao": "Terminal sem polaridade"
+    },
+    {
+      "id": "2",
+      "nome": "2",
+      "tipo": "passivo",
+      "descricao": "Terminal sem polaridade"
+    }
+  ],
+  "tensao": null,
+  "corrente": null,
+  "parametros": [],
+  "cuidados": [
+    "Monte um divisor de tensão com resistor de 10 kΩ para ler no ADC."
+  ],
+  "exemplos": [
+    "Poste com acionamento automático",
+    "Medidor de luminosidade"
+  ],
+  "bibliotecas": [],
+  "datasheet": null,
+  "termos": [
+    "ldr",
+    "fotoresistor"
+  ],
+  "termosGenericos": [
+    "luminosidade",
+    "luz ambiente",
+    "sensor de luz"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "SINAL",
+        "de": [
+          "2",
+          "1"
+        ],
+        "uso": "analogico"
+      }
+    ],
+    "montagem": [
+      {
+        "de": "1",
+        "para": "logica"
+      },
+      {
+        "de": "2",
+        "para": "gnd",
+        "por": "10 kΩ"
+      }
+    ],
+    "ler": [
+      "//~ O LDR e o resistor formam um divisor: a tensão do pino muda com a luz.",
+      "[[v]]_luz = [[SENTIDO.SINAL]]analogRead([[PINO.SINAL]]) * 100.0 / [[ADC_MAX]];"
+    ],
+    "leituras": [
+      {
+        "id": "luz",
+        "nome": "Luminosidade",
+        "tipo": "numero",
+        "unidade": "%",
+        "casas": 0
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      5.1,
+      2.2,
+      4.3
+    ],
+    "passo": 2
+  }
+}

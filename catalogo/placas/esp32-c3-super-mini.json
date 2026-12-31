@@ -1,0 +1,346 @@
+{
+  "id": "esp32-c3-super-mini",
+  "nome": "ESP32-C3 Super Mini",
+  "resumo": "Placa muito compacta com Wi-Fi e BLE. Indicada para dispositivos pequenos com poucos periféricos.",
+  "mcu": {
+    "modelo": "ESP32-C3",
+    "nucleo": "RISC-V, 1 núcleo, 32 bits",
+    "clockMHz": 160,
+    "flash": "4 MB",
+    "ram": "400 KB"
+  },
+  "semFio": [
+    "Wi-Fi 2,4 GHz",
+    "Bluetooth 5 (BLE)"
+  ],
+  "usb": "USB-C, nativo do chip",
+  "dimensoesMm": {
+    "largura": 18,
+    "comprimento": 22.5
+  },
+  "tensaoLogica": 3.3,
+  "toleraEntrada5V": false,
+  "prefixoGpio": "GPIO",
+  "correnteGpio": {
+    "maximaMa": 40,
+    "nota": "Limite do datasheet para fornecer corrente (28 mA para drenar). Em projeto, fique em até 20 mA e use transistor para cargas maiores.",
+    "recomendadaMa": 20,
+    "totalMa": null
+  },
+  "alimentacao": [
+    {
+      "pino": "USB",
+      "faixa": "5 V",
+      "nota": "Forma mais simples de alimentar durante a aula."
+    },
+    {
+      "pino": "5V",
+      "faixa": "5 V",
+      "nota": "Ligado à entrada USB. Não use junto com o cabo USB."
+    },
+    {
+      "pino": "3V3",
+      "faixa": "3,3 V",
+      "nota": "Saída do regulador para sensores. O regulador é pequeno: não alimente motores nem relés por ele."
+    }
+  ],
+  "remapeavel": [
+    "pwm",
+    "i2c",
+    "spi",
+    "uart"
+  ],
+  "ladoUsb": "topo",
+  "cor": "#1d2226",
+  "fqbn": "esp32:esp32:esp32c3:CDCOnBoot=cdc",
+  "limitacoes": [
+    "Os GPIOs não toleram 5 V.",
+    "GPIO2, 8 e 9 definem o modo de inicialização.",
+    "O ADC2 (GPIO5) não é confiável neste chip. Use GPIO0 a GPIO4 para leituras analógicas.",
+    "Não tem Bluetooth clássico, DAC nem sensor de toque.",
+    "É uma placa genérica: confira a serigrafia, pois há variações entre fabricantes."
+  ],
+  "datasheet": {
+    "titulo": "ESP32-C3 Series Datasheet",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf"
+  },
+  "documentacao": {
+    "titulo": "Referência de GPIO do ESP32-C3",
+    "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/peripherals/gpio.html"
+  },
+  "pinos": [
+    {
+      "id": "GPIO5",
+      "rotulo": "5",
+      "tipo": "gpio",
+      "gpio": 5,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2_CH0"
+        },
+        {
+          "tipo": "spi",
+          "nome": "MISO"
+        },
+        {
+          "tipo": "jtag",
+          "nome": "MTDI"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Leitura analógica não confiável (ADC2). Use como pino digital."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO6",
+      "rotulo": "6",
+      "tipo": "gpio",
+      "gpio": 6,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "spi",
+          "nome": "MOSI"
+        },
+        {
+          "tipo": "jtag",
+          "nome": "MTCK"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO7",
+      "rotulo": "7",
+      "tipo": "gpio",
+      "gpio": 7,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "spi",
+          "nome": "SS"
+        },
+        {
+          "tipo": "jtag",
+          "nome": "MTDO"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO8",
+      "rotulo": "8",
+      "tipo": "gpio",
+      "gpio": 8,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "i2c",
+          "nome": "SDA"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Pino de inicialização: não force nível baixo ao ligar. Também aciona o LED da placa, aceso em nível baixo."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO9",
+      "rotulo": "9",
+      "tipo": "gpio",
+      "gpio": 9,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "i2c",
+          "nome": "SCL"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Pino de inicialização ligado ao botão BOOT: em nível baixo ao ligar, entra em modo de gravação."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO10",
+      "rotulo": "10",
+      "tipo": "gpio",
+      "gpio": 10,
+      "direcao": "es",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO20",
+      "rotulo": "RX",
+      "tipo": "gpio",
+      "gpio": 20,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "uart",
+          "nome": "RX0"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO21",
+      "rotulo": "TX",
+      "tipo": "gpio",
+      "gpio": 21,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "uart",
+          "nome": "TX0"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Emite mensagens durante a inicialização."
+        }
+      ],
+      "lado": "esq"
+    },
+    {
+      "id": "5V",
+      "rotulo": "5V",
+      "tipo": "alimentacao",
+      "tensao": "5 V",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir",
+      "limiteMa": 400
+    },
+    {
+      "id": "GND",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "3V3",
+      "rotulo": "3V3",
+      "tipo": "alimentacao",
+      "tensao": "3,3 V",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir",
+      "limiteMa": 200
+    },
+    {
+      "id": "GPIO4",
+      "rotulo": "4",
+      "tipo": "gpio",
+      "gpio": 4,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH4"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SCK"
+        },
+        {
+          "tipo": "jtag",
+          "nome": "MTMS"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO3",
+      "rotulo": "3",
+      "tipo": "gpio",
+      "gpio": 3,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH3"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO2",
+      "rotulo": "2",
+      "tipo": "gpio",
+      "gpio": 2,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH2"
+        }
+      ],
+      "avisos": [
+        {
+          "nivel": "alerta",
+          "texto": "Pino de inicialização: mantenha em nível alto ou sem ligação ao ligar."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO1",
+      "rotulo": "1",
+      "tipo": "gpio",
+      "gpio": 1,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH1"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO0",
+      "rotulo": "0",
+      "tipo": "gpio",
+      "gpio": 0,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1_CH0"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    }
+  ],
+  "termos": [
+    "esp32-c3",
+    "esp32 c3",
+    "c3 super mini"
+  ],
+  "entreFileiras": 6
+}

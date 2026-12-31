@@ -1,0 +1,281 @@
+{
+  "id": "irrigacao-automatica",
+  "resumo": "Mede a umidade do solo e liga a bomba quando a terra está seca.",
+  "conteudo": {
+    "nome": "Irrigação automática",
+    "autor": "",
+    "turma": "",
+    "ideia": {
+      "descricao": "Vaso ou canteiro com sensor capacitivo de umidade. Quando a terra seca, o relé liga a bomba. O display mostra a umidade.",
+      "requisitos": [
+        {
+          "id": "r1",
+          "texto": "Medir a umidade do solo"
+        },
+        {
+          "id": "r2",
+          "texto": "Ligar a bomba com umidade abaixo de 35 %"
+        },
+        {
+          "id": "r3",
+          "texto": "Mostrar a umidade no display"
+        }
+      ]
+    },
+    "placaId": "esp32-c3-super-mini",
+    "itens": [
+      {
+        "id": "m1",
+        "ref": "PS1",
+        "componenteId": "fonte-5v",
+        "parametros": {
+          "corrente": "2 A"
+        }
+      },
+      {
+        "id": "m2",
+        "ref": "U1",
+        "componenteId": "umidade-solo-capacitivo",
+        "parametros": {}
+      },
+      {
+        "id": "m3",
+        "ref": "DS1",
+        "componenteId": "oled-ssd1306",
+        "parametros": {
+          "endereco": "0x3C"
+        }
+      },
+      {
+        "id": "m4",
+        "ref": "K1",
+        "componenteId": "rele-5v-1ch",
+        "parametros": {
+          "acionamento": "Nível baixo"
+        }
+      },
+      {
+        "id": "m5",
+        "ref": "M1",
+        "componenteId": "bomba-agua-5v",
+        "parametros": {}
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "m7",
+        "de": {
+          "item": "m1",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m8",
+        "de": {
+          "item": "m3",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m9",
+        "de": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m10",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO6"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "SDA"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m11",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO7"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "SCL"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m12",
+        "de": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m13",
+        "de": {
+          "item": "m2",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m14",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO3"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "AOUT"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m15",
+        "de": {
+          "item": "placa",
+          "pino": "5V"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m16",
+        "de": {
+          "item": "m4",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m17",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO10"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "IN"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m18",
+        "de": {
+          "item": "m1",
+          "pino": "V+"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "COM"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m19",
+        "de": {
+          "item": "m4",
+          "pino": "NO"
+        },
+        "para": {
+          "item": "m5",
+          "pino": "+"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m20",
+        "de": {
+          "item": "m5",
+          "pino": "-"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND"
+        },
+        "sinal": null,
+        "cor": null
+      }
+    ],
+    "posicoes": {},
+    "materiais": {
+      "ajustes": {},
+      "extras": []
+    },
+    "logica": {
+      "intervaloMs": 2000,
+      "regras": [
+        {
+          "id": "m6",
+          "condicoes": [
+            {
+              "item": "m2",
+              "leitura": "umidade",
+              "op": "menor",
+              "valor": 35
+            }
+          ],
+          "acao": {
+            "item": "m4",
+            "comando": "ligar",
+            "argumento": ""
+          }
+        }
+      ],
+      "mqtt": null
+    },
+    "codigo": {
+      "didatico": true,
+      "manual": null,
+      "versoes": []
+    }
+  }
+}

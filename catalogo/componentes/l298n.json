@@ -1,0 +1,299 @@
+{
+  "id": "l298n",
+  "nome": "Ponte H dupla L298N",
+  "categoria": "atuador",
+  "descricao": "Controla sentido e velocidade de dois motores DC de até 2 A.",
+  "prefixo": "U",
+  "forma": "modulo",
+  "cor": "#c0322b",
+  "pinos": [
+    {
+      "id": "12V",
+      "nome": "12V",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação dos motores"
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "5V",
+      "nome": "5V",
+      "tipo": "alimentacao",
+      "descricao": "Saída de 5 V com o jumper do regulador; entrada sem ele",
+      "fornece": 5
+    },
+    {
+      "id": "ENA",
+      "nome": "ENA",
+      "tipo": "digital",
+      "descricao": "Velocidade do motor A (PWM)"
+    },
+    {
+      "id": "IN1",
+      "nome": "IN1",
+      "tipo": "digital",
+      "descricao": "Sentido do motor A"
+    },
+    {
+      "id": "IN2",
+      "nome": "IN2",
+      "tipo": "digital",
+      "descricao": "Sentido do motor A"
+    },
+    {
+      "id": "IN3",
+      "nome": "IN3",
+      "tipo": "digital",
+      "descricao": "Sentido do motor B"
+    },
+    {
+      "id": "IN4",
+      "nome": "IN4",
+      "tipo": "digital",
+      "descricao": "Sentido do motor B"
+    },
+    {
+      "id": "ENB",
+      "nome": "ENB",
+      "tipo": "digital",
+      "descricao": "Velocidade do motor B (PWM)"
+    },
+    {
+      "id": "OUT1",
+      "nome": "OUT1",
+      "tipo": "potencia",
+      "descricao": "Motor A"
+    },
+    {
+      "id": "OUT2",
+      "nome": "OUT2",
+      "tipo": "potencia",
+      "descricao": "Motor A"
+    },
+    {
+      "id": "OUT3",
+      "nome": "OUT3",
+      "tipo": "potencia",
+      "descricao": "Motor B"
+    },
+    {
+      "id": "OUT4",
+      "nome": "OUT4",
+      "tipo": "potencia",
+      "descricao": "Motor B"
+    }
+  ],
+  "tensao": {
+    "min": 5,
+    "max": 35,
+    "nota": "Alimentação dos motores. Com o jumper do regulador, use até 12 V."
+  },
+  "corrente": {
+    "maximaMa": 2000,
+    "nota": "Por canal."
+  },
+  "parametros": [],
+  "cuidados": [
+    "Perde cerca de 2 V internamente: considere isso na escolha da fonte.",
+    "Una o GND da fonte dos motores ao GND da placa."
+  ],
+  "exemplos": [
+    "Robô de duas rodas",
+    "Esteira transportadora"
+  ],
+  "bibliotecas": [],
+  "datasheet": {
+    "titulo": "L298",
+    "url": "https://www.st.com/resource/en/datasheet/l298.pdf"
+  },
+  "termos": [
+    "l298n",
+    "ponte h"
+  ],
+  "termosGenericos": [
+    "robo",
+    "carrinho"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "ENA",
+        "de": [
+          "ENA"
+        ],
+        "uso": "pwm"
+      },
+      {
+        "id": "IN1",
+        "de": [
+          "IN1"
+        ],
+        "uso": "saida"
+      },
+      {
+        "id": "IN2",
+        "de": [
+          "IN2"
+        ],
+        "uso": "saida"
+      },
+      {
+        "id": "IN3",
+        "de": [
+          "IN3"
+        ],
+        "uso": "saida"
+      },
+      {
+        "id": "IN4",
+        "de": [
+          "IN4"
+        ],
+        "uso": "saida"
+      },
+      {
+        "id": "ENB",
+        "de": [
+          "ENB"
+        ],
+        "uso": "pwm"
+      }
+    ],
+    "montagem": [
+      {
+        "de": "12V",
+        "para": "fonte"
+      },
+      {
+        "de": "5V",
+        "para": "solto"
+      }
+    ],
+    "funcoes": [
+      "//~ Motor esquerdo em OUT1/OUT2 e direito em OUT3/OUT4. Velocidade de -255 (ré) a 255.",
+      "void [[v]]_mover(int esquerda, int direita) {",
+      "  digitalWrite([[PINO.IN1]], esquerda > 0 ? HIGH : LOW);",
+      "  digitalWrite([[PINO.IN2]], esquerda < 0 ? HIGH : LOW);",
+      "  analogWrite([[PINO.ENA]], abs(esquerda));",
+      "  digitalWrite([[PINO.IN3]], direita > 0 ? HIGH : LOW);",
+      "  digitalWrite([[PINO.IN4]], direita < 0 ? HIGH : LOW);",
+      "  analogWrite([[PINO.ENB]], abs(direita));",
+      "}"
+    ],
+    "setup": [
+      "pinMode([[PINO.IN1]], OUTPUT);",
+      "pinMode([[PINO.IN2]], OUTPUT);",
+      "pinMode([[PINO.IN3]], OUTPUT);",
+      "pinMode([[PINO.IN4]], OUTPUT);",
+      "pinMode([[PINO.ENA]], OUTPUT);",
+      "pinMode([[PINO.ENB]], OUTPUT);",
+      "[[v]]_mover(0, 0);"
+    ],
+    "comandos": [
+      {
+        "id": "frente",
+        "nome": "Avançar",
+        "argumento": {
+          "tipo": "numero",
+          "nome": "Velocidade",
+          "min": 0,
+          "max": 255,
+          "padrao": "180"
+        },
+        "codigo": [
+          "[[v]]_mover([[ARG]], [[ARG]]);"
+        ]
+      },
+      {
+        "id": "re",
+        "nome": "Recuar",
+        "argumento": {
+          "tipo": "numero",
+          "nome": "Velocidade",
+          "min": 0,
+          "max": 255,
+          "padrao": "180"
+        },
+        "codigo": [
+          "[[v]]_mover(-[[ARG]], -[[ARG]]);"
+        ]
+      },
+      {
+        "id": "esquerda",
+        "nome": "Virar à esquerda",
+        "argumento": {
+          "tipo": "numero",
+          "nome": "Velocidade",
+          "min": 0,
+          "max": 255,
+          "padrao": "180"
+        },
+        "codigo": [
+          "[[v]]_mover(0, [[ARG]]);"
+        ]
+      },
+      {
+        "id": "direita",
+        "nome": "Virar à direita",
+        "argumento": {
+          "tipo": "numero",
+          "nome": "Velocidade",
+          "min": 0,
+          "max": 255,
+          "padrao": "180"
+        },
+        "codigo": [
+          "[[v]]_mover([[ARG]], 0);"
+        ]
+      },
+      {
+        "id": "parar",
+        "nome": "Parar",
+        "codigo": [
+          "[[v]]_mover(0, 0);"
+        ]
+      }
+    ],
+    "repouso": {
+      "comando": "parar"
+    }
+  },
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      43,
+      43,
+      27
+    ]
+  },
+  "conduz": [
+    {
+      "a": "12V",
+      "b": "OUT1",
+      "modo": "ponte",
+      "quedaV": 2
+    },
+    {
+      "a": "12V",
+      "b": "OUT2",
+      "modo": "ponte",
+      "quedaV": 2
+    },
+    {
+      "a": "12V",
+      "b": "OUT3",
+      "modo": "ponte",
+      "quedaV": 2
+    },
+    {
+      "a": "12V",
+      "b": "OUT4",
+      "modo": "ponte",
+      "quedaV": 2
+    }
+  ]
+}

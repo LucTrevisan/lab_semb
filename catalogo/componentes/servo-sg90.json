@@ -1,0 +1,138 @@
+{
+  "id": "servo-sg90",
+  "nome": "Micro servo SG90",
+  "categoria": "atuador",
+  "descricao": "Motor com controle de posição de 0 a 180°, para cargas leves (cerca de 1,8 kgf·cm).",
+  "prefixo": "M",
+  "forma": "servo",
+  "cor": "#2f6fd0",
+  "pinos": [
+    {
+      "id": "PWM",
+      "nome": "PWM",
+      "tipo": "digital",
+      "descricao": "Sinal de controle (laranja), 50 Hz"
+    },
+    {
+      "id": "V+",
+      "nome": "V+",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação (vermelho)"
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (marrom)"
+    }
+  ],
+  "tensao": {
+    "min": 4.8,
+    "max": 6
+  },
+  "corrente": {
+    "tipicaMa": 200,
+    "maximaMa": 700,
+    "nota": "Valor aproximado com o eixo travado."
+  },
+  "parametros": [],
+  "cuidados": [
+    "Não alimente pelo pino da placa. Use fonte de 5 V e una os GNDs.",
+    "Não force o eixo com a mão."
+  ],
+  "exemplos": [
+    "Cancela de estacionamento",
+    "Garra robótica"
+  ],
+  "bibliotecas": [
+    "Servo",
+    "ESP32Servo"
+  ],
+  "datasheet": {
+    "titulo": "SG90",
+    "url": "https://components101.com/sites/default/files/component_datasheet/SG90%20Servo%20Motor%20Datasheet.pdf"
+  },
+  "termos": [
+    "servo",
+    "servo motor",
+    "sg90"
+  ],
+  "termosGenericos": [
+    "cancela"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "PWM",
+        "de": [
+          "PWM"
+        ],
+        "uso": "saida"
+      }
+    ],
+    "montagem": [
+      {
+        "de": "V+",
+        "para": "fonte"
+      }
+    ],
+    "inclui": [
+      "<Servo.h>"
+    ],
+    "globais": [
+      "Servo [[v]]_servo;"
+    ],
+    "setup": [
+      "[[v]]_servo.attach([[PINO.PWM]]);",
+      "[[v]]_servo.write(0);"
+    ],
+    "comandos": [
+      {
+        "id": "angulo",
+        "nome": "Ir para o ângulo",
+        "argumento": {
+          "tipo": "numero",
+          "nome": "Ângulo",
+          "min": 0,
+          "max": 180,
+          "padrao": "90",
+          "unidade": "graus"
+        },
+        "codigo": [
+          "[[v]]_servo.write([[ARG]]);"
+        ]
+      }
+    ],
+    "repouso": {
+      "comando": "angulo",
+      "argumento": "0"
+    },
+    "variantes": {
+      "esp32": {
+        "inclui": [
+          "<ESP32Servo.h>"
+        ],
+        "bibliotecas": [
+          "ESP32Servo"
+        ]
+      },
+      "avr": {
+        "bibliotecas": [
+          "Servo"
+        ]
+      },
+      "rp2040": {
+        "bibliotecas": []
+      }
+    }
+  },
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      23,
+      12,
+      29
+    ]
+  },
+  "cargaMecanica": true
+}

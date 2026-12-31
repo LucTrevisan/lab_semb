@@ -1,0 +1,94 @@
+{
+  "id": "hc-sr501",
+  "nome": "Sensor de presença PIR HC-SR501",
+  "categoria": "sensor",
+  "descricao": "Detecta movimento de pessoas pela variação de infravermelho, a até 7 m.",
+  "prefixo": "U",
+  "forma": "pir",
+  "cor": "#3a7d4f",
+  "pinos": [
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "OUT",
+      "nome": "OUT",
+      "tipo": "digital",
+      "descricao": "Saída: 3,3 V quando há movimento",
+      "nivel": 3.3
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    }
+  ],
+  "tensao": {
+    "min": 5,
+    "max": 20,
+    "nota": "Tensão no módulo. A saída é de 3,3 V."
+  },
+  "corrente": {
+    "tipicaMa": 0.065
+  },
+  "parametros": [],
+  "cuidados": [
+    "Aguarde cerca de 1 min após ligar para estabilizar.",
+    "Tempo e sensibilidade são ajustados nos trimpots do módulo."
+  ],
+  "exemplos": [
+    "Alarme",
+    "Iluminação automática"
+  ],
+  "bibliotecas": [],
+  "datasheet": {
+    "titulo": "Guia de sensores PIR (Adafruit)",
+    "url": "https://cdn-learn.adafruit.com/downloads/pdf/pir-passive-infrared-proximity-motion-sensor.pdf"
+  },
+  "termos": [
+    "hc-sr501",
+    "hcsr501",
+    "pir"
+  ],
+  "termosGenericos": [
+    "presenca",
+    "movimento"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "OUT",
+        "de": [
+          "OUT"
+        ],
+        "uso": "entrada"
+      }
+    ],
+    "setup": [
+      "pinMode([[PINO.OUT]], INPUT);"
+    ],
+    "rapida": true,
+    "ler": [
+      "[[v]]_movimento = digitalRead([[PINO.OUT]]) == HIGH;"
+    ],
+    "leituras": [
+      {
+        "id": "movimento",
+        "nome": "Movimento",
+        "tipo": "sim-nao"
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      32,
+      24,
+      26
+    ]
+  }
+}

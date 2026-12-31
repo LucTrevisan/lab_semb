@@ -1,0 +1,156 @@
+{
+  "id": "rele-5v-1ch",
+  "nome": "Módulo relé 5 V, 1 canal",
+  "categoria": "atuador",
+  "descricao": "Chave eletromecânica que isola a carga do circuito de controle.",
+  "prefixo": "K",
+  "forma": "rele",
+  "cor": "#2464b4",
+  "pinos": [
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "IN",
+      "nome": "IN",
+      "tipo": "digital",
+      "descricao": "Comando. Em muitos módulos, aciona em nível baixo",
+      "altoMinimo": 0.7
+    },
+    {
+      "id": "COM",
+      "nome": "COM",
+      "tipo": "potencia",
+      "descricao": "Contato comum"
+    },
+    {
+      "id": "NO",
+      "nome": "NO",
+      "tipo": "potencia",
+      "descricao": "Contato normalmente aberto"
+    },
+    {
+      "id": "NC",
+      "nome": "NC",
+      "tipo": "potencia",
+      "descricao": "Contato normalmente fechado"
+    }
+  ],
+  "tensao": {
+    "min": 4.75,
+    "max": 5.25
+  },
+  "corrente": {
+    "tipicaMa": 70,
+    "maximaMa": 90,
+    "nota": "Com a bobina acionada."
+  },
+  "parametros": [
+    {
+      "id": "acionamento",
+      "nome": "Acionamento",
+      "opcoes": [
+        "Nível baixo",
+        "Nível alto"
+      ],
+      "padrao": "Nível baixo"
+    }
+  ],
+  "cuidados": [
+    "Em aula, comute somente extra-baixa tensão. Rede elétrica exige profissional habilitado e a NR-10.",
+    "Alguns módulos não reconhecem 3,3 V como nível alto. Teste antes."
+  ],
+  "exemplos": [
+    "Acionamento de bomba",
+    "Automação residencial"
+  ],
+  "bibliotecas": [],
+  "datasheet": {
+    "titulo": "Relé SRD-05VDC-SL-C",
+    "url": "https://www.circuitbasics.com/wp-content/uploads/2015/11/SRD-05VDC-SL-C-Datasheet.pdf"
+  },
+  "termos": [
+    "rele",
+    "modulo rele"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "IN",
+        "de": [
+          "IN"
+        ],
+        "uso": "saida"
+      }
+    ],
+    "mapas": {
+      "on": {
+        "parametro": "acionamento",
+        "valores": {
+          "Nível baixo": "LOW",
+          "Nível alto": "HIGH"
+        }
+      },
+      "off": {
+        "parametro": "acionamento",
+        "valores": {
+          "Nível baixo": "HIGH",
+          "Nível alto": "LOW"
+        }
+      }
+    },
+    "setup": [
+      "//~ Módulo com acionamento em [[param.acionamento]]: [[mapa.on]] fecha o contato.",
+      "pinMode([[PINO.IN]], OUTPUT);",
+      "digitalWrite([[PINO.IN]], [[mapa.off]]);"
+    ],
+    "comandos": [
+      {
+        "id": "ligar",
+        "nome": "Ligar",
+        "codigo": [
+          "digitalWrite([[PINO.IN]], [[mapa.on]]);"
+        ]
+      },
+      {
+        "id": "desligar",
+        "nome": "Desligar",
+        "codigo": [
+          "digitalWrite([[PINO.IN]], [[mapa.off]]);"
+        ]
+      }
+    ],
+    "repouso": {
+      "comando": "desligar"
+    }
+  },
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      26,
+      50,
+      18
+    ]
+  },
+  "conduz": [
+    {
+      "a": "COM",
+      "b": "NO",
+      "modo": "comutado"
+    },
+    {
+      "a": "COM",
+      "b": "NC",
+      "modo": "comutado"
+    }
+  ]
+}

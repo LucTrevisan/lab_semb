@@ -1,0 +1,848 @@
+{
+  "id": "raspberry-pi-pico",
+  "nome": "Raspberry Pi Pico",
+  "resumo": "Placa com dois núcleos, muitos GPIOs e gravação por arrastar arquivo. Não tem comunicação sem fio.",
+  "mcu": {
+    "modelo": "RP2040",
+    "nucleo": "Arm Cortex-M0+, 2 núcleos, 32 bits",
+    "clockMHz": 133,
+    "flash": "2 MB",
+    "ram": "264 KB"
+  },
+  "semFio": [],
+  "usb": "Micro-USB, nativo do chip",
+  "dimensoesMm": {
+    "largura": 21,
+    "comprimento": 51
+  },
+  "tensaoLogica": 3.3,
+  "toleraEntrada5V": false,
+  "prefixoGpio": "GP",
+  "correnteGpio": {
+    "maximaMa": 12,
+    "nota": "Maior corrente configurável por pino. A soma de todos os GPIOs não deve passar de 50 mA.",
+    "recomendadaMa": 12,
+    "totalMa": 50
+  },
+  "alimentacao": [
+    {
+      "pino": "USB",
+      "faixa": "5 V",
+      "nota": "Forma mais simples de alimentar durante a aula."
+    },
+    {
+      "pino": "VSYS",
+      "faixa": "1,8 a 5,5 V",
+      "nota": "Entrada para bateria ou fonte. Com o USB conectado, use um diodo Schottky em série."
+    },
+    {
+      "pino": "VBUS",
+      "faixa": "5 V",
+      "nota": "Só tem tensão com o USB conectado."
+    },
+    {
+      "pino": "3V3",
+      "faixa": "3,3 V",
+      "nota": "Saída para sensores. Mantenha o consumo abaixo de 300 mA."
+    }
+  ],
+  "remapeavel": [],
+  "ladoUsb": "topo",
+  "pinos": [
+    {
+      "id": "GPIO0",
+      "rotulo": "GP0",
+      "tipo": "gpio",
+      "gpio": 0,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM0A"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C0 SDA"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 RX"
+        },
+        {
+          "tipo": "uart",
+          "nome": "UART0 TX"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO1",
+      "rotulo": "GP1",
+      "tipo": "gpio",
+      "gpio": 1,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM0B"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C0 SCL"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 CS"
+        },
+        {
+          "tipo": "uart",
+          "nome": "UART0 RX"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GND1",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO2",
+      "rotulo": "GP2",
+      "tipo": "gpio",
+      "gpio": 2,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM1A"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C1 SDA"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 SCK"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO3",
+      "rotulo": "GP3",
+      "tipo": "gpio",
+      "gpio": 3,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM1B"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C1 SCL"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 TX"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO4",
+      "rotulo": "GP4",
+      "tipo": "gpio",
+      "gpio": 4,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM2A"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C0 SDA"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 RX"
+        },
+        {
+          "tipo": "uart",
+          "nome": "UART1 TX"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO5",
+      "rotulo": "GP5",
+      "tipo": "gpio",
+      "gpio": 5,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM2B"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C0 SCL"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 CS"
+        },
+        {
+          "tipo": "uart",
+          "nome": "UART1 RX"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GND2",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO6",
+      "rotulo": "GP6",
+      "tipo": "gpio",
+      "gpio": 6,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM3A"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C1 SDA"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 SCK"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO7",
+      "rotulo": "GP7",
+      "tipo": "gpio",
+      "gpio": 7,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM3B"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C1 SCL"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 TX"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO8",
+      "rotulo": "GP8",
+      "tipo": "gpio",
+      "gpio": 8,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM4A"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C0 SDA"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI1 RX"
+        },
+        {
+          "tipo": "uart",
+          "nome": "UART1 TX"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO9",
+      "rotulo": "GP9",
+      "tipo": "gpio",
+      "gpio": 9,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM4B"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C0 SCL"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI1 CS"
+        },
+        {
+          "tipo": "uart",
+          "nome": "UART1 RX"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GND3",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO10",
+      "rotulo": "GP10",
+      "tipo": "gpio",
+      "gpio": 10,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM5A"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C1 SDA"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI1 SCK"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO11",
+      "rotulo": "GP11",
+      "tipo": "gpio",
+      "gpio": 11,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM5B"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C1 SCL"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI1 TX"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO12",
+      "rotulo": "GP12",
+      "tipo": "gpio",
+      "gpio": 12,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM6A"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C0 SDA"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI1 RX"
+        },
+        {
+          "tipo": "uart",
+          "nome": "UART0 TX"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO13",
+      "rotulo": "GP13",
+      "tipo": "gpio",
+      "gpio": 13,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM6B"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C0 SCL"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI1 CS"
+        },
+        {
+          "tipo": "uart",
+          "nome": "UART0 RX"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GND4",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO14",
+      "rotulo": "GP14",
+      "tipo": "gpio",
+      "gpio": 14,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM7A"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C1 SDA"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI1 SCK"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "GPIO15",
+      "rotulo": "GP15",
+      "tipo": "gpio",
+      "gpio": 15,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM7B"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C1 SCL"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI1 TX"
+        }
+      ],
+      "avisos": [],
+      "lado": "esq"
+    },
+    {
+      "id": "VBUS",
+      "rotulo": "VBUS",
+      "tipo": "alimentacao",
+      "tensao": "5 V (do USB)",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir",
+      "limiteMa": 400
+    },
+    {
+      "id": "VSYS",
+      "rotulo": "VSYS",
+      "tipo": "alimentacao",
+      "tensao": "1,8 a 5,5 V",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GND5",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "3V3_EN",
+      "rotulo": "3V3_EN",
+      "tipo": "controle",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Em nível baixo, desliga o regulador de 3,3 V."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "3V3",
+      "rotulo": "3V3",
+      "tipo": "alimentacao",
+      "tensao": "3,3 V",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir",
+      "limiteMa": 300
+    },
+    {
+      "id": "ADC_VREF",
+      "rotulo": "ADC_VREF",
+      "tipo": "controle",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Referência do conversor analógico."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO28",
+      "rotulo": "GP28",
+      "tipo": "gpio",
+      "gpio": 28,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC2"
+        },
+        {
+          "tipo": "pwm",
+          "nome": "PWM6A"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "AGND",
+      "rotulo": "AGND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO27",
+      "rotulo": "GP27",
+      "tipo": "gpio",
+      "gpio": 27,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC1"
+        },
+        {
+          "tipo": "pwm",
+          "nome": "PWM5B"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C1 SCL"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO26",
+      "rotulo": "GP26",
+      "tipo": "gpio",
+      "gpio": 26,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "adc",
+          "nome": "ADC0"
+        },
+        {
+          "tipo": "pwm",
+          "nome": "PWM5A"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C1 SDA"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "RUN",
+      "rotulo": "RUN",
+      "tipo": "controle",
+      "funcoes": [],
+      "avisos": [
+        {
+          "nivel": "info",
+          "texto": "Em nível baixo, reinicia a placa."
+        }
+      ],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO22",
+      "rotulo": "GP22",
+      "tipo": "gpio",
+      "gpio": 22,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM3A"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C1 SDA"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 SCK"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GND6",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO21",
+      "rotulo": "GP21",
+      "tipo": "gpio",
+      "gpio": 21,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM2B"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C0 SCL"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 CS"
+        },
+        {
+          "tipo": "uart",
+          "nome": "UART1 RX"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO20",
+      "rotulo": "GP20",
+      "tipo": "gpio",
+      "gpio": 20,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM2A"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C0 SDA"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 RX"
+        },
+        {
+          "tipo": "uart",
+          "nome": "UART1 TX"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO19",
+      "rotulo": "GP19",
+      "tipo": "gpio",
+      "gpio": 19,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM1B"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C1 SCL"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 TX"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO18",
+      "rotulo": "GP18",
+      "tipo": "gpio",
+      "gpio": 18,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM1A"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C1 SDA"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 SCK"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GND7",
+      "rotulo": "GND",
+      "tipo": "gnd",
+      "funcoes": [],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO17",
+      "rotulo": "GP17",
+      "tipo": "gpio",
+      "gpio": 17,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM0B"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C0 SCL"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 CS"
+        },
+        {
+          "tipo": "uart",
+          "nome": "UART0 RX"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    },
+    {
+      "id": "GPIO16",
+      "rotulo": "GP16",
+      "tipo": "gpio",
+      "gpio": 16,
+      "direcao": "es",
+      "funcoes": [
+        {
+          "tipo": "pwm",
+          "nome": "PWM0A"
+        },
+        {
+          "tipo": "i2c",
+          "nome": "I2C0 SDA"
+        },
+        {
+          "tipo": "spi",
+          "nome": "SPI0 RX"
+        },
+        {
+          "tipo": "uart",
+          "nome": "UART0 TX"
+        }
+      ],
+      "avisos": [],
+      "lado": "dir"
+    }
+  ],
+  "cor": "#2d7a4f",
+  "fqbn": "rp2040:rp2040:rpipico",
+  "limitacoes": [
+    "Os GPIOs não toleram 5 V.",
+    "Só há três entradas analógicas nos pinos: GP26, GP27 e GP28.",
+    "Pinos cujo número difere em 16 compartilham o mesmo canal PWM.",
+    "O LED da placa usa GP25, que não está nos pinos laterais."
+  ],
+  "datasheet": {
+    "titulo": "Raspberry Pi Pico Datasheet",
+    "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf"
+  },
+  "documentacao": {
+    "titulo": "Getting started with Raspberry Pi Pico",
+    "url": "https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf"
+  },
+  "termos": [
+    "pi pico",
+    "pico"
+  ],
+  "entreFileiras": 7
+}

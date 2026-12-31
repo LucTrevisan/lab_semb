@@ -1,0 +1,93 @@
+{
+  "id": "bomba-agua-5v",
+  "nome": "Mini bomba de água 3 a 6 V",
+  "categoria": "atuador",
+  "descricao": "Bomba submersível para pequenos volumes, de cerca de 80 a 120 L/h.",
+  "prefixo": "M",
+  "forma": "motor",
+  "cor": "#dfe5e8",
+  "pinos": [
+    {
+      "id": "+",
+      "nome": "+",
+      "tipo": "potencia",
+      "descricao": "Positivo (vermelho)"
+    },
+    {
+      "id": "-",
+      "nome": "-",
+      "tipo": "potencia",
+      "descricao": "Negativo (preto)"
+    }
+  ],
+  "tensao": {
+    "min": 3,
+    "max": 6
+  },
+  "corrente": {
+    "tipicaMa": 200,
+    "maximaMa": 300,
+    "nota": "Valor aproximado. Varia com o fabricante."
+  },
+  "parametros": [],
+  "cuidados": [
+    "Acione por relé ou MOSFET, com diodo de proteção.",
+    "Não funcione a seco.",
+    "Mantenha a parte eletrônica longe da água."
+  ],
+  "exemplos": [
+    "Irrigação automática",
+    "Fonte decorativa"
+  ],
+  "bibliotecas": [],
+  "datasheet": null,
+  "termos": [
+    "bomba",
+    "bomba de agua"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "ACAO",
+        "de": [
+          "+",
+          "-"
+        ],
+        "uso": "saida"
+      }
+    ],
+    "indireto": true,
+    "setup": [
+      "pinMode([[PINO.ACAO]], OUTPUT);",
+      "digitalWrite([[PINO.ACAO]], [[DESLIGADO.ACAO]]);"
+    ],
+    "comandos": [
+      {
+        "id": "ligar",
+        "nome": "Ligar",
+        "codigo": [
+          "digitalWrite([[PINO.ACAO]], [[LIGADO.ACAO]]);"
+        ]
+      },
+      {
+        "id": "desligar",
+        "nome": "Desligar",
+        "codigo": [
+          "digitalWrite([[PINO.ACAO]], [[DESLIGADO.ACAO]]);"
+        ]
+      }
+    ],
+    "repouso": {
+      "comando": "desligar"
+    }
+  },
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      45,
+      24,
+      24
+    ]
+  },
+  "cargaMecanica": true
+}

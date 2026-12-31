@@ -1,0 +1,222 @@
+{
+  "id": "sensor-presenca",
+  "resumo": "Fecha um relé enquanto houver movimento no ambiente.",
+  "conteudo": {
+    "nome": "Sensor de presença",
+    "autor": "",
+    "turma": "",
+    "ideia": {
+      "descricao": "Interruptor por presença com sensor PIR. O tempo ligado é ajustado no próprio sensor. Em aula, comute somente extra-baixa tensão.",
+      "requisitos": [
+        {
+          "id": "r1",
+          "texto": "Detectar movimento"
+        },
+        {
+          "id": "r2",
+          "texto": "Ligar o relé durante a detecção"
+        }
+      ]
+    },
+    "placaId": "arduino-nano",
+    "itens": [
+      {
+        "id": "m1",
+        "ref": "U1",
+        "componenteId": "hc-sr501",
+        "parametros": {}
+      },
+      {
+        "id": "m2",
+        "ref": "K1",
+        "componenteId": "rele-5v-1ch",
+        "parametros": {
+          "acionamento": "Nível baixo"
+        }
+      },
+      {
+        "id": "m3",
+        "ref": "LED1",
+        "componenteId": "led",
+        "parametros": {
+          "cor": "Verde"
+        }
+      },
+      {
+        "id": "m13",
+        "ref": "R1",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "220 Ω"
+        }
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "m6",
+        "de": {
+          "item": "placa",
+          "pino": "5V"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m7",
+        "de": {
+          "item": "m1",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m8",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO8"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "OUT"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m9",
+        "de": {
+          "item": "placa",
+          "pino": "5V"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m10",
+        "de": {
+          "item": "m2",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m11",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO7"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "IN"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m12",
+        "de": {
+          "item": "m3",
+          "pino": "K"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m14",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO4"
+        },
+        "para": {
+          "item": "m13",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m15",
+        "de": {
+          "item": "m13",
+          "pino": "2"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "A"
+        },
+        "sinal": null,
+        "cor": null
+      }
+    ],
+    "posicoes": {},
+    "materiais": {
+      "ajustes": {},
+      "extras": []
+    },
+    "logica": {
+      "intervaloMs": 2000,
+      "regras": [
+        {
+          "id": "m4",
+          "condicoes": [
+            {
+              "item": "m1",
+              "leitura": "movimento",
+              "op": "sim",
+              "valor": 0
+            }
+          ],
+          "acao": {
+            "item": "m2",
+            "comando": "ligar",
+            "argumento": ""
+          }
+        },
+        {
+          "id": "m5",
+          "condicoes": [
+            {
+              "item": "m1",
+              "leitura": "movimento",
+              "op": "sim",
+              "valor": 0
+            }
+          ],
+          "acao": {
+            "item": "m3",
+            "comando": "ligar",
+            "argumento": ""
+          }
+        }
+      ],
+      "mqtt": null
+    },
+    "codigo": {
+      "didatico": true,
+      "manual": null,
+      "versoes": []
+    }
+  }
+}

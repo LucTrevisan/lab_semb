@@ -1,0 +1,118 @@
+{
+  "id": "tcrt5000",
+  "nome": "Módulo seguidor de linha TCRT5000",
+  "categoria": "sensor",
+  "descricao": "Par infravermelho que distingue superfícies claras e escuras a poucos milímetros.",
+  "prefixo": "U",
+  "forma": "modulo",
+  "cor": "#2c6fa8",
+  "pinos": [
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "DO",
+      "nome": "DO",
+      "tipo": "digital",
+      "descricao": "Saída digital com limiar ajustável",
+      "nivel": "vcc"
+    },
+    {
+      "id": "AO",
+      "nome": "AO",
+      "tipo": "analogico",
+      "descricao": "Saída analógica",
+      "nivel": "vcc"
+    }
+  ],
+  "tensao": {
+    "min": 3.3,
+    "max": 5
+  },
+  "corrente": {
+    "tipicaMa": 20,
+    "nota": "Valor aproximado do módulo."
+  },
+  "parametros": [],
+  "cuidados": [
+    "Ajuste o trimpot sobre a pista real.",
+    "Luz solar direta interfere na leitura."
+  ],
+  "exemplos": [
+    "Robô seguidor de linha",
+    "Contador de voltas"
+  ],
+  "bibliotecas": [],
+  "datasheet": {
+    "titulo": "TCRT5000",
+    "url": "https://www.vishay.com/docs/83760/tcrt5000.pdf"
+  },
+  "termos": [
+    "tcrt5000",
+    "seguidor de linha",
+    "sensor de linha"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "DO",
+        "de": [
+          "DO"
+        ],
+        "uso": "entrada",
+        "opcional": true
+      },
+      {
+        "id": "AO",
+        "de": [
+          "AO"
+        ],
+        "uso": "analogico",
+        "opcional": true,
+        "automatico": false
+      }
+    ],
+    "rapida": true,
+    "setup": [
+      "pinMode([[PINO.DO]], INPUT);"
+    ],
+    "ler": [
+      "//~ Na maioria dos módulos, a saída fica alta sobre a linha preta. Confira o seu.",
+      "[[v]]_linha = digitalRead([[PINO.DO]]) == HIGH;",
+      "[[v]]_reflexo = analogRead([[PINO.AO]]) * 100.0 / [[ADC_MAX]];"
+    ],
+    "leituras": [
+      {
+        "id": "linha",
+        "nome": "Linha detectada",
+        "tipo": "sim-nao",
+        "requer": "DO"
+      },
+      {
+        "id": "reflexo",
+        "nome": "Sinal analógico",
+        "tipo": "numero",
+        "unidade": "%",
+        "casas": 0,
+        "requer": "AO"
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      14,
+      32,
+      8
+    ]
+  }
+}

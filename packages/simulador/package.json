@@ -1,0 +1,1 @@
+{"name":"@openlab/simulador","version":"0.1.0","private":true,"license":"AGPL-3.0-or-later","type":"module","exports":{".":"./src/index.ts","./hex":"./src/hex.ts"},"dependencies":{"@openlab/core":"^0.1.0","avr8js":"^0.21.2"}}

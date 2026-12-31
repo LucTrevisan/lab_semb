@@ -1,0 +1,153 @@
+{
+  "id": "hc-05",
+  "nome": "Módulo Bluetooth HC-05",
+  "categoria": "comunicacao",
+  "descricao": "Porta serial sem fio por Bluetooth clássico. Pareia com Android e PC.",
+  "prefixo": "U",
+  "forma": "modulo",
+  "cor": "#2c6fa8",
+  "pinos": [
+    {
+      "id": "EN",
+      "nome": "EN",
+      "tipo": "digital",
+      "descricao": "Modo de configuração (KEY em algumas versões)"
+    },
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "TXD",
+      "nome": "TXD",
+      "tipo": "uart",
+      "descricao": "Saída serial (3,3 V)",
+      "nivel": 3.3
+    },
+    {
+      "id": "RXD",
+      "nome": "RXD",
+      "tipo": "uart",
+      "descricao": "Entrada serial (3,3 V)",
+      "maximoV": 3.6
+    },
+    {
+      "id": "STATE",
+      "nome": "STATE",
+      "tipo": "digital",
+      "descricao": "Indica conexão",
+      "nivel": 3.3
+    }
+  ],
+  "tensao": {
+    "min": 3.6,
+    "max": 6,
+    "nota": "Tensão no módulo. Os sinais são de 3,3 V."
+  },
+  "corrente": {
+    "tipicaMa": 30,
+    "maximaMa": 50
+  },
+  "parametros": [],
+  "cuidados": [
+    "Em Arduino Uno e Nano, use divisor resistivo na entrada RXD.",
+    "Não funciona com iPhone, que exige BLE."
+  ],
+  "exemplos": [
+    "Carrinho controlado por celular",
+    "Monitor sem fio"
+  ],
+  "bibliotecas": [],
+  "datasheet": {
+    "titulo": "HC-05",
+    "url": "https://components101.com/sites/default/files/component_datasheet/HC-05%20Datasheet.pdf"
+  },
+  "termos": [
+    "hc-05",
+    "hc05",
+    "bluetooth"
+  ],
+  "termosGenericos": [
+    "controlado por celular",
+    "controlado pelo celular"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "RX",
+        "de": [
+          "TXD"
+        ],
+        "uso": "rx"
+      },
+      {
+        "id": "TX",
+        "de": [
+          "RXD"
+        ],
+        "uso": "tx"
+      }
+    ],
+    "globais": [
+      "//~ O segundo número é a porta serial interna; a porta 0 é a do USB.",
+      "HardwareSerial [[v]]_serial(1);"
+    ],
+    "setup": [
+      "[[v]]_serial.begin(9600, SERIAL_8N1, [[PINO.RX]], [[PINO.TX]]);"
+    ],
+    "rapida": true,
+    "ler": [
+      "//~ Guarda o último caractere enviado pelo aplicativo do celular.",
+      "if ([[v]]_serial.available()) {",
+      "  char recebido = [[v]]_serial.read();",
+      "  if (recebido > ' ') [[v]]_comando = recebido;",
+      "}"
+    ],
+    "leituras": [
+      {
+        "id": "comando",
+        "nome": "Comando recebido",
+        "tipo": "caractere"
+      }
+    ],
+    "variantes": {
+      "avr": {
+        "inclui": [
+          "<SoftwareSerial.h>"
+        ],
+        "globais": [
+          "SoftwareSerial [[v]]_serial([[PINO.RX]], [[PINO.TX]]);"
+        ],
+        "setup": [
+          "[[v]]_serial.begin(9600);"
+        ]
+      },
+      "rp2040": {
+        "globais": [
+          "#define [[v]]_serial Serial1"
+        ],
+        "setup": [
+          "Serial1.setRX([[PINO.RX]]);",
+          "Serial1.setTX([[PINO.TX]]);",
+          "Serial1.begin(9600);"
+        ]
+      }
+    }
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      15.2,
+      4,
+      37
+    ]
+  }
+}

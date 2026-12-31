@@ -1,0 +1,122 @@
+{
+  "id": "mq2",
+  "nome": "Sensor de gás MQ-2",
+  "categoria": "sensor",
+  "descricao": "Detecta fumaça e gases inflamáveis como GLP, propano e hidrogênio.",
+  "prefixo": "U",
+  "forma": "modulo",
+  "cor": "#2c6fa8",
+  "pinos": [
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "DO",
+      "nome": "DO",
+      "tipo": "digital",
+      "descricao": "Saída digital com limiar ajustável",
+      "nivel": "vcc"
+    },
+    {
+      "id": "AO",
+      "nome": "AO",
+      "tipo": "analogico",
+      "descricao": "Saída analógica",
+      "nivel": "vcc"
+    }
+  ],
+  "tensao": {
+    "min": 4.9,
+    "max": 5.1
+  },
+  "corrente": {
+    "tipicaMa": 160,
+    "nota": "O aquecedor interno consome continuamente."
+  },
+  "parametros": [],
+  "cuidados": [
+    "Uso didático: não substitui detector certificado.",
+    "O corpo do sensor esquenta. Precisa de pré-aquecimento.",
+    "AO pode passar de 3,3 V. Use divisor em ESP32 e Pico."
+  ],
+  "exemplos": [
+    "Demonstração de detecção de gás",
+    "Alarme didático de fumaça"
+  ],
+  "bibliotecas": [],
+  "datasheet": {
+    "titulo": "MQ-2",
+    "url": "https://www.pololu.com/file/0J309/MQ2.pdf"
+  },
+  "termos": [
+    "mq2",
+    "mq-2"
+  ],
+  "termosGenericos": [
+    "gas",
+    "fumaca",
+    "vazamento de gas"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "AO",
+        "de": [
+          "AO"
+        ],
+        "uso": "analogico",
+        "opcional": true
+      },
+      {
+        "id": "DO",
+        "de": [
+          "DO"
+        ],
+        "uso": "entrada",
+        "opcional": true,
+        "automatico": false
+      }
+    ],
+    "setup": [
+      "pinMode([[PINO.DO]], INPUT);"
+    ],
+    "ler": [
+      "//~ Nível relativo, não é ppm. Aqueça o sensor antes de confiar na leitura.",
+      "[[v]]_gas = analogRead([[PINO.AO]]) * [[FATOR.AO]] * [[VREF]] / [[ADC_MAX]] * 100 / 5.0;",
+      "[[v]]_alarme = digitalRead([[PINO.DO]]) == LOW;"
+    ],
+    "leituras": [
+      {
+        "id": "gas",
+        "nome": "Nível de gás",
+        "tipo": "numero",
+        "unidade": "%",
+        "casas": 0,
+        "requer": "AO"
+      },
+      {
+        "id": "alarme",
+        "nome": "Alarme de gás",
+        "tipo": "sim-nao",
+        "requer": "DO"
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      20,
+      32,
+      22
+    ]
+  }
+}

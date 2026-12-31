@@ -1,0 +1,121 @@
+{
+  "id": "dht11",
+  "nome": "Sensor DHT11",
+  "categoria": "sensor",
+  "descricao": "Mede temperatura de 0 a 50 °C (±2 °C) e umidade de 20 a 90 % (±5 %). Mais barato e menos preciso que o DHT22.",
+  "prefixo": "U",
+  "forma": "dht",
+  "cor": "#4aa3d8",
+  "pinos": [
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "DATA",
+      "nome": "DATA",
+      "tipo": "digital",
+      "descricao": "Dados em um fio, com pull-up",
+      "nivel": "vcc",
+      "aberta": true
+    },
+    {
+      "id": "NC",
+      "nome": "NC",
+      "tipo": "nc",
+      "descricao": "Sem conexão"
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    }
+  ],
+  "tensao": {
+    "min": 3.3,
+    "max": 5.5
+  },
+  "corrente": {
+    "tipicaMa": 0.5,
+    "maximaMa": 2.5
+  },
+  "parametros": [],
+  "cuidados": [
+    "Aguarde pelo menos 1 s entre leituras.",
+    "O sensor avulso precisa de resistor pull-up entre DATA e VCC."
+  ],
+  "exemplos": [
+    "Primeiro contato com sensores digitais",
+    "Termômetro de ambiente"
+  ],
+  "bibliotecas": [
+    "DHT sensor library"
+  ],
+  "datasheet": {
+    "titulo": "DHT11",
+    "url": "https://www.mouser.com/datasheet/2/758/DHT11-Technical-Data-Sheet-Translated-Version-1143054.pdf"
+  },
+  "termos": [
+    "dht11",
+    "dht 11"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "DATA",
+        "de": [
+          "DATA"
+        ],
+        "uso": "entrada",
+        "pullup": "10 kΩ"
+      }
+    ],
+    "inclui": [
+      "<DHT.h>"
+    ],
+    "globais": [
+      "DHT [[v]]_sensor([[PINO.DATA]], DHT11);"
+    ],
+    "setup": [
+      "[[v]]_sensor.begin();"
+    ],
+    "minimoMs": 1000,
+    "ler": [
+      "float temperatura = [[v]]_sensor.readTemperature();",
+      "float umidade = [[v]]_sensor.readHumidity();",
+      "//~ Em caso de falha, a biblioteca devolve \"não é um número\" (nan).",
+      "if (!isnan(temperatura) && !isnan(umidade)) {",
+      "  [[v]]_temperatura = temperatura;",
+      "  [[v]]_umidade = umidade;",
+      "}"
+    ],
+    "ok": "!isnan(temperatura) && !isnan(umidade)",
+    "leituras": [
+      {
+        "id": "temperatura",
+        "nome": "Temperatura",
+        "tipo": "numero",
+        "unidade": "°C",
+        "casas": 1
+      },
+      {
+        "id": "umidade",
+        "nome": "Umidade",
+        "tipo": "numero",
+        "unidade": "%",
+        "casas": 1
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      12,
+      5.5,
+      15.5
+    ]
+  }
+}

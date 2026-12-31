@@ -1,0 +1,55 @@
+{
+  "id": "diodo-1n4007",
+  "nome": "Diodo 1N4007",
+  "categoria": "semicondutor",
+  "descricao": "Conduz em um só sentido. Protege contra o pico de tensão de relés e motores.",
+  "prefixo": "D",
+  "forma": "diodo",
+  "cor": "#1e2224",
+  "pinos": [
+    {
+      "id": "A",
+      "nome": "A",
+      "tipo": "passivo",
+      "descricao": "Anodo"
+    },
+    {
+      "id": "K",
+      "nome": "K",
+      "tipo": "passivo",
+      "descricao": "Catodo, lado da faixa"
+    }
+  ],
+  "tensao": {
+    "min": 0,
+    "max": 1000,
+    "nota": "Tensão reversa máxima."
+  },
+  "corrente": {
+    "maximaMa": 1000
+  },
+  "parametros": [],
+  "cuidados": [
+    "Em paralelo com bobina, o catodo fica no positivo."
+  ],
+  "exemplos": [
+    "Proteção de bobina",
+    "Proteção contra inversão de polaridade"
+  ],
+  "bibliotecas": [],
+  "datasheet": {
+    "titulo": "1N4001 a 1N4007",
+    "url": "https://www.vishay.com/docs/88503/1n4001.pdf"
+  },
+  "termos": [
+    "1n4007"
+  ],
+  "fisico": {
+    "encaixe": "flexivel",
+    "corpoMm": [
+      5.2,
+      2.7,
+      2.7
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "acs712",
+  "nome": "Sensor de corrente ACS712",
+  "categoria": "sensor",
+  "descricao": "Mede corrente contínua ou alternada por efeito Hall. Em repouso, a saída fica na metade da alimentação.",
+  "prefixo": "U",
+  "forma": "modulo",
+  "cor": "#2c6fa8",
+  "pinos": [
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "OUT",
+      "nome": "OUT",
+      "tipo": "analogico",
+      "descricao": "Saída analógica",
+      "nivel": "vcc"
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "IP+",
+      "nome": "IP+",
+      "tipo": "potencia",
+      "descricao": "Entrada da corrente medida"
+    },
+    {
+      "id": "IP-",
+      "nome": "IP-",
+      "tipo": "potencia",
+      "descricao": "Saída da corrente medida"
+    }
+  ],
+  "tensao": {
+    "min": 4.5,
+    "max": 5.5
+  },
+  "corrente": {
+    "tipicaMa": 10,
+    "maximaMa": 13
+  },
+  "parametros": [
+    {
+      "id": "faixa",
+      "nome": "Faixa",
+      "opcoes": [
+        "5 A",
+        "20 A",
+        "30 A"
+      ],
+      "padrao": "5 A"
+    }
+  ],
+  "cuidados": [
+    "A saída pode chegar a 5 V. Use divisor em placas de 3,3 V.",
+    "Medição na rede elétrica só com profissional habilitado. Em aula, use extra-baixa tensão."
+  ],
+  "exemplos": [
+    "Detecção de sobrecarga em motor",
+    "Consumo de carga em baixa tensão"
+  ],
+  "bibliotecas": [],
+  "datasheet": {
+    "titulo": "ACS712",
+    "url": "https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf"
+  },
+  "termos": [
+    "acs712",
+    "acs 712"
+  ],
+  "termosGenericos": [
+    "sensor de corrente"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "OUT",
+        "de": [
+          "OUT"
+        ],
+        "uso": "analogico"
+      }
+    ],
+    "mapas": {
+      "sens": {
+        "parametro": "faixa",
+        "valores": {
+          "5 A": "0.185",
+          "20 A": "0.100",
+          "30 A": "0.066"
+        }
+      }
+    },
+    "ler": [
+      "//~ A média de 50 amostras reduz o ruído. Sem corrente, a saída fica em cerca de 2,5 V.",
+      "float soma = 0;",
+      "for (int i = 0; i < 50; i++) soma += analogRead([[PINO.OUT]]);",
+      "float tensao = soma / 50 * [[VREF]] / [[ADC_MAX]] * [[FATOR.OUT]];",
+      "[[v]]_corrente = (tensao - 2.5) / [[mapa.sens]];  // [[mapa.sens]] V por ampere"
+    ],
+    "leituras": [
+      {
+        "id": "corrente",
+        "nome": "Corrente",
+        "tipo": "numero",
+        "unidade": "A",
+        "casas": 2
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      13,
+      4,
+      31
+    ]
+  },
+  "conduz": [
+    {
+      "a": "IP+",
+      "b": "IP-",
+      "modo": "sempre"
+    }
+  ]
+}

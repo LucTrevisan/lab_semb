@@ -1,0 +1,310 @@
+{
+  "id": "automacao-residencial",
+  "resumo": "Liga dois relés por Bluetooth e aciona a ventilação pela temperatura.",
+  "conteudo": {
+    "nome": "Automação residencial",
+    "autor": "",
+    "turma": "",
+    "ideia": {
+      "descricao": "Central com dois relés. O primeiro obedece ao celular: a letra L liga e qualquer outra desliga. O segundo liga a ventilação acima de 28 °C. Em aula, comute somente extra-baixa tensão.",
+      "requisitos": [
+        {
+          "id": "r1",
+          "texto": "Ligar e desligar o relé 1 pelo celular"
+        },
+        {
+          "id": "r2",
+          "texto": "Ligar o relé 2 acima de 28 °C"
+        },
+        {
+          "id": "r3",
+          "texto": "Mostrar a temperatura no monitor serial"
+        }
+      ]
+    },
+    "placaId": "esp32-devkit",
+    "itens": [
+      {
+        "id": "m1",
+        "ref": "U1",
+        "componenteId": "hc-05",
+        "parametros": {}
+      },
+      {
+        "id": "m2",
+        "ref": "U2",
+        "componenteId": "dht22",
+        "parametros": {}
+      },
+      {
+        "id": "m3",
+        "ref": "K1",
+        "componenteId": "rele-5v-1ch",
+        "parametros": {
+          "acionamento": "Nível baixo"
+        }
+      },
+      {
+        "id": "m4",
+        "ref": "K2",
+        "componenteId": "rele-5v-1ch",
+        "parametros": {
+          "acionamento": "Nível baixo"
+        }
+      },
+      {
+        "id": "m14",
+        "ref": "R1",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "10 kΩ"
+        }
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "m7",
+        "de": {
+          "item": "placa",
+          "pino": "VIN"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m8",
+        "de": {
+          "item": "m1",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m9",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO16"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "TXD"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m10",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO17"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "RXD"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m11",
+        "de": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m12",
+        "de": {
+          "item": "m2",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m13",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO23"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "DATA"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m15",
+        "de": {
+          "item": "m2",
+          "pino": "DATA"
+        },
+        "para": {
+          "item": "m14",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m16",
+        "de": {
+          "item": "m14",
+          "pino": "2"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m17",
+        "de": {
+          "item": "placa",
+          "pino": "VIN"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m18",
+        "de": {
+          "item": "m3",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m19",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO19"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "IN"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m20",
+        "de": {
+          "item": "placa",
+          "pino": "VIN"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m21",
+        "de": {
+          "item": "m4",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m22",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO18"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "IN"
+        },
+        "sinal": null,
+        "cor": null
+      }
+    ],
+    "posicoes": {},
+    "materiais": {
+      "ajustes": {},
+      "extras": []
+    },
+    "logica": {
+      "intervaloMs": 2000,
+      "regras": [
+        {
+          "id": "m5",
+          "condicoes": [
+            {
+              "item": "m1",
+              "leitura": "comando",
+              "op": "igual",
+              "valor": 76
+            }
+          ],
+          "acao": {
+            "item": "m3",
+            "comando": "ligar",
+            "argumento": ""
+          }
+        },
+        {
+          "id": "m6",
+          "condicoes": [
+            {
+              "item": "m2",
+              "leitura": "temperatura",
+              "op": "maior",
+              "valor": 28
+            }
+          ],
+          "acao": {
+            "item": "m4",
+            "comando": "ligar",
+            "argumento": ""
+          }
+        }
+      ],
+      "mqtt": null
+    },
+    "codigo": {
+      "didatico": true,
+      "manual": null,
+      "versoes": []
+    }
+  }
+}

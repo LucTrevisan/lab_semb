@@ -1,0 +1,267 @@
+{
+  "id": "monitor-iot-mqtt",
+  "resumo": "Publica temperatura, umidade e luz em um servidor MQTT.",
+  "conteudo": {
+    "nome": "Monitoramento IoT via MQTT",
+    "autor": "",
+    "turma": "",
+    "ideia": {
+      "descricao": "Nó sensor sem fio. Informe o endereço do servidor MQTT da escola em Funcionamento e preencha a rede em segredos.h no computador que grava a placa.",
+      "requisitos": [
+        {
+          "id": "r1",
+          "texto": "Medir temperatura, umidade e luminosidade"
+        },
+        {
+          "id": "r2",
+          "texto": "Publicar cada leitura em um tópico"
+        },
+        {
+          "id": "r3",
+          "texto": "Reconectar sozinho se a rede cair"
+        }
+      ]
+    },
+    "placaId": "raspberry-pi-pico-w",
+    "itens": [
+      {
+        "id": "m1",
+        "ref": "U1",
+        "componenteId": "dht11",
+        "parametros": {}
+      },
+      {
+        "id": "m2",
+        "ref": "R1",
+        "componenteId": "ldr",
+        "parametros": {}
+      },
+      {
+        "id": "m3",
+        "ref": "LED1",
+        "componenteId": "led",
+        "parametros": {
+          "cor": "Vermelho"
+        }
+      },
+      {
+        "id": "m6",
+        "ref": "R2",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "10 kΩ"
+        }
+      },
+      {
+        "id": "m13",
+        "ref": "R3",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "10 kΩ"
+        }
+      },
+      {
+        "id": "m17",
+        "ref": "R4",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "220 Ω"
+        }
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "m5",
+        "de": {
+          "item": "m2",
+          "pino": "1"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m7",
+        "de": {
+          "item": "m2",
+          "pino": "2"
+        },
+        "para": {
+          "item": "m6",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m8",
+        "de": {
+          "item": "m6",
+          "pino": "2"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m9",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO28"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "2"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m10",
+        "de": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m11",
+        "de": {
+          "item": "m1",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m12",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO0"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "DATA"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m14",
+        "de": {
+          "item": "m1",
+          "pino": "DATA"
+        },
+        "para": {
+          "item": "m13",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m15",
+        "de": {
+          "item": "m13",
+          "pino": "2"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m16",
+        "de": {
+          "item": "m3",
+          "pino": "K"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m18",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO1"
+        },
+        "para": {
+          "item": "m17",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m19",
+        "de": {
+          "item": "m17",
+          "pino": "2"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "A"
+        },
+        "sinal": null,
+        "cor": null
+      }
+    ],
+    "posicoes": {},
+    "materiais": {
+      "ajustes": {},
+      "extras": []
+    },
+    "logica": {
+      "intervaloMs": 10000,
+      "regras": [
+        {
+          "id": "m4",
+          "condicoes": [
+            {
+              "item": "m1",
+              "leitura": "temperatura",
+              "op": "falha",
+              "valor": 0
+            }
+          ],
+          "acao": {
+            "item": "m3",
+            "comando": "ligar",
+            "argumento": ""
+          }
+        }
+      ],
+      "mqtt": {
+        "servidor": "",
+        "porta": 1883,
+        "topico": "openlab/sala1"
+      }
+    },
+    "codigo": {
+      "didatico": true,
+      "manual": null,
+      "versoes": []
+    }
+  }
+}

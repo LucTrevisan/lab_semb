@@ -1,0 +1,174 @@
+{
+  "id": "rc522",
+  "nome": "Leitor RFID RC522",
+  "categoria": "comunicacao",
+  "descricao": "Lê cartões e etiquetas de 13,56 MHz a até cerca de 5 cm.",
+  "prefixo": "U",
+  "forma": "modulo",
+  "cor": "#2c6fa8",
+  "pinos": [
+    {
+      "id": "SDA",
+      "nome": "SDA",
+      "tipo": "spi",
+      "descricao": "Seleção do chip (SS)",
+      "maximoV": 3.6
+    },
+    {
+      "id": "SCK",
+      "nome": "SCK",
+      "tipo": "spi",
+      "descricao": "Clock",
+      "maximoV": 3.6
+    },
+    {
+      "id": "MOSI",
+      "nome": "MOSI",
+      "tipo": "spi",
+      "descricao": "Dados para o módulo",
+      "maximoV": 3.6
+    },
+    {
+      "id": "MISO",
+      "nome": "MISO",
+      "tipo": "spi",
+      "descricao": "Dados do módulo",
+      "nivel": 3.3
+    },
+    {
+      "id": "IRQ",
+      "nome": "IRQ",
+      "tipo": "digital",
+      "descricao": "Interrupção, opcional",
+      "nivel": 3.3
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "RST",
+      "nome": "RST",
+      "tipo": "digital",
+      "descricao": "Reinício do módulo",
+      "maximoV": 3.6
+    },
+    {
+      "id": "3.3V",
+      "nome": "3.3V",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação de 3,3 V"
+    }
+  ],
+  "tensao": {
+    "min": 2.5,
+    "max": 3.6
+  },
+  "corrente": {
+    "tipicaMa": 13,
+    "maximaMa": 26
+  },
+  "parametros": [],
+  "cuidados": [
+    "Não alimente com 5 V.",
+    "O número do cartão pode ser copiado: não use como única proteção."
+  ],
+  "exemplos": [
+    "Controle de acesso",
+    "Registro de presença"
+  ],
+  "bibliotecas": [
+    "MFRC522"
+  ],
+  "datasheet": {
+    "titulo": "MFRC522",
+    "url": "https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf"
+  },
+  "termos": [
+    "rc522",
+    "rfid",
+    "leitor rfid"
+  ],
+  "termosGenericos": [
+    "cartao",
+    "controle de acesso"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "SDA",
+        "de": [
+          "SDA"
+        ],
+        "uso": "saida"
+      },
+      {
+        "id": "SCK",
+        "de": [
+          "SCK"
+        ],
+        "uso": "sck"
+      },
+      {
+        "id": "MOSI",
+        "de": [
+          "MOSI"
+        ],
+        "uso": "mosi"
+      },
+      {
+        "id": "MISO",
+        "de": [
+          "MISO"
+        ],
+        "uso": "miso"
+      },
+      {
+        "id": "RST",
+        "de": [
+          "RST"
+        ],
+        "uso": "saida"
+      }
+    ],
+    "inclui": [
+      "<MFRC522.h>"
+    ],
+    "globais": [
+      "MFRC522 [[v]]_leitor([[PINO.SDA]], [[PINO.RST]]);",
+      "unsigned long [[v]]_ultimo = 0;"
+    ],
+    "setup": [
+      "[[v]]_leitor.PCD_Init();"
+    ],
+    "rapida": true,
+    "ler": [
+      "if ([[v]]_leitor.PICC_IsNewCardPresent() && [[v]]_leitor.PICC_ReadCardSerial()) {",
+      "  Serial.print(\"Cartão: \");",
+      "  for (byte i = 0; i < [[v]]_leitor.uid.size; i++) Serial.print([[v]]_leitor.uid.uidByte[i], HEX);",
+      "  Serial.println();",
+      "  [[v]]_leitor.PICC_HaltA();",
+      "  [[v]]_ultimo = millis();",
+      "}",
+      "//~ Qualquer cartão serve. Para controlar acesso, compare o número lido com uma lista.",
+      "[[v]]_cartao = [[v]]_ultimo != 0 && millis() - [[v]]_ultimo < 3000;"
+    ],
+    "leituras": [
+      {
+        "id": "cartao",
+        "nome": "Cartão lido há menos de 3 s",
+        "tipo": "sim-nao"
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      40,
+      4,
+      60
+    ]
+  }
+}

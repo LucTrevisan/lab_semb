@@ -1,0 +1,97 @@
+{
+  "id": "motor-dc-tt",
+  "nome": "Motor DC com redução (TT)",
+  "categoria": "atuador",
+  "descricao": "Motor com caixa de redução 1:48, comum em chassis de robôs.",
+  "prefixo": "M",
+  "forma": "motor",
+  "cor": "#e8b82a",
+  "pinos": [
+    {
+      "id": "1",
+      "nome": "1",
+      "tipo": "potencia",
+      "descricao": "Terminal do motor"
+    },
+    {
+      "id": "2",
+      "nome": "2",
+      "tipo": "potencia",
+      "descricao": "Terminal do motor"
+    }
+  ],
+  "tensao": {
+    "min": 3,
+    "max": 6
+  },
+  "corrente": {
+    "tipicaMa": 150,
+    "maximaMa": 1000,
+    "nota": "Valor aproximado com o eixo travado. Varia com o fabricante."
+  },
+  "parametros": [],
+  "cuidados": [
+    "Nunca ligue direto ao GPIO. Use ponte H.",
+    "Inverter os terminais inverte o sentido."
+  ],
+  "exemplos": [
+    "Robô seguidor de linha",
+    "Carrinho controlado por celular"
+  ],
+  "bibliotecas": [],
+  "datasheet": null,
+  "termos": [
+    "motor dc",
+    "motores dc",
+    "motor tt"
+  ],
+  "termosGenericos": [
+    "motor",
+    "motores"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "ACAO",
+        "de": [
+          "1",
+          "2"
+        ],
+        "uso": "saida"
+      }
+    ],
+    "indireto": true,
+    "setup": [
+      "pinMode([[PINO.ACAO]], OUTPUT);",
+      "digitalWrite([[PINO.ACAO]], [[DESLIGADO.ACAO]]);"
+    ],
+    "comandos": [
+      {
+        "id": "ligar",
+        "nome": "Ligar",
+        "codigo": [
+          "digitalWrite([[PINO.ACAO]], [[LIGADO.ACAO]]);"
+        ]
+      },
+      {
+        "id": "desligar",
+        "nome": "Desligar",
+        "codigo": [
+          "digitalWrite([[PINO.ACAO]], [[DESLIGADO.ACAO]]);"
+        ]
+      }
+    ],
+    "repouso": {
+      "comando": "desligar"
+    }
+  },
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      70,
+      22,
+      18
+    ]
+  },
+  "cargaMecanica": true
+}

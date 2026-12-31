@@ -1,0 +1,64 @@
+{
+  "id": "resistor",
+  "nome": "Resistor 1/4 W",
+  "categoria": "passivo",
+  "descricao": "Limita corrente e divide tensão. O valor é lido pelas faixas coloridas.",
+  "prefixo": "R",
+  "forma": "resistor",
+  "cor": "#d9b98a",
+  "pinos": [
+    {
+      "id": "1",
+      "nome": "1",
+      "tipo": "passivo",
+      "descricao": "Terminal sem polaridade"
+    },
+    {
+      "id": "2",
+      "nome": "2",
+      "tipo": "passivo",
+      "descricao": "Terminal sem polaridade"
+    }
+  ],
+  "tensao": null,
+  "corrente": null,
+  "parametros": [
+    {
+      "id": "valor",
+      "nome": "Resistência",
+      "opcoes": [
+        "100 Ω",
+        "220 Ω",
+        "330 Ω",
+        "470 Ω",
+        "1 kΩ",
+        "2,2 kΩ",
+        "4,7 kΩ",
+        "10 kΩ",
+        "20 kΩ",
+        "47 kΩ",
+        "100 kΩ",
+        "1 MΩ"
+      ],
+      "padrao": "220 Ω"
+    }
+  ],
+  "cuidados": [
+    "Potência dissipada: P = V × I. Fique abaixo de 0,25 W."
+  ],
+  "exemplos": [
+    "Limitador de corrente para LED",
+    "Pull-up de botão",
+    "Divisor de tensão"
+  ],
+  "bibliotecas": [],
+  "datasheet": null,
+  "fisico": {
+    "encaixe": "flexivel",
+    "corpoMm": [
+      6.3,
+      2.4,
+      2.4
+    ]
+  }
+}

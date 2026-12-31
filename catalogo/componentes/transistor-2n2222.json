@@ -1,0 +1,71 @@
+{
+  "id": "transistor-2n2222",
+  "nome": "Transistor NPN 2N2222A (PN2222A)",
+  "categoria": "semicondutor",
+  "descricao": "Chave eletrônica para cargas pequenas acionadas pelo GPIO.",
+  "prefixo": "Q",
+  "forma": "to92",
+  "cor": "#24282b",
+  "pinos": [
+    {
+      "id": "E",
+      "nome": "E",
+      "tipo": "passivo",
+      "descricao": "Emissor"
+    },
+    {
+      "id": "B",
+      "nome": "B",
+      "tipo": "passivo",
+      "descricao": "Base, com resistor em série"
+    },
+    {
+      "id": "C",
+      "nome": "C",
+      "tipo": "passivo",
+      "descricao": "Coletor"
+    }
+  ],
+  "tensao": {
+    "min": 0,
+    "max": 40,
+    "nota": "Tensão máxima entre coletor e emissor."
+  },
+  "corrente": {
+    "maximaMa": 600,
+    "nota": "Limite absoluto do coletor. Em projeto, fique em até 200 mA."
+  },
+  "parametros": [],
+  "cuidados": [
+    "Use resistor de base, normalmente 1 kΩ.",
+    "A ordem dos terminais muda entre fabricantes. Confira o datasheet da peça.",
+    "Com carga indutiva, use diodo de proteção."
+  ],
+  "exemplos": [
+    "Acionar buzzer",
+    "Acionar relé sem módulo"
+  ],
+  "bibliotecas": [],
+  "datasheet": {
+    "titulo": "PN2222A",
+    "url": "https://www.onsemi.com/pdf/datasheet/pn2222-d.pdf"
+  },
+  "termos": [
+    "2n2222"
+  ],
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      4.7,
+      3.7,
+      4.7
+    ]
+  },
+  "conduz": [
+    {
+      "a": "C",
+      "b": "E",
+      "modo": "comutado"
+    }
+  ]
+}

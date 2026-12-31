@@ -1,0 +1,59 @@
+{
+  "id": "capacitor-ceramico",
+  "nome": "Capacitor cerâmico",
+  "categoria": "passivo",
+  "descricao": "Filtra ruído de alta frequência. Fica próximo da alimentação dos circuitos integrados.",
+  "prefixo": "C",
+  "forma": "capacitor-ceramico",
+  "cor": "#d89a3a",
+  "pinos": [
+    {
+      "id": "1",
+      "nome": "1",
+      "tipo": "passivo",
+      "descricao": "Terminal sem polaridade"
+    },
+    {
+      "id": "2",
+      "nome": "2",
+      "tipo": "passivo",
+      "descricao": "Terminal sem polaridade"
+    }
+  ],
+  "tensao": {
+    "min": 0,
+    "max": 50
+  },
+  "corrente": null,
+  "parametros": [
+    {
+      "id": "valor",
+      "nome": "Capacitância",
+      "opcoes": [
+        "10 pF",
+        "22 pF",
+        "1 nF",
+        "10 nF",
+        "100 nF",
+        "1 µF"
+      ],
+      "padrao": "100 nF"
+    }
+  ],
+  "cuidados": [],
+  "exemplos": [
+    "Desacoplamento de alimentação",
+    "Filtro de repique"
+  ],
+  "bibliotecas": [],
+  "datasheet": null,
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      5,
+      2.5,
+      5
+    ],
+    "passo": 2
+  }
+}

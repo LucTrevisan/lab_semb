@@ -1,0 +1,96 @@
+{
+  "id": "umidade-solo-capacitivo",
+  "nome": "Sensor capacitivo de umidade do solo",
+  "categoria": "sensor",
+  "descricao": "Sonda sem eletrodos expostos, com saída analógica que diminui quando o solo fica úmido.",
+  "prefixo": "U",
+  "forma": "sonda",
+  "cor": "#23282c",
+  "pinos": [
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "AOUT",
+      "nome": "AOUT",
+      "tipo": "analogico",
+      "descricao": "Saída analógica",
+      "nivel": 3
+    }
+  ],
+  "tensao": {
+    "min": 3.3,
+    "max": 5.5
+  },
+  "corrente": {
+    "tipicaMa": 5
+  },
+  "parametros": [],
+  "cuidados": [
+    "Calibre com o sensor no ar e na água antes de usar.",
+    "A parte com os componentes eletrônicos não pode ser enterrada nem molhada.",
+    "Confirme com multímetro que a saída não passa da tensão do ADC da placa."
+  ],
+  "exemplos": [
+    "Irrigação automática",
+    "Horta monitorada"
+  ],
+  "bibliotecas": [],
+  "datasheet": null,
+  "termos": [
+    "umidade do solo",
+    "umidade da terra",
+    "sensor de solo",
+    "higrometro"
+  ],
+  "termosGenericos": [
+    "solo",
+    "irrigacao"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "AOUT",
+        "de": [
+          "AOUT"
+        ],
+        "uso": "analogico"
+      }
+    ],
+    "globais": [
+      "//~ Calibre: anote a tensão com o sensor no ar (seco) e na água (molhado).",
+      "const float [[ref]]_SECO = 2.6;",
+      "const float [[ref]]_MOLHADO = 1.2;"
+    ],
+    "ler": [
+      "float tensao = analogRead([[PINO.AOUT]]) * [[VREF]] / [[ADC_MAX]];",
+      "[[v]]_umidade = constrain(([[ref]]_SECO - tensao) * 100 / ([[ref]]_SECO - [[ref]]_MOLHADO), 0, 100);"
+    ],
+    "leituras": [
+      {
+        "id": "umidade",
+        "nome": "Umidade do solo",
+        "tipo": "numero",
+        "unidade": "%",
+        "casas": 0
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      23,
+      98,
+      4
+    ]
+  }
+}

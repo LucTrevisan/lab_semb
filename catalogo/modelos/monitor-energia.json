@@ -1,0 +1,236 @@
+{
+  "id": "monitor-energia",
+  "resumo": "Mede tensão, corrente e potência de uma carga em corrente contínua.",
+  "conteudo": {
+    "nome": "Monitoramento de energia",
+    "autor": "",
+    "turma": "",
+    "ideia": {
+      "descricao": "Medidor para cargas de até 26 V em corrente contínua com o INA219. Ligue VIN+ à fonte e VIN- à carga medida. Não use na rede elétrica.",
+      "requisitos": [
+        {
+          "id": "r1",
+          "texto": "Medir tensão, corrente e potência"
+        },
+        {
+          "id": "r2",
+          "texto": "Mostrar as medidas no display"
+        },
+        {
+          "id": "r3",
+          "texto": "Acender o LED acima de 500 mA"
+        }
+      ]
+    },
+    "placaId": "esp32-c3-super-mini",
+    "itens": [
+      {
+        "id": "m1",
+        "ref": "U1",
+        "componenteId": "ina219",
+        "parametros": {}
+      },
+      {
+        "id": "m2",
+        "ref": "DS1",
+        "componenteId": "oled-ssd1306",
+        "parametros": {
+          "endereco": "0x3C"
+        }
+      },
+      {
+        "id": "m3",
+        "ref": "LED1",
+        "componenteId": "led",
+        "parametros": {
+          "cor": "Vermelho"
+        }
+      },
+      {
+        "id": "m14",
+        "ref": "R1",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "220 Ω"
+        }
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "m5",
+        "de": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m6",
+        "de": {
+          "item": "m1",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m7",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO6"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "SDA"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m8",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO7"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "SCL"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m9",
+        "de": {
+          "item": "m2",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m10",
+        "de": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m11",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO6"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "SDA"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m12",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO7"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "SCL"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m13",
+        "de": {
+          "item": "m3",
+          "pino": "K"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m15",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO10"
+        },
+        "para": {
+          "item": "m14",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m16",
+        "de": {
+          "item": "m14",
+          "pino": "2"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "A"
+        },
+        "sinal": null,
+        "cor": null
+      }
+    ],
+    "posicoes": {},
+    "materiais": {
+      "ajustes": {},
+      "extras": []
+    },
+    "logica": {
+      "intervaloMs": 1000,
+      "regras": [
+        {
+          "id": "m4",
+          "condicoes": [
+            {
+              "item": "m1",
+              "leitura": "corrente",
+              "op": "maior",
+              "valor": 500
+            }
+          ],
+          "acao": {
+            "item": "m3",
+            "comando": "ligar",
+            "argumento": ""
+          }
+        }
+      ],
+      "mqtt": null
+    },
+    "codigo": {
+      "didatico": true,
+      "manual": null,
+      "versoes": []
+    }
+  }
+}

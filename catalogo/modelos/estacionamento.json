@@ -1,0 +1,409 @@
+{
+  "id": "estacionamento",
+  "resumo": "Abre a cancela quando um carro se aproxima e sinaliza com LEDs.",
+  "conteudo": {
+    "nome": "Estacionamento com cancela",
+    "autor": "",
+    "turma": "",
+    "ideia": {
+      "descricao": "Maquete de estacionamento. O sensor ultrassônico percebe o carro, o servo abre a cancela e os LEDs indicam aberto ou fechado.",
+      "requisitos": [
+        {
+          "id": "r1",
+          "texto": "Detectar um carro a menos de 10 cm"
+        },
+        {
+          "id": "r2",
+          "texto": "Abrir a cancela com o servo"
+        },
+        {
+          "id": "r3",
+          "texto": "Indicar aberto em verde e fechado em vermelho"
+        },
+        {
+          "id": "r4",
+          "texto": "Mostrar a distância no LCD"
+        }
+      ]
+    },
+    "placaId": "arduino-uno",
+    "itens": [
+      {
+        "id": "m1",
+        "ref": "PS1",
+        "componenteId": "fonte-5v",
+        "parametros": {
+          "corrente": "2 A"
+        }
+      },
+      {
+        "id": "m2",
+        "ref": "U1",
+        "componenteId": "hc-sr04",
+        "parametros": {}
+      },
+      {
+        "id": "m3",
+        "ref": "M1",
+        "componenteId": "servo-sg90",
+        "parametros": {}
+      },
+      {
+        "id": "m4",
+        "ref": "DS1",
+        "componenteId": "lcd-1602-i2c",
+        "parametros": {
+          "endereco": "0x27"
+        }
+      },
+      {
+        "id": "m5",
+        "ref": "LED1",
+        "componenteId": "led",
+        "parametros": {
+          "cor": "Verde"
+        }
+      },
+      {
+        "id": "m6",
+        "ref": "LED2",
+        "componenteId": "led",
+        "parametros": {
+          "cor": "Vermelho"
+        }
+      },
+      {
+        "id": "m24",
+        "ref": "R1",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "220 Ω"
+        }
+      },
+      {
+        "id": "m28",
+        "ref": "R2",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "220 Ω"
+        }
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "m11",
+        "de": {
+          "item": "m1",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m12",
+        "de": {
+          "item": "m4",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m13",
+        "de": {
+          "item": "placa",
+          "pino": "5V"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m14",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO18"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "SDA"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m15",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO19"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "SCL"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m16",
+        "de": {
+          "item": "placa",
+          "pino": "5V"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m17",
+        "de": {
+          "item": "m2",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m18",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO8"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "TRIG"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m19",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO7"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "ECHO"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m20",
+        "de": {
+          "item": "m3",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m21",
+        "de": {
+          "item": "m3",
+          "pino": "V+"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "V+"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m22",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO4"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "PWM"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m23",
+        "de": {
+          "item": "m5",
+          "pino": "K"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m25",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO2"
+        },
+        "para": {
+          "item": "m24",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m26",
+        "de": {
+          "item": "m24",
+          "pino": "2"
+        },
+        "para": {
+          "item": "m5",
+          "pino": "A"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m27",
+        "de": {
+          "item": "m6",
+          "pino": "K"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m29",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO9"
+        },
+        "para": {
+          "item": "m28",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m30",
+        "de": {
+          "item": "m28",
+          "pino": "2"
+        },
+        "para": {
+          "item": "m6",
+          "pino": "A"
+        },
+        "sinal": null,
+        "cor": null
+      }
+    ],
+    "posicoes": {},
+    "materiais": {
+      "ajustes": {},
+      "extras": []
+    },
+    "logica": {
+      "intervaloMs": 300,
+      "regras": [
+        {
+          "id": "m7",
+          "condicoes": [
+            {
+              "item": "m2",
+              "leitura": "distancia",
+              "op": "menor",
+              "valor": 10
+            }
+          ],
+          "acao": {
+            "item": "m3",
+            "comando": "angulo",
+            "argumento": "90"
+          }
+        },
+        {
+          "id": "m8",
+          "condicoes": [
+            {
+              "item": "m2",
+              "leitura": "distancia",
+              "op": "menor",
+              "valor": 10
+            }
+          ],
+          "acao": {
+            "item": "m5",
+            "comando": "ligar",
+            "argumento": ""
+          }
+        },
+        {
+          "id": "m9",
+          "condicoes": [
+            {
+              "item": "m2",
+              "leitura": "distancia",
+              "op": "maior",
+              "valor": 10
+            }
+          ],
+          "acao": {
+            "item": "m6",
+            "comando": "ligar",
+            "argumento": ""
+          }
+        },
+        {
+          "id": "m10",
+          "condicoes": [
+            {
+              "item": "m2",
+              "leitura": "distancia",
+              "op": "falha",
+              "valor": 0
+            }
+          ],
+          "acao": {
+            "item": "m6",
+            "comando": "ligar",
+            "argumento": ""
+          }
+        }
+      ],
+      "mqtt": null
+    },
+    "codigo": {
+      "didatico": true,
+      "manual": null,
+      "versoes": []
+    }
+  }
+}

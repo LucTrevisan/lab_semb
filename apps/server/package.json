@@ -1,0 +1,1 @@
+{"name":"@openlab/server","version":"0.1.0","private":true,"license":"AGPL-3.0-or-later","type":"module","scripts":{"dev":"node --disable-warning=ExperimentalWarning --watch src/index.ts"},"dependencies":{"@fastify/static":"^11.0.0","@openlab/core":"^0.1.0","fastify":"^5.12.10"}}

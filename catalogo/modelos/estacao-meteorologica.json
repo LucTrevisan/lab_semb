@@ -1,0 +1,335 @@
+{
+  "id": "estacao-meteorologica",
+  "resumo": "Mede temperatura, umidade, pressão e luz e mostra tudo no display.",
+  "conteudo": {
+    "nome": "Estação meteorológica",
+    "autor": "",
+    "turma": "",
+    "ideia": {
+      "descricao": "Estação com DHT22, BMP280 e LDR. As leituras aparecem no display OLED e no monitor serial. O envio por MQTT pode ser ativado em Funcionamento.",
+      "requisitos": [
+        {
+          "id": "r1",
+          "texto": "Medir temperatura, umidade, pressão e luminosidade"
+        },
+        {
+          "id": "r2",
+          "texto": "Mostrar as leituras no display"
+        },
+        {
+          "id": "r3",
+          "texto": "Enviar as leituras pelo monitor serial"
+        }
+      ]
+    },
+    "placaId": "esp32-devkit",
+    "itens": [
+      {
+        "id": "m1",
+        "ref": "U1",
+        "componenteId": "dht22",
+        "parametros": {}
+      },
+      {
+        "id": "m2",
+        "ref": "U2",
+        "componenteId": "bmp280",
+        "parametros": {}
+      },
+      {
+        "id": "m3",
+        "ref": "R1",
+        "componenteId": "ldr",
+        "parametros": {}
+      },
+      {
+        "id": "m4",
+        "ref": "DS1",
+        "componenteId": "oled-ssd1306",
+        "parametros": {
+          "endereco": "0x3C"
+        }
+      },
+      {
+        "id": "m16",
+        "ref": "R2",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "10 kΩ"
+        }
+      },
+      {
+        "id": "m23",
+        "ref": "R3",
+        "componenteId": "resistor",
+        "parametros": {
+          "valor": "10 kΩ"
+        }
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "m5",
+        "de": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m6",
+        "de": {
+          "item": "m2",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m7",
+        "de": {
+          "item": "m2",
+          "pino": "CSB"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m8",
+        "de": {
+          "item": "m2",
+          "pino": "SDO"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m9",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO21"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "SDA"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m10",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO22"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "SCL"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m11",
+        "de": {
+          "item": "m4",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m12",
+        "de": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m13",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO21"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "SDA"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m14",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO22"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "SCL"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m15",
+        "de": {
+          "item": "m3",
+          "pino": "1"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m17",
+        "de": {
+          "item": "m3",
+          "pino": "2"
+        },
+        "para": {
+          "item": "m16",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m18",
+        "de": {
+          "item": "m16",
+          "pino": "2"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m19",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO32"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "2"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m20",
+        "de": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "VCC"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m21",
+        "de": {
+          "item": "m1",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m22",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO17"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "DATA"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m24",
+        "de": {
+          "item": "m1",
+          "pino": "DATA"
+        },
+        "para": {
+          "item": "m23",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m25",
+        "de": {
+          "item": "m23",
+          "pino": "2"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "3V3"
+        },
+        "sinal": null,
+        "cor": null
+      }
+    ],
+    "posicoes": {},
+    "materiais": {
+      "ajustes": {},
+      "extras": []
+    },
+    "logica": {
+      "intervaloMs": 5000,
+      "regras": [],
+      "mqtt": null
+    },
+    "codigo": {
+      "didatico": true,
+      "manual": null,
+      "versoes": []
+    }
+  }
+}

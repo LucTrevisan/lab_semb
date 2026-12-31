@@ -1,0 +1,131 @@
+{
+  "id": "dht22",
+  "nome": "Sensor DHT22 (AM2302)",
+  "categoria": "sensor",
+  "descricao": "Mede temperatura de −40 a 80 °C (±0,5 °C) e umidade relativa de 0 a 100 % (±2 %).",
+  "prefixo": "U",
+  "forma": "dht",
+  "cor": "#f1f3f4",
+  "pinos": [
+    {
+      "id": "VCC",
+      "nome": "VCC",
+      "tipo": "alimentacao",
+      "descricao": "Alimentação positiva"
+    },
+    {
+      "id": "DATA",
+      "nome": "DATA",
+      "tipo": "digital",
+      "descricao": "Dados em um fio, com pull-up",
+      "nivel": "vcc",
+      "aberta": true
+    },
+    {
+      "id": "NC",
+      "nome": "NC",
+      "tipo": "nc",
+      "descricao": "Sem conexão"
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    }
+  ],
+  "tensao": {
+    "min": 3.3,
+    "max": 6
+  },
+  "corrente": {
+    "tipicaMa": 1.5,
+    "maximaMa": 2.5,
+    "nota": "Durante a medição."
+  },
+  "parametros": [],
+  "cuidados": [
+    "Aguarde pelo menos 2 s entre leituras.",
+    "O sensor avulso precisa de resistor pull-up entre DATA e VCC (4,7 a 10 kΩ). Módulos com placa já o incluem.",
+    "Em placas de 3,3 V, alimente com 3,3 V para que DATA não chegue a 5 V."
+  ],
+  "exemplos": [
+    "Estação meteorológica",
+    "Controle de estufa",
+    "Monitoramento de sala de servidores"
+  ],
+  "bibliotecas": [
+    "DHT sensor library"
+  ],
+  "datasheet": {
+    "titulo": "DHT22 (AM2302)",
+    "url": "https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf"
+  },
+  "termos": [
+    "dht22",
+    "dht 22",
+    "am2302"
+  ],
+  "termosGenericos": [
+    "temperatura",
+    "umidade do ar",
+    "umidade ambiente",
+    "temperatura e umidade"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "DATA",
+        "de": [
+          "DATA"
+        ],
+        "uso": "entrada",
+        "pullup": "10 kΩ"
+      }
+    ],
+    "inclui": [
+      "<DHT.h>"
+    ],
+    "globais": [
+      "DHT [[v]]_sensor([[PINO.DATA]], DHT22);"
+    ],
+    "setup": [
+      "[[v]]_sensor.begin();"
+    ],
+    "minimoMs": 2000,
+    "ler": [
+      "float temperatura = [[v]]_sensor.readTemperature();",
+      "float umidade = [[v]]_sensor.readHumidity();",
+      "//~ Em caso de falha, a biblioteca devolve \"não é um número\" (nan).",
+      "if (!isnan(temperatura) && !isnan(umidade)) {",
+      "  [[v]]_temperatura = temperatura;",
+      "  [[v]]_umidade = umidade;",
+      "}"
+    ],
+    "ok": "!isnan(temperatura) && !isnan(umidade)",
+    "leituras": [
+      {
+        "id": "temperatura",
+        "nome": "Temperatura",
+        "tipo": "numero",
+        "unidade": "°C",
+        "casas": 1
+      },
+      {
+        "id": "umidade",
+        "nome": "Umidade",
+        "tipo": "numero",
+        "unidade": "%",
+        "casas": 1
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      15.1,
+      7.7,
+      25.1
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "botao",
+  "nome": "Botão de pressão",
+  "categoria": "entrada",
+  "descricao": "Chave momentânea: fecha contato enquanto pressionada.",
+  "prefixo": "SW",
+  "forma": "botao",
+  "cor": "#24292c",
+  "pinos": [
+    {
+      "id": "1",
+      "nome": "1",
+      "tipo": "passivo",
+      "descricao": "Contato A"
+    },
+    {
+      "id": "2",
+      "nome": "2",
+      "tipo": "passivo",
+      "descricao": "Contato B"
+    }
+  ],
+  "tensao": {
+    "min": 0,
+    "max": 12
+  },
+  "corrente": {
+    "maximaMa": 50
+  },
+  "parametros": [],
+  "cuidados": [
+    "Use INPUT_PULLUP ou um resistor externo de 10 kΩ.",
+    "Trate o repique dos contatos no código.",
+    "No botão de 4 terminais, os dois do mesmo lado já são ligados entre si."
+  ],
+  "exemplos": [
+    "Entrada de comando",
+    "Botão de emergência didático"
+  ],
+  "bibliotecas": [],
+  "datasheet": null,
+  "termos": [
+    "botao",
+    "botoes",
+    "push button"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "SINAL",
+        "de": [
+          "1",
+          "2"
+        ],
+        "uso": "botao"
+      }
+    ],
+    "montagem": [
+      {
+        "de": "2",
+        "para": "gnd"
+      }
+    ],
+    "setup": [
+      "pinMode([[PINO.SINAL]], [[MODO.SINAL]]);"
+    ],
+    "rapida": true,
+    "ler": [
+      "[[v]]_pressionado = digitalRead([[PINO.SINAL]]) == [[LIGADO.SINAL]];"
+    ],
+    "leituras": [
+      {
+        "id": "pressionado",
+        "nome": "Pressionado",
+        "tipo": "sim-nao"
+      }
+    ]
+  },
+  "fisico": {
+    "encaixe": "ponte",
+    "corpoMm": [
+      6,
+      6,
+      5
+    ]
+  },
+  "conduz": [
+    {
+      "a": "1",
+      "b": "2",
+      "modo": "comutado"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "regulador-ams1117",
+  "nome": "Módulo regulador AMS1117 3,3 V",
+  "categoria": "alimentacao",
+  "descricao": "Reduz 5 V para 3,3 V com até 800 mA.",
+  "prefixo": "U",
+  "forma": "modulo",
+  "cor": "#2c6fa8",
+  "pinos": [
+    {
+      "id": "VIN",
+      "nome": "VIN",
+      "tipo": "alimentacao",
+      "descricao": "Entrada"
+    },
+    {
+      "id": "GND",
+      "nome": "GND",
+      "tipo": "gnd",
+      "descricao": "Referência (0 V)"
+    },
+    {
+      "id": "OUT",
+      "nome": "OUT",
+      "tipo": "alimentacao",
+      "descricao": "Saída de 3,3 V",
+      "fornece": 3.3
+    }
+  ],
+  "tensao": {
+    "min": 4.75,
+    "max": 12,
+    "nota": "Tensões altas reduzem a corrente disponível por aquecimento."
+  },
+  "corrente": {
+    "maximaMa": 800
+  },
+  "parametros": [],
+  "cuidados": [
+    "Dissipação: (VIN − 3,3) × corrente.",
+    "Não serve para sair de bateria de 3,7 V: a queda interna é de até 1,3 V."
+  ],
+  "exemplos": [
+    "Alimentar módulos de rádio em 3,3 V"
+  ],
+  "bibliotecas": [],
+  "datasheet": {
+    "titulo": "AMS1117",
+    "url": "http://www.advanced-monolithic.com/pdf/ds1117.pdf"
+  },
+  "termos": [
+    "ams1117"
+  ],
+  "fisico": {
+    "encaixe": "fora",
+    "corpoMm": [
+      25,
+      11,
+      5
+    ]
+  }
+}

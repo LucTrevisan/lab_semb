@@ -1,0 +1,242 @@
+{
+  "id": "led-rgb",
+  "nome": "LED RGB 5 mm",
+  "categoria": "atuador",
+  "descricao": "Três LEDs em um encapsulamento. A mistura por PWM gera outras cores.",
+  "prefixo": "LED",
+  "forma": "led-rgb",
+  "cor": "#eef2f4",
+  "pinos": [
+    {
+      "id": "R",
+      "nome": "R",
+      "tipo": "passivo",
+      "descricao": "Vermelho"
+    },
+    {
+      "id": "COM",
+      "nome": "COM",
+      "tipo": "passivo",
+      "descricao": "Terminal comum, o mais longo"
+    },
+    {
+      "id": "G",
+      "nome": "G",
+      "tipo": "passivo",
+      "descricao": "Verde"
+    },
+    {
+      "id": "B",
+      "nome": "B",
+      "tipo": "passivo",
+      "descricao": "Azul"
+    }
+  ],
+  "tensao": {
+    "min": 1.8,
+    "max": 3.4,
+    "nota": "Queda por cor: cerca de 2 V no vermelho e 3 V no verde e no azul."
+  },
+  "corrente": {
+    "tipicaMa": 10,
+    "maximaMa": 20,
+    "nota": "Por cor."
+  },
+  "parametros": [
+    {
+      "id": "tipo",
+      "nome": "Tipo",
+      "opcoes": [
+        "Catodo comum",
+        "Anodo comum"
+      ],
+      "padrao": "Catodo comum"
+    }
+  ],
+  "cuidados": [
+    "Use um resistor para cada cor, não um só no terminal comum.",
+    "No anodo comum, a lógica é invertida: nível baixo acende."
+  ],
+  "exemplos": [
+    "Indicação de faixa de temperatura",
+    "Luz ambiente"
+  ],
+  "bibliotecas": [],
+  "datasheet": null,
+  "termos": [
+    "led rgb"
+  ],
+  "codigo": {
+    "pinos": [
+      {
+        "id": "R",
+        "de": [
+          "R"
+        ],
+        "uso": "saida",
+        "serie": "220 Ω"
+      },
+      {
+        "id": "G",
+        "de": [
+          "G"
+        ],
+        "uso": "saida",
+        "serie": "220 Ω"
+      },
+      {
+        "id": "B",
+        "de": [
+          "B"
+        ],
+        "uso": "saida",
+        "serie": "220 Ω"
+      }
+    ],
+    "montagem": [
+      {
+        "de": "COM",
+        "para": "gnd",
+        "quando": {
+          "parametro": "tipo",
+          "valor": "Catodo comum"
+        }
+      },
+      {
+        "de": "COM",
+        "para": "logica",
+        "quando": {
+          "parametro": "tipo",
+          "valor": "Anodo comum"
+        }
+      }
+    ],
+    "mapas": {
+      "on": {
+        "parametro": "tipo",
+        "valores": {
+          "Catodo comum": "HIGH",
+          "Anodo comum": "LOW"
+        }
+      },
+      "off": {
+        "parametro": "tipo",
+        "valores": {
+          "Catodo comum": "LOW",
+          "Anodo comum": "HIGH"
+        }
+      }
+    },
+    "funcoes": [
+      "//~ LED RGB do tipo [[param.tipo]]: cada cor acende com [[mapa.on]].",
+      "void [[v]]_cor(bool vermelho, bool verde, bool azul) {",
+      "  digitalWrite([[PINO.R]], vermelho ? [[mapa.on]] : [[mapa.off]]);",
+      "  digitalWrite([[PINO.G]], verde ? [[mapa.on]] : [[mapa.off]]);",
+      "  digitalWrite([[PINO.B]], azul ? [[mapa.on]] : [[mapa.off]]);",
+      "}"
+    ],
+    "setup": [
+      "pinMode([[PINO.R]], OUTPUT);",
+      "pinMode([[PINO.G]], OUTPUT);",
+      "pinMode([[PINO.B]], OUTPUT);",
+      "[[v]]_cor(false, false, false);"
+    ],
+    "comandos": [
+      {
+        "id": "cor",
+        "nome": "Acender em cor",
+        "argumento": {
+          "tipo": "opcao",
+          "nome": "Cor",
+          "padrao": "verde",
+          "opcoes": {
+            "vermelho": "true, false, false",
+            "verde": "false, true, false",
+            "azul": "false, false, true",
+            "amarelo": "true, true, false",
+            "roxo": "true, false, true",
+            "ciano": "false, true, true",
+            "branco": "true, true, true"
+          }
+        },
+        "codigo": [
+          "[[v]]_cor([[ARG]]);"
+        ]
+      },
+      {
+        "id": "desligar",
+        "nome": "Desligar",
+        "codigo": [
+          "[[v]]_cor(false, false, false);"
+        ]
+      }
+    ],
+    "repouso": {
+      "comando": "desligar"
+    }
+  },
+  "fisico": {
+    "encaixe": "fileira",
+    "corpoMm": [
+      5,
+      5,
+      8.6
+    ]
+  },
+  "diodos": [
+    {
+      "a": "R",
+      "k": "COM",
+      "vf": 2,
+      "quando": {
+        "parametro": "tipo",
+        "valor": "Catodo comum"
+      }
+    },
+    {
+      "a": "G",
+      "k": "COM",
+      "vf": 3,
+      "quando": {
+        "parametro": "tipo",
+        "valor": "Catodo comum"
+      }
+    },
+    {
+      "a": "B",
+      "k": "COM",
+      "vf": 3,
+      "quando": {
+        "parametro": "tipo",
+        "valor": "Catodo comum"
+      }
+    },
+    {
+      "a": "COM",
+      "k": "R",
+      "vf": 2,
+      "quando": {
+        "parametro": "tipo",
+        "valor": "Anodo comum"
+      }
+    },
+    {
+      "a": "COM",
+      "k": "G",
+      "vf": 3,
+      "quando": {
+        "parametro": "tipo",
+        "valor": "Anodo comum"
+      }
+    },
+    {
+      "a": "COM",
+      "k": "B",
+      "vf": 3,
+      "quando": {
+        "parametro": "tipo",
+        "valor": "Anodo comum"
+      }
+    }
+  ]
+}
