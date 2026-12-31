@@ -46,7 +46,7 @@ export const AVISO_VERIFICACAO = 'Esta verificação não garante que o circuito
 /** Muda junto com o circuito, mas não com nome, posições ou código. */
 export function assinarCircuito(c: ConteudoProjeto): string {
   const pares = c.ligacoes.map((l) => [chavePonta(l.de), chavePonta(l.para)].sort().join('|')).sort();
-  return assinar([c.placaId, c.itens.map((i) => [i.id, i.componenteId, Object.entries(i.parametros).sort()]).sort(), pares, c.logica.mqtt !== null]);
+  return assinar([c.placaId, c.itens.map((i) => [i.id, i.componenteId, Object.entries(i.parametros).sort()]).sort(), pares, c.logica.mqtt !== null || c.logica.pagina !== null]);
 }
 
 const num = (v: number, casas = 1) => v.toLocaleString('pt-BR', { maximumFractionDigits: casas });

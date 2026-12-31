@@ -24,6 +24,7 @@ import { Voltar } from './Placas.tsx';
 import { NaoEncontrada } from './Sobre.tsx';
 
 // O editor de código e o simulador são grandes: só são carregados quando a etapa é aberta.
+const AbaConstruir = lazy(() => import('./AbaConstruir.tsx').then((m) => ({ default: m.AbaConstruir })));
 const AbaSimulacao = lazy(() => import('./AbaSimulacao.tsx').then((m) => ({ default: m.AbaSimulacao })));
 const AbaPcb = lazy(() => import('./AbaPcb.tsx').then((m) => ({ default: m.AbaPcb })));
 const AbaGabinete = lazy(() => import('./AbaGabinete.tsx').then((m) => ({ default: m.AbaGabinete })));
@@ -33,11 +34,11 @@ const AbaCodigo = lazy(() => import('./AbaCodigo.tsx').then((m) => ({ default: m
 /** Em telas estreitas a faixa de etapas rola: a etapa aberta precisa aparecer. */
 const mostrarAba = (li: HTMLElement | null) => { const faixa = li?.closest('nav'); if (li && faixa) faixa.scrollLeft = li.offsetLeft - faixa.offsetLeft - (faixa.clientWidth - li.offsetWidth) / 2; };
 const ABAS: { id: string; nome: string }[] = [
-  { id: 'ideia', nome: 'Ideia' }, { id: 'componentes', nome: 'Componentes' }, { id: 'ligacoes', nome: 'Ligações' },
+  { id: 'ideia', nome: 'Ideia' }, { id: 'construir', nome: 'Construir' }, { id: 'componentes', nome: 'Componentes' }, { id: 'ligacoes', nome: 'Ligações' },
   { id: 'simulacao', nome: 'Simulação' }, { id: 'codigo', nome: 'Código' }, { id: 'verificacao', nome: 'Verificação' },
   { id: 'pcb', nome: 'PCB' }, { id: 'gabinete', nome: 'Gabinete' }, { id: 'documentacao', nome: 'Documentação' },
 ];
-/** Projetar, testar e produzir: três grupos de três etapas. */
+/** Projetar, testar e produzir: três grupos de etapas. Construir reúne as peças, as ligações e a montagem em uma tela. */
 const COMECA_GRUPO = new Set(['simulacao', 'pcb']);
 const TEXTO_ESTADO: Record<EstadoGravacao, string> = {
   salvo: 'Tudo salvo', pendente: 'Salvando…', salvando: 'Salvando…', erro: 'Não foi salvo', conflito: 'Não foi salvo',
@@ -124,7 +125,7 @@ export function Editor({ entrega = false }: { entrega?: boolean }) {
         <ol className="flex w-max px-2">
           {ABAS.map((a, i) => (
             <li key={a.id} ref={a.id === aba ? mostrarAba : undefined} className={COMECA_GRUPO.has(a.id) ? 'ml-1 border-l border-linha pl-1' : undefined}>
-              <NavLink to={`${base}/${a.id}`} aria-current={a.id === aba ? 'page' : undefined} className={`flex min-h-12 items-center gap-1.5 border-b-2 px-2 font-medium transition-colors 2xl:px-3 ${a.id === aba ? 'border-mascara text-mascara' : 'border-transparent text-grafite hover:text-mascara'}`}>
+              <NavLink to={`${base}/${a.id}`} aria-current={a.id === aba ? 'page' : undefined} className={`flex min-h-12 items-center gap-1.5 border-b-2 px-1.5 font-medium transition-colors 2xl:px-3 ${a.id === aba ? 'border-mascara text-mascara' : 'border-transparent text-grafite hover:text-mascara'}`}>
                 <span className={`grid size-5.5 place-items-center rounded-full text-xs font-semibold ${etapas[a.id] === 'erro' ? 'bg-fio-positivo text-white' : etapas[a.id] === 'feita' ? 'bg-ok-fundo text-ok-forte' : a.id === aba ? 'bg-acao text-white' : 'bg-linha text-tinta'}`}>{etapas[a.id] === 'erro' ? <TriangleAlert size={13} aria-hidden /> : etapas[a.id] === 'feita' ? <Check size={14} aria-hidden /> : i + 1}</span>
                 {a.nome}{etapas[a.id] && <span className="sr-only"> ({etapas[a.id] === 'erro' ? 'tem erros' : 'feita'})</span>}
               </NavLink>
@@ -134,7 +135,7 @@ export function Editor({ entrega = false }: { entrega?: boolean }) {
       </nav>
       </div>
       <div className="painel-impressao rounded-b-md border border-t-0 border-linha bg-folha p-5 sm:p-6">
-        {aba === 'documentacao' ? <Suspense fallback={<p>Abrindo a documentação…</p>}><AbaDocumentacao {...{ conteudo, alterar, desfazer }} /></Suspense> : aba === 'pcb' ? <Suspense fallback={<p>Abrindo a placa…</p>}><AbaPcb {...{ conteudo, alterar, desfazer }} /></Suspense> : aba === 'gabinete' ? <Suspense fallback={<p>Abrindo o gabinete…</p>}><AbaGabinete {...{ conteudo, alterar, desfazer }} /></Suspense> : aba === 'ideia' ? <AbaIdeia {...{ conteudo, alterar, desfazer }} /> : aba === 'ligacoes' ? <AbaLigacoes {...{ conteudo, alterar, desfazer }} /> : aba === 'simulacao' ? <Suspense fallback={<p>Abrindo a simulação…</p>}><AbaSimulacao {...{ conteudo, alterar, desfazer }} /></Suspense> : aba === 'codigo' ? <Suspense fallback={<p>Abrindo o código…</p>}><AbaCodigo {...{ conteudo, alterar, desfazer }} /></Suspense> : aba === 'verificacao' ? <AbaVerificacao {...{ conteudo, alterar, desfazer }} /> : <AbaComponentes {...{ conteudo, alterar, desfazer }} />}
+        {aba === 'construir' ? <Suspense fallback={<p>Abrindo a construção…</p>}><AbaConstruir {...{ conteudo, alterar, desfazer }} /></Suspense> : aba === 'documentacao' ? <Suspense fallback={<p>Abrindo a documentação…</p>}><AbaDocumentacao {...{ conteudo, alterar, desfazer }} /></Suspense> : aba === 'pcb' ? <Suspense fallback={<p>Abrindo a placa…</p>}><AbaPcb {...{ conteudo, alterar, desfazer }} /></Suspense> : aba === 'gabinete' ? <Suspense fallback={<p>Abrindo o gabinete…</p>}><AbaGabinete {...{ conteudo, alterar, desfazer }} /></Suspense> : aba === 'ideia' ? <AbaIdeia {...{ conteudo, alterar, desfazer }} /> : aba === 'ligacoes' ? <AbaLigacoes {...{ conteudo, alterar, desfazer }} /> : aba === 'simulacao' ? <Suspense fallback={<p>Abrindo a simulação…</p>}><AbaSimulacao {...{ conteudo, alterar, desfazer }} /></Suspense> : aba === 'codigo' ? <Suspense fallback={<p>Abrindo o código…</p>}><AbaCodigo {...{ conteudo, alterar, desfazer }} /></Suspense> : aba === 'verificacao' ? <AbaVerificacao {...{ conteudo, alterar, desfazer }} /> : <AbaComponentes {...{ conteudo, alterar, desfazer }} />}
       </div>
       <nav aria-label="Passar de etapa" className="mt-4 flex flex-wrap justify-between gap-2 print:hidden">
         {anterior ? <Link className="botao" to={`${base}/${anterior.id}`}><ArrowLeft size={18} aria-hidden />Voltar: {anterior.nome}</Link> : <span />}
@@ -153,7 +154,7 @@ function useEtapas(c: ConteudoProjeto | null): Record<string, Situacao> {
     const t = setTimeout(() => {
       const s = resumirTrabalho(c, catalogo), feita = (sim: boolean): Situacao => (sim ? 'feita' : undefined);
       setR({
-        ideia: feita(!!c.ideia.descricao.trim() && s.requisitos > 0), componentes: feita(!!c.placaId && s.pecas > 0), ligacoes: feita(s.ligacoes > 0),
+        ideia: feita(!!c.ideia.descricao.trim() && s.requisitos > 0), construir: feita(!!c.placaId && s.pecas > 0 && s.ligacoes > 0), componentes: feita(!!c.placaId && s.pecas > 0), ligacoes: feita(s.ligacoes > 0),
         codigo: s.errosCodigo && (c.codigo.manual || c.logica.regras.length) ? 'erro' : feita(!!c.codigo.manual || c.logica.regras.length > 0),
         verificacao: s.situacao === 'com-erros' ? 'erro' : feita(s.situacao === 'revisado'),
         documentacao: feita(s.requisitos > 0 && s.testados === s.requisitos),

@@ -4,7 +4,7 @@ export interface AchadoCodigo { nivel: 'erro' | 'alerta'; arquivo: string; linha
 
 /** Apaga comentários e textos entre aspas, preservando linhas e colunas. */
 function limpar(codigo: string): string {
-  return codigo.replace(/\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, (t) => t.replace(/[^\n]/g, ' '));
+  return codigo.replace(/\bR"([^()\\\s]{0,16})\([\s\S]*?\)\1"|\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, (t) => t.replace(/[^\n]/g, ' '));
 }
 
 /** Verificação rápida no navegador. Não substitui a compilação. */
@@ -44,7 +44,7 @@ export function analisarCodigo(atual: CodigoAtual): AchadoCodigo[] {
 
 /** Bibliotecas citadas em #include que não acompanham o Arduino. */
 const BIBLIOTECA_DO_INCLUDE: Record<string, string | null> = {
-  'Arduino.h': null, 'Wire.h': null, 'SPI.h': null, 'WiFi.h': null, 'SoftwareSerial.h': null, 'EEPROM.h': null, 'HardwareSerial.h': null, 'math.h': null, 'string.h': null, 'stdint.h': null,
+  'Arduino.h': null, 'Wire.h': null, 'SPI.h': null, 'WiFi.h': null, 'WebServer.h': null, 'SoftwareSerial.h': null, 'EEPROM.h': null, 'HardwareSerial.h': null, 'math.h': null, 'string.h': null, 'stdint.h': null,
   'DHT.h': 'DHT sensor library', 'OneWire.h': 'OneWire', 'DallasTemperature.h': 'DallasTemperature', 'Adafruit_BMP280.h': 'Adafruit BMP280 Library', 'Adafruit_INA219.h': 'Adafruit INA219',
   'Adafruit_NeoPixel.h': 'Adafruit NeoPixel', 'Servo.h': 'Servo', 'ESP32Servo.h': 'ESP32Servo', 'Adafruit_SSD1306.h': 'Adafruit SSD1306', 'Adafruit_GFX.h': 'Adafruit GFX Library',
   'LiquidCrystal_I2C.h': 'LiquidCrystal I2C', 'MFRC522.h': 'MFRC522', 'PubSubClient.h': 'PubSubClient', 'RF24.h': 'RF24', 'ArduinoJson.h': 'ArduinoJson',
@@ -81,6 +81,10 @@ const GLOSSARIO: [RegExp, string, string][] = [
   [/\btone\s*\(/, 'tone(pino, frequência)', 'Gera um som na frequência indicada, em hertz.'],
   [/\bisnan\s*\(/, 'isnan(valor)', 'Verdadeiro quando o valor não é um número. O DHT devolve isso quando a leitura falha.'],
   [/\bWiFi\.begin\s*\(/, 'WiFi.begin(rede, senha)', 'Começa a conexão com a rede Wi-Fi, sem esperar que ela termine.'],
+  [/\bWiFi\.softAP\s*\(/, 'WiFi.softAP(rede, senha)', 'A placa cria a própria rede Wi-Fi. A senha precisa de 8 caracteres ou mais.'],
+  [/\bservidor\.on\s*\(/, 'servidor.on(endereço, função)', 'Diz qual função responde quando o celular pede aquele endereço.'],
+  [/\bservidor\.handleClient\s*\(/, 'servidor.handleClient()', 'Atende os pedidos que chegaram. Precisa ser chamada a cada volta do loop.'],
+  [/\bservidor\.send\s*\(/, 'servidor.send(código, tipo, conteúdo)', 'Responde ao celular. O código 200 indica que deu certo.'],
   [/\bmqtt\.publish\s*\(/, 'mqtt.publish(tópico, valor)', 'Envia o valor ao servidor MQTT. Quem assina o tópico recebe a mensagem.'],
   [/\bmqtt\.connect\s*\(/, 'mqtt.connect(cliente)', 'Conecta ao servidor MQTT com um nome de cliente, que deve ser único.'],
   [/_estado\b/, 'variável de estado', 'Guarda a última regra aplicada, para enviar o comando só quando algo muda.'],

@@ -3,9 +3,10 @@ import type { Ref } from 'react';
 interface Topico { titulo: string; passos: string[] }
 const ETAPAS: Record<string, Topico> = {
   ideia: { titulo: 'Ideia', passos: ['Descreva o que o dispositivo deve fazer.', 'Escreva um requisito para cada função que será testada.', 'Se quiser começar mais rápido, peça uma montagem pelo texto e confira a proposta antes de aplicar.'] },
+  construir: { titulo: 'Construir', passos: ['Na lateral, abra uma peça e escolha a que pino cada pino dela se liga.', 'Em Pedir por texto, descreva a montagem e confira a proposta.', 'Dispositivo, Protoboard e Diagrama mostram o mesmo circuito. Tocar em uma peça abre a ficha dela.'] },
   componentes: { titulo: 'Componentes', passos: ['Escolha a placa controladora.', 'Adicione as peças pela biblioteca. Cada peça física aparece uma vez, com a própria referência, como R1 e R2.', 'Em Lista de materiais, confira quantidades e preços.'] },
   ligacoes: { titulo: 'Ligações', passos: ['Arraste de um pino até o outro, ou toque nos dois.', 'Para mudar um fio de pino, selecione o fio e arraste a ponta dele.', 'Protoboard e 3D mostram a mesma montagem, com o passo a passo.'] },
-  simulacao: { titulo: 'Simulação', passos: ['Escolha o modo e use Iniciar.', 'Mude os valores dos sensores e veja a reação das peças e as mensagens.', 'A simulação não substitui o teste na bancada.'] },
+  simulacao: { titulo: 'Simulação', passos: ['Escolha o modo e use Iniciar.', 'Mude os valores dos sensores e veja a reação das peças e as mensagens.', 'Se o projeto é comandado pelo celular, use o celular ao lado da montagem.', 'A simulação não substitui o teste na bancada.'] },
   codigo: { titulo: 'Código', passos: ['Em Funcionamento, defina as regras. O programa é escrito a partir delas e das ligações.', 'Você pode editar o programa. Sua edição não é sobrescrita: se as ligações mudarem, a tela avisa.', 'Em Versões, guarde e recupere cópias.'] },
   verificacao: { titulo: 'Verificação', passos: ['Corrija os erros em vermelho antes de energizar.', 'Cada item explica o que pode acontecer e como corrigir.', 'Sem erros, uma pessoa responsável registra a revisão.'] },
   pcb: { titulo: 'PCB', passos: ['A placa é traçada a partir das ligações. O circuito precisa estar sem erros.', 'Arraste e gire as peças para melhorar o traçado.', 'Baixe o projeto para abrir no KiCad.'] },

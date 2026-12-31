@@ -76,7 +76,7 @@ Definido em `packages/core/src/projeto.ts`. O arquivo exportado contém `formato
 | `ligacoes` | Pares de pontas `{ "item", "pino" }`. `item` é o id da peça ou `placa`. `sinal` e `cor` são `null` quando automáticos |
 | `posicoes` | Posição de cada elemento no diagrama |
 | `materiais` | Quantidades, preços em centavos e itens incluídos à mão |
-| `logica` | Intervalo de leitura, regras e MQTT |
+| `logica` | Intervalo de leitura, regras, MQTT e página de controle (`pagina.rede`, ou `null`) |
 | `codigo` | Comentários didáticos, código editado à mão (`manual`) e versões guardadas |
 | `encaixes` | Furos escolhidos na protoboard, por id de peça: `{ "l", "c" }`, linha e coluna. Quem não consta é encaixado automaticamente |
 | `documentacao` | Textos editados, rubrica (`null` para a sugerida) e resultado do teste de cada requisito |

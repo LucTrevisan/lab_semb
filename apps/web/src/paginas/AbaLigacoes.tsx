@@ -1,17 +1,18 @@
 import {
-  adicionarItem, calcularRedes, CATEGORIAS, conectar, CORES_FIO, detalharLigacoes, editarLigacao, impedimento, mesmaPonta, nomePonta, NOMES_SINAL,
-  PLACA, removerItem, removerLigacao, SINAIS, type Categoria, type ConteudoProjeto, type CorFio, type LigacaoDetalhada, type Ponta, type Sinal,
+  adicionarItem, CATEGORIAS, CORES_FIO, editarLigacao, impedimento, mesmaPonta, nomePonta, NOMES_SINAL,
+  PLACA, removerItem, SINAIS, type Categoria, type ConteudoProjeto, type CorFio, type LigacaoDetalhada, type Ponta, type Sinal,
 } from '@openlab/core';
 import { FlipHorizontal2, LayoutGrid, Trash2, TriangleAlert } from 'lucide-react';
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useAvisar, useCatalogo } from '../dados/contexto.tsx';
 import { novoId } from '../dados/ids.ts';
+import { useLigacoes } from '../dados/useLigacoes.ts';
 import type { PropsAba } from '../dados/useProjeto.ts';
 import { Blocos } from '../diagrama/Blocos.tsx';
 import { HEX_FIO } from '../diagrama/cores.ts';
-import { Diagrama, type Selecao } from '../diagrama/Diagrama.tsx';
-import { fixarPosicoes, opcoesDePinos, organizar, posicionar } from '../diagrama/geometria.ts';
+import { Diagrama } from '../diagrama/Diagrama.tsx';
+import { opcoesDePinos, organizar } from '../diagrama/geometria.ts';
 import { MontagemFisica } from '../montagem/MontagemFisica.tsx';
 import { Vistas } from '../partes/Vistas.tsx';
 
@@ -25,40 +26,13 @@ export function AbaLigacoes({ conteudo: c, alterar, desfazer }: PropsAba) {
   const [params] = useSearchParams();
   const pedida = params.get('vista') ?? '';
   const vista: Vista = pedida in VISTAS ? (pedida as Vista) : 'montagem';
-  const [selecao, setSelecao] = useState<Selecao>(() => { const id = params.get('ligacao'); return id ? { tipo: 'ligacao', id } : null; });
+  const { selecao, setSelecao, elementos, redes, ligacoes, editar, ligar, religar, apagarLigacao } = useLigacoes({ conteudo: c, alterar, desfazer }, params.get('ligacao') ? { tipo: 'ligacao', id: params.get('ligacao')! } : null);
   const fisica = vista === 'protoboard' || vista === '3d';
   const [arranjo, setArranjo] = useState(0);
 
-  const elementos = useMemo(() => posicionar(c, catalogo), [c, catalogo]);
-  const redes = useMemo(() => calcularRedes(c, catalogo), [c, catalogo]);
-  const ligacoes = useMemo(() => detalharLigacoes(c, redes), [c, redes]);
   const ligacao = selecao?.tipo === 'ligacao' ? ligacoes.find((l) => l.ligacao.id === selecao.id) : undefined;
   const elemento = selecao?.tipo === 'elemento' ? elementos.find((e) => e.id === selecao.id) : undefined;
   const problemas = redes.filter((r) => r.problema);
-  const editar = (mudar: (x: ConteudoProjeto) => ConteudoProjeto) => alterar((x) => mudar(fixarPosicoes(x, catalogo)));
-
-  function ligar(de: Ponta, para: Ponta): string | null {
-    const motivo = impedimento(c, catalogo, de, para);
-    if (motivo) return motivo;
-    const id = novoId();
-    editar((x) => conectar(x, id, de, para));
-    setSelecao({ tipo: 'ligacao', id });
-    return null;
-  }
-  function religar(id: string, qual: 'de' | 'para', nova: Ponta) {
-    const l = c.ligacoes.find((x) => x.id === id);
-    if (!l) return;
-    const pontas = { de: l.de, para: l.para, [qual]: nova };
-    const motivo = impedimento(c, catalogo, pontas.de, pontas.para, id);
-    if (motivo) { avisar({ texto: motivo, erro: true }); return; }
-    editar((x) => editarLigacao(x, id, { [qual]: nova }));
-    avisar({ texto: `Fio levado de ${nomePonta(c, catalogo, l[qual])} para ${nomePonta(c, catalogo, nova)}`, acao: { rotulo: 'Desfazer', executar: desfazer } });
-  }
-  const apagarLigacao = (id: string) => {
-    editar((x) => removerLigacao(x, id));
-    setSelecao(null);
-    avisar({ texto: 'Ligação removida', acao: { rotulo: 'Desfazer', executar: desfazer } });
-  };
 
   const idSelecionado = ligacao?.ligacao.id;
   useEffect(() => {
@@ -133,12 +107,12 @@ export function AbaLigacoes({ conteudo: c, alterar, desfazer }: PropsAba) {
             <aside className="space-y-6">{lateral}</aside>
           </div>
         )}
-      <Tabela conteudo={c} ligacoes={ligacoes} idSelecionado={idSelecionado} aoSelecionar={(id) => setSelecao({ tipo: 'ligacao', id })} aoRemover={apagarLigacao} />
+      <TabelaLigacoes conteudo={c} ligacoes={ligacoes} idSelecionado={idSelecionado} aoSelecionar={(id) => setSelecao({ tipo: 'ligacao', id })} aoRemover={apagarLigacao} />
     </div>
   );
 }
 
-function AdicionarPeca({ aoAdicionar }: { aoAdicionar: (id: string) => void }) {
+export function AdicionarPeca({ aoAdicionar }: { aoAdicionar: (id: string) => void }) {
   const { componentes } = useCatalogo();
   const [id, setId] = useState('');
   return (
@@ -190,7 +164,7 @@ function Aparencia({ d, aoMudar }: { d: LigacaoDetalhada; aoMudar: (p: { sinal?:
   );
 }
 
-function Tabela({ conteudo, ligacoes, idSelecionado, aoSelecionar, aoRemover }: { conteudo: ConteudoProjeto; ligacoes: LigacaoDetalhada[]; idSelecionado?: string; aoSelecionar: (id: string) => void; aoRemover: (id: string) => void }) {
+export function TabelaLigacoes({ conteudo, ligacoes, idSelecionado, aoSelecionar, aoRemover }: { conteudo: ConteudoProjeto; ligacoes: LigacaoDetalhada[]; idSelecionado?: string; aoSelecionar: (id: string) => void; aoRemover: (id: string) => void }) {
   const catalogo = useCatalogo();
   const partes = (p: Ponta): [string, string] => {
     const ref = p.item === PLACA ? 'Placa' : conteudo.itens.find((i) => i.id === p.item)?.ref ?? p.item;

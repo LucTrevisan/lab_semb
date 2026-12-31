@@ -25,9 +25,11 @@ export const Logica = z.strictObject({
     porta: z.number().int().min(1).max(65535),
     topico: z.string().min(1).max(100).regex(/^[A-Za-z0-9_/-]+$/, 'use letras, números, _, - e /'),
   }).nullable(),
+  /** Página de controle que a própria placa serve, em uma rede Wi-Fi criada por ela. */
+  pagina: z.strictObject({ rede: z.string().max(32).regex(/^[A-Za-z0-9][A-Za-z0-9 _-]*$/, 'use letras sem acento, números, espaço, _ e -') }).nullable().default(null),
 });
 export type Logica = z.infer<typeof Logica>;
-export const LOGICA_PADRAO: Logica = { intervaloMs: 2000, regras: [], mqtt: null };
+export const LOGICA_PADRAO: Logica = { intervaloMs: 2000, regras: [], mqtt: null, pagina: null };
 
 export const NOME_OPERADOR: Record<Operador, string> = {
   maior: 'maior que', menor: 'menor que', igual: 'igual a', sim: 'é sim', nao: 'é não', falha: 'falhou',

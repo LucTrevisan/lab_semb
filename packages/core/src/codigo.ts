@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { Componente, PinoPlaca, Placa } from './catalogo.ts';
 import { calcularRedes, type BaseCatalogo, type Rede } from './ligacoes.ts';
 import { descreverRegra, problemaDaRegra, type Condicao } from './logica.ts';
+import { ehTracao, paginaDeControle } from './pagina.ts';
 import type { ConteudoProjeto, ItemProjeto } from './projeto.ts';
 import { Tracado } from './tracado.ts';
 
@@ -96,11 +97,12 @@ export function gerarCodigo(c: ConteudoProjeto, cat: BaseCatalogo, redes: Rede[]
     return { arquivos: [{ nome: ARQUIVO_PRINCIPAL, texto: '// Escolha a placa do projeto para gerar o código.\n\nvoid setup() {\n}\n\nvoid loop() {\n}\n' }], bibliotecas: [], problemas, pinos: [] };
   }
   const arq = arquiteturaDe(placa);
-  const mqtt = c.logica.mqtt && placa.semFio.some((s) => s.startsWith('Wi-Fi')) ? c.logica.mqtt : null;
+  const temWifi = placa.semFio.some((s) => s.startsWith('Wi-Fi')), mqtt = temWifi ? c.logica.mqtt : null, pagina = temWifi ? c.logica.pagina : null;
   if (c.logica.mqtt && !mqtt) erro(`${placa.nome} não tem Wi-Fi. O envio por MQTT ficou fora do código.`);
+  if (c.logica.pagina && !pagina) erro(`${placa.nome} não tem Wi-Fi. A página de controle ficou fora do código.`);
   if (mqtt && !mqtt.servidor) alerta('Informe o endereço do servidor MQTT em Funcionamento.');
 
-  const pecas = resolverPecas(c, cat, placa, !!mqtt, redes, problemas);
+  const pecas = resolverPecas(c, cat, placa, !!(mqtt || pagina), redes, problemas);
   // A biblioteca Servo usa o temporizador que gera o PWM destes pinos no ATmega328P.
   if (arq === 'avr' && pecas.some((p) => p.comp.bibliotecas.includes('Servo')))
     for (const p of pecas) for (const x of p.pinos.values()) if (x.def.uso === 'pwm' && (x.gpio.gpio === 9 || x.gpio.gpio === 10)) erro(`${p.item.ref}: o servo desativa o PWM dos pinos 9 e 10. Ligue ${x.def.de[0]} a outro pino com PWM.`, { regra: 'interfaces', itens: [p.item.id], correcao: `Mude ${x.def.de[0]} para um pino com PWM que não seja 9 nem 10.` });
@@ -147,10 +149,13 @@ export function gerarCodigo(c: ConteudoProjeto, cat: BaseCatalogo, redes: Rede[]
     else if (semLeitura) alerta(`Regra ignorada: o pino que fornece essa leitura de ${ref(semLeitura.item)} não está ligado (${descreverRegra(c, cat.componentes, r)}).`);
     return !problema && !fora && !semLeitura;
   });
-  for (const p of atuadores) if (!regras.some((r) => r.acao.item === p.item.id)) alerta(`${p.item.ref} está ligado, mas nenhuma regra o aciona. Defina em Funcionamento.`);
+  // Uma regra e a página não disputam a mesma peça: quem tem regra só obedece a ela.
+  const daPagina = pagina ? atuadores.filter((p) => !regras.some((r) => r.acao.item === p.item.id)) : [];
+  if (pagina && !daPagina.length && !comLeituras.length) alerta('A página de controle está vazia: ligue à placa um atuador ou um sensor.');
+  if (!pagina) for (const p of atuadores) if (!regras.some((r) => r.acao.item === p.item.id)) alerta(`${p.item.ref} está ligado, mas nenhuma regra o aciona. Defina em Funcionamento.`);
 
   const sda = barramento('sda'), scl = barramento('scl'), sck = barramento('sck'), miso = barramento('miso'), mosi = barramento('mosi');
-  const inclui = new Set([...(sda ? ['<Wire.h>'] : []), ...(sck ? ['<SPI.h>'] : []), ...(mqtt ? ['<WiFi.h>', '<PubSubClient.h>'] : []), ...pecas.flatMap((p) => campo(p, 'inclui'))]);
+  const inclui = new Set([...(sda ? ['<Wire.h>'] : []), ...(sck ? ['<SPI.h>'] : []), ...(mqtt || pagina ? ['<WiFi.h>'] : []), ...(pagina ? ['<WebServer.h>'] : []), ...(mqtt ? ['<PubSubClient.h>'] : []), ...pecas.flatMap((p) => campo(p, 'inclui'))]);
   const bibliotecas = [...new Set([...pecas.flatMap((p) => variante(p)?.bibliotecas ?? p.comp.bibliotecas), ...(mqtt ? ['PubSubClient'] : [])])].sort();
 
   const variaveis = comLeituras.flatMap((p) => [
@@ -210,6 +215,24 @@ export function gerarCodigo(c: ConteudoProjeto, cat: BaseCatalogo, redes: Rede[]
     return p.cod.ok ? [`if (${p.v}_ok) {`, ...bloco(linhas), '}'] : linhas;
   });
 
+  // Página de controle: a tração para sozinha se o celular ficar em silêncio.
+  const tracao = daPagina.filter((p) => ehTracao(p.cod.comandos));
+  const aoReceber = daPagina.flatMap((p, i) => [`${i ? '} else ' : ''}if (peca == "${p.v}") {  // ${p.item.ref}`, ...p.cod.comandos.flatMap((k, j) => {
+    const a = k.argumento, corpo = a?.tipo === 'numero' ? [`valor = constrain(valor, ${a.min}, ${a.max});`, ...expandir(p, k.codigo, { ARG: 'valor' })]
+      : a ? Object.entries(a.opcoes).flatMap(([nome, arg], n) => [`${n ? '} else ' : ''}if (texto == ${literal(nome)}) {`, ...bloco(expandir(p, k.codigo, { ARG: arg }))]).concat('}') : expandir(p, k.codigo);
+    return bloco([`${j ? '} else ' : ''}if (acao == "${k.id}") {`, ...bloco(corpo), ...(tracao.includes(p) ? [`  ${p.v}_andando = ${k.id !== 'parar'};`, '  ultimoComando = millis();'] : [])]);
+  }), '  }']);
+  const responderLeituras = comLeituras.flatMap((p) => p.leituras.map((l) => ({ p, l }))).map(({ p, l }, i) => {
+    const valor = `${texto(p, l)}${l.unidade ? ` + ${literal(` ${l.unidade}`)}` : ''}`;
+    return `resposta += String(${literal(`${i ? ',' : ''}${JSON.stringify(`${l.nome} (${p.item.ref})`)}:"`)}) + ${p.cod.ok ? `(${p.v}_ok ? ${valor} : String("falha"))` : valor} + ${literal('"')};`;
+  });
+  const funcoesPagina = !pagina ? [] : [
+    ...funcao('abrirPagina', ['servidor.send(200, "text/html; charset=utf-8", PAGINA);'], ['Responde quando o celular abre o endereço da placa.']),
+    ...(aoReceber.length ? funcao('receberComando', ['String peca = servidor.arg("peca");', 'String acao = servidor.arg("acao");', 'String texto = servidor.arg("valor");', 'int valor = texto.toInt();', ...aoReceber, '}', 'servidor.send(200, "text/plain", "ok");'], ['Executa o botão tocado no celular: /comando?peca=...&acao=...&valor=...']) : []),
+    ...(responderLeituras.length ? funcao('enviarLeituras', ['String resposta = "{";', ...responderLeituras, 'resposta += "}";', 'servidor.send(200, "application/json; charset=utf-8", resposta);'], ['Devolve as leituras em JSON, para a página mostrar.']) : []),
+    ...(tracao.length ? funcao('pararSemComando', tracao.flatMap((p) => [`if (${p.v}_andando && millis() - ultimoComando > 800) {`, ...bloco(comandar(p, 'parar', '')), `  ${p.v}_andando = false;`, '}']), ['Se o celular sair do alcance, os motores param em menos de 1 s.']) : []),
+  ];
+
   const wire = !sda || !scl ? [] : arq === 'esp32' ? [`Wire.begin(${sda}, ${scl});`] : arq === 'rp2040' ? [`Wire.setSDA(${sda});`, `Wire.setSCL(${scl});`, 'Wire.begin();'] : ['Wire.begin();'];
   const spi = !sck || !miso || !mosi ? [] : arq === 'esp32' ? [`SPI.begin(${sck}, ${miso}, ${mosi});`] : arq === 'rp2040' ? [`SPI.setSCK(${sck});`, `SPI.setRX(${miso});`, `SPI.setTX(${mosi});`, 'SPI.begin();'] : ['SPI.begin();'];
   const temAnalogico = pecas.some((p) => [...p.pinos.values()].some((x) => x.def.uso === 'analogico'));
@@ -225,15 +248,16 @@ export function gerarCodigo(c: ConteudoProjeto, cat: BaseCatalogo, redes: Rede[]
     '*/',
     '',
     ...[...inclui].map((i) => `#include ${i}`),
-    ...(mqtt ? ['#include "segredos.h"'] : []),
+    ...(mqtt || pagina ? ['#include "segredos.h"'] : []), ...(pagina ? ['#include "pagina.h"'] : []),
     ...(inclui.size ? [''] : []),
     ...secao('Pinos', pecas.flatMap((p) => [...p.pinos.values()].filter((x) => !x.repetido).map((x) => `const int ${x.constante} = ${numeroPino(x.gpio)};  // ${p.item.ref}, pino ${nomeReal(p, x)}`))),
     ...secao('Configurações', [
       ...nota('Tempo entre as leituras, em milissegundos.'), `const unsigned long INTERVALO_MS = ${intervalo};`,
       ...(mqtt ? [`const char* MQTT_SERVIDOR = ${literal(mqtt.servidor)};`, `const int MQTT_PORTA = ${mqtt.porta};`] : []),
+      ...(pagina ? [`const char* REDE_DA_PLACA = ${literal(pagina.rede)};`] : []),
     ]),
-    ...secao('Módulos', [...pecas.flatMap((p) => campo(p, 'globais')), ...(mqtt ? ['WiFiClient rede;', 'PubSubClient mqtt(rede);', 'unsigned long ultimaTentativa = 0;'] : [])]),
-    ...secao('Leituras e estados', [...variaveis, 'unsigned long ultimaLeitura = 0;', ...comRegras.map((p) => `int ${p.v}_estado = -1;  // última regra aplicada a ${p.item.ref}`)]),
+    ...secao('Módulos', [...pecas.flatMap((p) => campo(p, 'globais')), ...(mqtt ? ['WiFiClient rede;', 'PubSubClient mqtt(rede);', 'unsigned long ultimaTentativa = 0;'] : []), ...(pagina ? ['WebServer servidor(80);'] : [])]),
+    ...secao('Leituras e estados', [...variaveis, 'unsigned long ultimaLeitura = 0;', ...comRegras.map((p) => `int ${p.v}_estado = -1;  // última regra aplicada a ${p.item.ref}`), ...tracao.map((p) => `bool ${p.v}_andando = false;`), ...(tracao.length ? ['unsigned long ultimoComando = 0;'] : [])]),
     ...pecas.flatMap((p) => { const f = campo(p, 'funcoes'); return f.length ? [...f, ''] : []; }),
     ...(rapidas.length ? funcao('lerEntradas', rapidas.flatMap(lerPeca), ['Entradas lidas a cada volta do loop, para responder na hora.']) : []),
     ...(lentas.length ? funcao('lerSensores', lentas.flatMap(lerPeca), ['Sensores lidos a cada INTERVALO_MS.']) : []),
@@ -247,17 +271,19 @@ export function gerarCodigo(c: ConteudoProjeto, cat: BaseCatalogo, redes: Rede[]
       `String cliente = String(${literal(`openlab-`)}) + String(random(0xffff), HEX);`,
       'if (mqtt.connect(cliente.c_str())) Serial.println("MQTT conectado");',
     ], ['Mantém a ligação com o servidor MQTT.']), ...funcao('publicarLeituras', ['if (!mqtt.connected()) return;', ...topicos])] : []),
+    ...funcoesPagina,
     'void setup() {',
     ...bloco([
       'Serial.begin(115200);',
       ...(temAnalogico && arq !== 'avr' ? ['analogReadResolution(12);'] : []), ...wire, ...spi,
       ...pecas.flatMap((p) => { const s = campo(p, 'setup'); return s.length ? [`// ${p.item.ref}`, ...s] : []; }),
       ...(mqtt ? ['WiFi.begin(WIFI_REDE, WIFI_SENHA);', 'mqtt.setServer(MQTT_SERVIDOR, MQTT_PORTA);'] : []),
+      ...(pagina ? [...(mqtt ? ['WiFi.mode(WIFI_AP_STA);'] : []), 'WiFi.softAP(REDE_DA_PLACA, SENHA_DA_PLACA);', 'servidor.on("/", abrirPagina);', ...(aoReceber.length ? ['servidor.on("/comando", receberComando);'] : []), ...(responderLeituras.length ? ['servidor.on("/leituras", enviarLeituras);'] : []), 'servidor.begin();', 'Serial.print("Conecte o celular e abra http://");', 'Serial.println(WiFi.softAPIP());'] : []),
     ]),
     '}', '',
     'void loop() {',
     ...bloco([
-      ...(mqtt ? ['manterConexao();'] : []),
+      ...(mqtt ? ['manterConexao();'] : []), ...(pagina ? ['servidor.handleClient();'] : []), ...(tracao.length ? ['pararSemComando();'] : []),
       ...(rapidas.length ? ['lerEntradas();'] : []),
       ...nota('millis() permite esperar sem travar o programa, ao contrário de delay().'),
       'if (ultimaLeitura == 0 || millis() - ultimaLeitura >= INTERVALO_MS) {',
@@ -269,7 +295,8 @@ export function gerarCodigo(c: ConteudoProjeto, cat: BaseCatalogo, redes: Rede[]
     '}', '',
   ];
   const arquivos: Arquivo[] = [{ nome: ARQUIVO_PRINCIPAL, texto: linhas.join('\n') }];
-  if (mqtt) arquivos.push({ nome: 'segredos.h', texto: '// Dados da rede Wi-Fi. Preencha no computador que vai gravar a placa.\n// Não preencha dentro do Lab IoT: o projeto pode ser visto por outras pessoas.\n#pragma once\n\nconst char* WIFI_REDE = "NOME_DA_REDE";\nconst char* WIFI_SENHA = "SENHA_DA_REDE";\n' });
+  if (mqtt || pagina) arquivos.push({ nome: 'segredos.h', texto: ['// Dados da rede Wi-Fi. Preencha no computador que vai gravar a placa.', '// Não preencha dentro do Lab IoT: o projeto pode ser visto por outras pessoas.', '#pragma once', '', ...(mqtt ? ['const char* WIFI_REDE = "NOME_DA_REDE";', 'const char* WIFI_SENHA = "SENHA_DA_REDE";'] : []), ...(pagina ? ['// Senha da rede que a placa cria, com 8 caracteres ou mais.', 'const char* SENHA_DA_PLACA = "troque-esta-senha";'] : []), ''].join('\n') });
+  if (pagina) arquivos.push({ nome: 'pagina.h', texto: ['// Página que a placa envia ao celular.', '#pragma once', '', `const char PAGINA[] = R"HTML(${paginaDeControle(c.nome, daPagina.map((p) => ({ v: p.v, ref: p.item.ref, nome: p.comp.nome, comandos: p.cod.comandos })), comLeituras.length > 0)})HTML";`, ''].join('\n') });
   return { arquivos, bibliotecas, problemas, pinos };
 }
 

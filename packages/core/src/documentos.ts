@@ -67,7 +67,7 @@ export function textosGerados(c: ConteudoProjeto, cat: BaseCatalogo): Record<Cha
     ]),
     competencias: linhas([
       'Montar circuitos eletrônicos em protoboard a partir de diagramas', 'Programar microcontroladores em linguagem C++ para Arduino', 'Usar o multímetro para conferir continuidade e tensão',
-      a.motor && 'Acionar cargas com alimentação separada e GND comum', c.logica.mqtt && 'Integrar dispositivos em rede com o protocolo MQTT', 'Consultar datasheets e documentação técnica', 'Trabalhar em equipe, com organização e segurança',
+      a.motor && 'Acionar cargas com alimentação separada e GND comum', c.logica.mqtt && 'Integrar dispositivos em rede com o protocolo MQTT', c.logica.pagina && 'Servir uma página web pela placa e tratar pedidos HTTP', 'Consultar datasheets e documentação técnica', 'Trabalhar em equipe, com organização e segurança',
     ]),
     tempo: `${minutos} minutos, o equivalente a ${minutos / 50} ${minutos === 50 ? 'aula' : 'aulas'} de 50 minutos. Estimativa calculada pelo número de peças, ligações e requisitos. Ajuste para a sua turma.`,
     procedimentos: linhas(['Apresentar o problema e levantar o que os alunos já sabem', 'Ler os requisitos e discutir como cada um será testado', 'Conferir os materiais e identificar as peças', 'Analisar o esquema elétrico e montar o circuito sem alimentação', 'Conferir as ligações com o multímetro e pedir a revisão do professor', 'Compilar e gravar o programa', 'Testar cada requisito e registrar o resultado', 'Apresentar o protótipo e discutir melhorias']),
@@ -84,7 +84,7 @@ export function textosGerados(c: ConteudoProjeto, cat: BaseCatalogo): Record<Cha
     restricoes: linhas([a.placa && `Usar ${placa}`, 'Usar somente os materiais disponíveis no laboratório', 'Montar em protoboard, sem solda', 'Energizar só depois da revisão do professor']),
     entregaveis: linhas(['Projeto no Lab IoT, com ligações sem erros na verificação', 'Código que compila e atende aos requisitos', 'Protótipo montado e funcionando', 'Relatório técnico com o resultado dos testes']),
     introducao: descricao,
-    funcionamento: regras.length ? `O programa lê as entradas a cada ${(c.logica.intervaloMs / 1000).toLocaleString('pt-BR')} s e segue estas regras:\n${regras.map((r) => `${r}.`).join('\n')}${c.logica.mqtt ? '\nOs dados também são enviados por MQTT.' : ''}` : '',
+    funcionamento: regras.length ? `O programa lê as entradas a cada ${(c.logica.intervaloMs / 1000).toLocaleString('pt-BR')} s e segue estas regras:\n${regras.map((r) => `${r}.`).join('\n')}${c.logica.mqtt ? '\nOs dados também são enviados por MQTT.' : ''}${c.logica.pagina ? '\nA placa cria uma rede Wi-Fi e serve uma página de controle para o celular.' : ''}` : '',
     resultados: testados.length ? `Dos ${req.length} requisitos, ${testados.length} ${testados.length === 1 ? 'foi testado' : 'foram testados'}: ${quantos('sim')} ${quantos('sim') === 1 ? 'atende' : 'atendem'}, ${quantos('parcial')} em parte e ${quantos('nao')} não ${quantos('nao') === 1 ? 'atende' : 'atendem'}.` : '',
     conclusao: '',
   };

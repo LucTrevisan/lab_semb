@@ -3,6 +3,7 @@ import type { Bancada } from '../bancada.ts';
 import type { SaidaSerial } from '../motor.ts';
 import type { Controle } from '../tipos.ts';
 import { ErroPrograma } from './lexico.ts';
+import { RedeWeb } from './web.ts';
 
 export type Gerador = Generator<undefined, unknown, undefined>;
 /** Referência a uma variável, para parâmetros com & e ponteiros simples. */
@@ -91,6 +92,7 @@ export class Execucao {
   readonly agenda = new Agenda();
   readonly rede: Controle = { id: 'wifi', nome: 'Rede Wi-Fi ao alcance', tipo: 'chave', valor: 1, nota: 'Rede simulada. Nada sai do computador.' };
   publicacoes: { topico: string; mensagem: string; us: number }[] = [];
+  readonly web = new RedeWeb();
   bitsAdc: number; bitsPwm = 8;
   /** Lugar do programa em execução: posição do arquivo × 1.000.000 + linha. */
   l = 0; arquivos: string[] = [];

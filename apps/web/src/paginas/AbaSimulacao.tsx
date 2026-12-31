@@ -1,18 +1,22 @@
 import { bibliotecasDoCodigo, codigoAtual, PLACA, type ConteudoProjeto } from '@openlab/core';
-import { Pause, Play, RotateCcw, Square } from 'lucide-react';
+import { Pause, Play, RotateCcw, Smartphone, Square } from 'lucide-react';
 import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
+import { ladosDoCarrinho } from '../carro/movimento.ts';
 import { useCompilacao } from '../dados/compilacao.ts';
-import { useCatalogo } from '../dados/contexto.tsx';
+import { useAvisar, useCatalogo } from '../dados/contexto.tsx';
 import { useFirmware } from '../dados/firmware.ts';
 import type { PropsAba } from '../dados/useProjeto.ts';
 import { motivoSemCompilador, PainelCompilacao } from '../partes/PainelCompilacao.tsx';
+import { Segmentos } from '../partes/Quadro3D.tsx';
+import { CelularBluetooth, CelularWeb } from '../simulacao/Celular.tsx';
 import type { Modo } from '../simulacao/mensagens.ts';
 import { MonitorSerial } from '../simulacao/MonitorSerial.tsx';
 import { Peca } from '../simulacao/Pecas.tsx';
 import { Sinais } from '../simulacao/Sinais.tsx';
 import { useSimulacao } from '../simulacao/useSimulacao.ts';
 
+const Pista = lazy(() => import('../simulacao/Pista.tsx'));
 const Bancada3D = lazy(() => import('../simulacao/Bancada3D.tsx'));
 const VELOCIDADES = [0.01, 0.1, 0.5, 1, 2, 5, 10];
 const vezes = (n: number) => `${n.toLocaleString('pt-BR', { maximumFractionDigits: n < 0.1 ? 3 : n < 10 ? 2 : 0 })}×`;
@@ -30,7 +34,7 @@ const MODOS: Record<Modo, { nome: string; explica: string; rodando: string }> = 
 /** Tudo o que muda a simulação. O nome e os textos do projeto ficam de fora. */
 const chaveDe = (c: ConteudoProjeto, arquivos: unknown) => JSON.stringify([c.placaId, c.itens, c.ligacoes, arquivos]);
 
-export function AbaSimulacao({ conteudo }: PropsAba) {
+export function AbaSimulacao({ conteudo, alterar, desfazer }: PropsAba) {
   const catalogo = useCatalogo();
   const s = useSimulacao(), { estado, consultar } = useFirmware();
   const { arquivos } = useMemo(() => codigoAtual(conteudo, catalogo), [conteudo, catalogo]);
@@ -39,11 +43,18 @@ export function AbaSimulacao({ conteudo }: PropsAba) {
   const [modo, setModo] = useState<Modo>('comportamental');
   const [velocidade, setVelocidade] = useState(1);
   const [janela, setJanela] = useState(2_000_000);
-  const [ver3d, setVer3d] = useState(true);
+  const [ver3d, setVer3d] = useState(true), [cenario, setCenario] = useState<'pista' | 'montagem'>('pista'), avisar = useAvisar();
   const usado = useRef({ chave: '', modo });
   const chave = useMemo(() => chaveDe(conteudo, arquivos), [conteudo, arquivos]);
 
   if (!placa) return <><h2 className="text-xl">Escolha a placa para simular</h2><p className="mt-1">A simulação usa a placa, as ligações e o código do projeto.</p><p className="mt-3"><Link className="link" to="../componentes" relative="path">Ir para Componentes</Link></p></>;
+
+  // O celular aparece quando o programa serve uma página ou quando há um módulo Bluetooth.
+  const serve = arquivos.some((a) => /^[ \t]*#include\s*<WebServer\.h>/m.test(a.texto)), bluetooth = conteudo.itens.find((i) => i.componenteId === 'hc-05');
+  const comCelular = serve || !!bluetooth, naPista = comCelular && ladosDoCarrinho(conteudo, catalogo) !== null;
+  const podeServir = !comCelular && !conteudo.codigo.manual && !conteudo.logica.pagina && placa.semFio.some((x) => x.startsWith('Wi-Fi'))
+    && conteudo.itens.some((i) => catalogo.componentes.find((x) => x.id === i.componenteId)?.codigo?.comandos.length && !conteudo.logica.regras.some((r) => r.acao.item === i.id));
+  const recebido = s.retrato?.pecas.find((p) => p.itemId === bluetooth?.id)?.estado;
 
   const temAvr = placa.fqbn.startsWith('arduino:avr:');
   const semFirmware = temAvr ? motivoSemCompilador(estado, placa.id) : `O Lab IoT executa firmware só do Arduino Uno e do Nano. Para a ${placa.nome}, use a simulação comportamental.`;
@@ -102,10 +113,17 @@ export function AbaSimulacao({ conteudo }: PropsAba) {
       {s.retrato && s.retrato.avisos.length > 0 && <section aria-label="Avisos da simulação" className="aviso"><h2>Avisos da simulação</h2><ul className="mt-1 list-disc pl-5">{s.retrato.avisos.map((a) => <li key={a}>{a}</li>)}</ul></section>}
       {s.semModelo.length > 0 && ativa && <p>Sem modelo de simulação: {s.semModelo.join(', ')}. Estas peças ficam no circuito, mas não reagem.</p>}
 
-      <section aria-label="Montagem em 3D">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h2>Montagem</h2><button type="button" className="botao" aria-expanded={ver3d} onClick={() => setVer3d(!ver3d)}>{ver3d ? 'Ocultar o 3D' : 'Mostrar o 3D'}</button></div>
-        {ver3d && <Suspense fallback={<p role="status" className="grid h-[30rem] place-items-center rounded border border-linha bg-manta">Montando em 3D…</p>}><Bancada3D conteudo={conteudo} retrato={mudou ? null : s.retrato} grupos={s.grupos} situacao={s.situacao} /></Suspense>}
+      {podeServir && <div className="flex flex-wrap items-center gap-3 rounded border border-linha bg-caixa p-3">
+        <span className="min-w-56 flex-1">Esta placa tem Wi-Fi. Ela pode servir uma página para comandar pelo celular as peças que não têm regra.</span>
+        <button type="button" className="botao" onClick={() => { s.parar(); alterar((x) => ({ ...x, logica: { ...x.logica, pagina: { rede: 'LabIoT' } } })); avisar({ texto: 'Página de controle incluída no código', acao: { rotulo: 'Desfazer', executar: desfazer } }); }}><Smartphone size={18} aria-hidden />Controlar pelo celular</button>
+      </div>}
+      <div className={comCelular ? 'grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]' : ''}>
+      <section aria-label="Montagem em 3D" className="min-w-0">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">{naPista ? <Segmentos rotulo="Cenário em 3D" opcoes={{ pista: 'Pista', montagem: 'Montagem' }} atual={cenario} aoMudar={setCenario} /> : <h2>Montagem</h2>}<button type="button" className="botao" aria-expanded={ver3d} onClick={() => setVer3d(!ver3d)}>{ver3d ? 'Ocultar o 3D' : 'Mostrar o 3D'}</button></div>
+        {ver3d && <Suspense fallback={<p role="status" className="grid h-[30rem] place-items-center rounded border border-linha bg-manta">Montando em 3D…</p>}>{naPista && cenario === 'pista' ? <Pista conteudo={conteudo} retrato={mudou ? null : s.retrato} situacao={s.situacao} /> : <Bancada3D conteudo={conteudo} retrato={mudou ? null : s.retrato} grupos={s.grupos} situacao={s.situacao} />}</Suspense>}
       </section>
+      {serve ? <CelularWeb web={s.web} situacao={s.situacao} pedir={s.pedirWeb} /> : bluetooth && <CelularBluetooth conteudo={conteudo} itemId={bluetooth.id} ativo={ativa} recebido={recebido?.tipo === 'texto' ? recebido.texto : ''} enviar={(t) => s.definir(bluetooth.id, 'enviar', t)} />}
+      </div>
 
       {!s.retrato && !s.erro && <p className="text-grafite">{conteudo.itens.length === 0 ? 'O projeto ainda não tem peças. A simulação mostra só a placa e a serial.' : 'Ao iniciar, aparecem aqui as peças do projeto, com os valores dos sensores para você alterar.'}</p>}
       {s.retrato && <>

@@ -14,7 +14,7 @@ interface Descricao {
   pecas: string[];
   /** "K1.ligar se U1.umidade menor 35 e SW1.pressionado nao" */
   regras: string[];
-  intervaloMs?: number; mqtt?: Logica['mqtt'];
+  intervaloMs?: number; mqtt?: Logica['mqtt']; /** Nome da rede da página de controle. */ pagina?: string;
 }
 const mqtt = (topico: string): Logica['mqtt'] => ({ servidor: '', porta: 1883, topico: `openlab/${topico}` });
 
@@ -71,6 +71,10 @@ const MODELOS: Descricao[] = [
     requisitos: ['Receber comandos do celular', 'Avançar, recuar e virar', 'Parar com a letra P'],
     pecas: ['BT1:bateria-18650:celulas=2 (7,4 V)', 'U1:hc-05', 'U2:l298n', 'M1:motor-dc-tt', 'M2:motor-dc-tt'],
     regras: ['U2.frente(200) se U1.comando igual F', 'U2.re(200) se U1.comando igual T', 'U2.esquerda(180) se U1.comando igual E', 'U2.direita(180) se U1.comando igual D'] },
+  { id: 'carrinho-wifi', nome: 'Carrinho controlado por Wi-Fi', placa: 'esp32-devkit', resumo: 'Cria a própria rede Wi-Fi e abre no celular uma página com os comandos.',
+    descricao: 'O ESP32 cria uma rede Wi-Fi e serve uma página de controle. Conecte o celular a essa rede, abra o endereço da placa e segure as setas para dirigir. Funciona em Android e iPhone, sem instalar aplicativo. Se o celular sair do alcance, os motores param.',
+    requisitos: ['Abrir a página de controle no celular', 'Avançar, recuar e virar enquanto a seta está pressionada', 'Ajustar a velocidade', 'Parar sozinho quando o celular perde a conexão'],
+    pecas: ['BT1:bateria-18650:celulas=2 (7,4 V)', 'U1:l298n', 'M1:motor-dc-tt', 'M2:motor-dc-tt'], regras: [], pagina: 'Carrinho' },
   { id: 'monitor-iot-mqtt', nome: 'Monitoramento IoT via MQTT', placa: 'raspberry-pi-pico-w', resumo: 'Publica temperatura, umidade e luz em um servidor MQTT.',
     descricao: 'Nó sensor sem fio. Informe o endereço do servidor MQTT da escola em Funcionamento e preencha a rede em segredos.h no computador que grava a placa.',
     requisitos: ['Medir temperatura, umidade e luminosidade', 'Publicar cada leitura em um tópico', 'Reconectar sozinho se a rede cair'],
@@ -108,7 +112,7 @@ for (const d of MODELOS) {
   const vazio = conteudoVazio(d.nome);
   const r = aplicarProposta({
     ...vazio, ideia: { descricao: d.descricao, requisitos: d.requisitos.map((texto, i) => ({ id: `r${i + 1}`, texto })) },
-    logica: { ...LOGICA_PADRAO, intervaloMs: d.intervaloMs ?? 2000, mqtt: d.mqtt ?? null },
+    logica: { ...LOGICA_PADRAO, intervaloMs: d.intervaloMs ?? 2000, mqtt: d.mqtt ?? null, pagina: d.pagina ? { rede: d.pagina } : null },
   }, operacoes, cat, novoId);
   for (const x of r.recusadas) { falhou = true; console.error(`${d.id}: ${x.texto}: ${x.motivo}`); }
   for (const a of r.avisos) console.log(`${d.id}: ${a}`);

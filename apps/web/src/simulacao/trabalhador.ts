@@ -9,7 +9,8 @@ const responder = (r: Resposta) => { (self as unknown as { postMessage(m: Respos
 function quadro() {
   const m = motor;
   if (!m) return;
-  responder({ tipo: 'quadro', retrato: m.bancada.retrato(), serial: m.lerSerial(), publicacoes: m instanceof MotorComportamental ? m.exec.publicacoes : [], ritmo });
+  const k = m instanceof MotorComportamental ? m : null;
+  responder({ tipo: 'quadro', retrato: m.bancada.retrato(), serial: m.lerSerial(), publicacoes: k?.exec.publicacoes ?? [], web: k?.estadoWeb() ?? null, respostas: k?.respostasWeb() ?? [], ritmo });
   if (m.erro) { rodando = false; responder({ tipo: 'erro', erro: m.erro }); }
 }
 function volta() {
@@ -43,5 +44,6 @@ self.onmessage = (e: MessageEvent<Pedido>) => {
   else if (p.tipo === 'velocidade') { velocidade = ritmo = p.velocidade; alvo = motor.agora(); }
   else if (p.tipo === 'janela') motor.bancada.definirJanela(p.us);
   else if (p.tipo === 'controle') { motor.bancada.definirControle(p.itemId, p.id, p.valor); if (!rodando) quadro(); }
+  else if (p.tipo === 'web') { if (motor instanceof MotorComportamental) motor.pedirWeb(p.pedido); }
   else motor.enviarSerial(p.texto);
 };

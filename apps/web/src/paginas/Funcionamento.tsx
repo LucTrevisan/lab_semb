@@ -78,6 +78,16 @@ export function Funcionamento({ conteudo, alterar }: PropsAba) {
         <p className="mt-1 max-w-prose text-grafite">Os valores saem no monitor serial e no display, se houver um. Botões e sensores de presença ou de linha são lidos continuamente.</p>
       </section>
 
+      <section aria-label="Controle pelo celular">
+        <h2>Controle pelo celular</h2>
+        <label className="mt-2 flex min-h-10 w-max max-w-full items-center gap-2"><input type="checkbox" className="size-5 accent-mascara" disabled={!wifi && !logica.pagina} checked={logica.pagina !== null} onChange={(e) => mudar((l) => ({ ...l, pagina: e.target.checked ? { rede: 'LabIoT' } : null }))} />Servir uma página de controle pela placa</label>
+        {!wifi && <p className="text-grafite">{placa ? `${placa.nome} não tem Wi-Fi.` : 'Escolha uma placa com Wi-Fi.'}</p>}
+        {logica.pagina && <>
+          <div className="mt-2 max-w-sm"><CampoTexto nome="Nome da rede criada pela placa" exemplo="LabIoT" valor={logica.pagina.rede} regra={/^[A-Za-z0-9][A-Za-z0-9 _-]{0,31}$/} erro="Use letras sem acento, números, espaço, _ e -" aoMudar={(rede) => mudar((l) => ({ ...l, pagina: { rede } }), 'pagina')} /></div>
+          <p className="mt-2 max-w-prose text-grafite">A página comanda os atuadores que não têm regra e mostra as leituras. A senha da rede fica em segredos.h. Veja funcionando na etapa <Link className="link" to="../simulacao" relative="path">Simulação</Link>.</p>
+        </>}
+      </section>
+
       <section aria-label="MQTT">
         <h2>Envio por MQTT</h2>
         <label className="mt-2 flex min-h-10 w-max max-w-full items-center gap-2"><input type="checkbox" className="size-5 accent-mascara" disabled={!wifi && !logica.mqtt} checked={logica.mqtt !== null} onChange={(e) => mudar((l) => ({ ...l, mqtt: e.target.checked ? { servidor: '', porta: 1883, topico: 'openlab/projeto' } : null }))} />Publicar as leituras em um servidor MQTT</label>

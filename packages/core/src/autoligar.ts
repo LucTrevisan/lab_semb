@@ -117,7 +117,7 @@ class Montador {
       if (uso === 'pwm' && arq === 'avr' && (p.gpio === 9 || p.gpio === 10) && this.c.itens.some((i) => this.comp(i)?.bibliotecas.includes('Servo'))) n += 200;
       return n;
     };
-    const wifi = this.c.logica.mqtt !== null;
+    const wifi = this.c.logica.mqtt !== null || this.c.logica.pagina !== null;
     const candidatos = this.placa.pinos.filter((p) => p.tipo === 'gpio' && !this.ocupados.has(p.id) && !incompatibilidade(p, uso, this.placa, wifi)
       // Pinos somente de entrada do ESP32 não têm pull-up interno.
       && !(uso === 'botao' && p.direcao === 'entrada'));

@@ -27,6 +27,14 @@ export function separar(texto: string, arquivo: string): Simbolo[] {
       for (; i < f + 2; i++) if (texto[i] === '\n') linha++;
       continue;
     }
+    // Texto bruto, como R"HTML(...)HTML": vale tudo o que está dentro, sem escapes.
+    const bruto = c === 'R' && texto[i + 1] === '"' ? /^R"([^()\\\s]{0,16})\(/.exec(texto.slice(i, i + 24)) : null;
+    if (bruto) {
+      const ini = i + bruto[0].length, f = texto.indexOf(`)${bruto[1]}"`, ini);
+      if (f < 0) falhar('Texto aberto com R"( e não fechado', { arquivo, linha });
+      const v = texto.slice(ini, f).replaceAll('\r\n', '\n');
+      por('str', paraBytes(v)); linha += v.split('\n').length - 1; i = f + bruto[1]!.length + 2; continue;
+    }
     if (/[A-Za-z_]/.test(c)) { let f = i; while (f < n && /\w/.test(texto[f]!)) f++; const v = texto.slice(i, f); i = f; por('id', v, texto[i] === '('); continue; }
     if (/\d/.test(c) || (c === '.' && /\d/.test(texto[i + 1] ?? ''))) {
       const m = /^(0[xX][\da-fA-F']+[uUlL]*|0[bB][01']+[uUlL]*|(?:\d[\d']*)?\.?\d*(?:[eE][+-]?\d+)?[uUlLfF]*)/.exec(texto.slice(i, i + 80))![0];

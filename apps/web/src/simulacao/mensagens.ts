@@ -1,5 +1,5 @@
 import type { Arquivo, BaseCatalogo, ConteudoProjeto } from '@openlab/core';
-import type { Controle, Publicacao, Retrato } from '@openlab/simulador';
+import type { Controle, EstadoWeb, PedidoWeb, Publicacao, RespostaWeb, Retrato } from '@openlab/simulador';
 
 export type Modo = 'comportamental' | 'firmware';
 export interface ErroSimulacao { mensagem: string; arquivo?: string; linha?: number }
@@ -10,8 +10,9 @@ export type Pedido =
   | { tipo: 'velocidade'; velocidade: number }
   | { tipo: 'janela'; us: number }
   | { tipo: 'controle'; itemId: string; id: string; valor: number | string }
+  | { tipo: 'web'; pedido: PedidoWeb }
   | { tipo: 'serial'; texto: string };
 export type Resposta =
   | { tipo: 'pronto'; controles: GrupoControles[]; semModelo: string[] }
-  | { tipo: 'quadro'; retrato: Retrato; serial: string; publicacoes: Publicacao[]; /** Segundos simulados por segundo real. */ ritmo: number }
+  | { tipo: 'quadro'; retrato: Retrato; serial: string; publicacoes: Publicacao[]; web: EstadoWeb | null; respostas: RespostaWeb[]; /** Segundos simulados por segundo real. */ ritmo: number }
   | { tipo: 'erro'; erro: ErroSimulacao };

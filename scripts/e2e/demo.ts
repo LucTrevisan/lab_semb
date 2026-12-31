@@ -106,6 +106,16 @@ await passo('cabe em notebook, tablet e celular', async () => {
     for (const r of ['/', '/projetos', '/turmas', '/sobre', '/placas/arduino-uno', '/projetos/completo/codigo?vista=gravar']) { await page.goto(base + r); await page.locator('h1').first().waitFor({ state: 'attached' }); if (await page.evaluate('document.documentElement.scrollWidth > innerWidth')) largas.push(`${r} em ${w}`); } }
   assert.deepEqual(largas, []);
 });
+await passo('celular dirige o carrinho Wi-Fi sem servidor', async () => {
+  await page.goto(`${base}/`); await page.getByRole('button', { name: 'Criar a partir de Carrinho controlado por Wi-Fi' }).first().click(); await page.waitForURL(/\/projetos\/.+/);
+  const id = page.url().split('/projetos/')[1]!.split('/')[0]!;
+  await page.goto(`${base}/projetos/${id}/construir`); await page.waitForFunction('window.carroOpenLab?.medir().malhas > 20'); await foto('demo-construir');
+  await page.goto(`${base}/projetos/${id}/simulacao`); await page.getByRole('button', { name: 'Iniciar', exact: true }).click();
+  const frente = page.frameLocator('iframe[title="Página servida pela placa"]').getByRole('button', { name: 'Avançar' });
+  await frente.waitFor(); await page.waitForFunction('window.pistaOpenLab');
+  const z = await page.evaluate('pistaOpenLab.medir().pose.z'); await frente.focus(); await page.keyboard.down('Enter');
+  await page.waitForFunction((a) => (window as any).pistaOpenLab.medir().pose.z > (a as number) + 0.05, z); await page.keyboard.up('Enter'); await foto('demo-pista');
+});
 await passo('sem erros, sem arquivos faltando e sem pedidos a servidor', async () => assert.deepEqual([...new Set(problemas)], []));
 await navegador.close(); servidor.close();
 process.exitCode = falhas ? 1 : 0;

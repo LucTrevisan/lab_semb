@@ -35,7 +35,7 @@ export function Vista3D({ montagem, nome, novos, pecaId, redes, visiveis, aoSele
   useEffect(() => { cena?.aplicar({ explosao, fios, interior, visiveis: visiveis && { ...visiveis, novos }, pecaId, redes, animar: !semMovimento() }); }, [cena, explosao, etiquetas, fios, interior, visiveis, novos, pecaId, redes]);
   useEffect(() => { cena?.girarSozinho(girando); }, [cena, girando]);
 
-  if (falha) return <p role="alert" className="rounded border border-linha bg-caixa p-5">Este navegador não conseguiu iniciar o 3D. Ative a aceleração por hardware ou use a <Link className="link" to="?vista=protoboard">vista de protoboard</Link>, que mostra a mesma montagem.</p>;
+  if (falha) return <p role="alert" className="rounded border border-linha bg-caixa p-5">Este navegador não conseguiu iniciar o 3D. Ative a aceleração por hardware ou use a <Link className="link" to="../ligacoes?vista=protoboard" relative="path">vista de protoboard</Link>, que mostra a mesma montagem.</p>;
 
   async function exportar() {
     try { baixar(`${nomeArquivo(nome)}.glb`, await cena!.exportarGlb(nomeArquivo(nome)), 'model/gltf-binary'); }

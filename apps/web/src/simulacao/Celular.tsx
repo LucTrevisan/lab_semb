@@ -1,0 +1,110 @@
+import type { ConteudoProjeto } from '@openlab/core';
+import type { EstadoWeb, RespostaWeb } from '@openlab/simulador';
+import { RotateCw } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useCatalogo } from '../dados/contexto.tsx';
+import type { Situacao } from './useSimulacao.ts';
+
+type Pedir = (caminho: string, metodo?: 'GET' | 'POST', corpo?: string) => Promise<RespostaWeb>;
+
+function Aparelho({ barra, children }: { barra: ReactNode; children: ReactNode }) {
+  return (
+    <div className="mx-auto w-full max-w-80 rounded-[1.75rem] border border-linha bg-[#0b1320] p-2.5 shadow-sm">
+      <div className="flex h-[33rem] flex-col overflow-hidden rounded-[1.2rem] bg-[#0f1d33] text-white">
+        <div className="flex min-h-10 items-center gap-2 bg-[#e6ebef] px-3 text-sm text-[#14294b]">{barra}</div>
+        {children}
+      </div>
+    </div>
+  );
+}
+const Vazio = ({ children }: { children: ReactNode }) => <p className="m-auto max-w-60 px-3 text-center text-[#c4d2e0]">{children}</p>;
+
+/** Roda dentro da página da placa, no lugar da rede: cada pedido vai para o simulador. */
+const PONTE = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:"><script>(()=>{
+const espera=new Map();let n=0;
+const local=u=>{const x=new URL(String(u&&u.url||u),'http://placa.local/');if(x.host!=='placa.local'&&!/^192\\.168\\./.test(x.hostname))throw new TypeError('O celular está ligado só à placa');return x.pathname+x.search};
+const pedir=(u,metodo,corpo)=>new Promise(ok=>{const id=++n;espera.set(id,ok);parent.postMessage({celular:'pedir',id,caminho:local(u),metodo,corpo},'*')});
+const abrir=(u,metodo,corpo)=>parent.postMessage({celular:'abrir',caminho:local(u),metodo:metodo||'GET',corpo:corpo||''},'*');
+addEventListener('message',e=>{const f=e.source===parent&&espera.get(e.data.id);if(f){espera.delete(e.data.id);f(e.data)}});
+const corpoDe=c=>c==null?'':String(c);
+window.fetch=async(u,o={})=>{const r=await pedir(u,(o.method||'GET').toUpperCase()==='GET'?'GET':'POST',corpoDe(o.body));if(r.falha)throw new TypeError(r.falha);return new Response(r.status===204||r.status===304?null:r.corpo,{status:r.status,headers:{'content-type':r.tipo}})};
+window.XMLHttpRequest=class{open(m,u){this.m=m.toUpperCase();this.u=u;this.readyState=1}setRequestHeader(){}abort(){}send(c){pedir(this.u,this.m==='GET'?'GET':'POST',corpoDe(c)).then(r=>{this.readyState=4;this.status=r.falha?0:r.status;this.responseText=this.response=r.corpo||'';this.onreadystatechange&&this.onreadystatechange();r.falha?this.onerror&&this.onerror():this.onload&&this.onload()})}};
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||a.getAttribute('href')[0]==='#')return;e.preventDefault();abrir(a.getAttribute('href'))});
+addEventListener('submit',e=>{if(e.defaultPrevented)return;e.preventDefault();const f=e.target,d=new URLSearchParams(new FormData(f,e.submitter)).toString(),u=f.getAttribute('action')||'/';f.method==='post'?abrir(u,'POST',d):abrir(u+'?'+d)});
+})()</script>`;
+const comPonte = (html: string) => (/<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (h) => h + PONTE) : /<!doctype[^>]*>/i.test(html) ? html.replace(/<!doctype[^>]*>/i, (h) => h + PONTE) : PONTE + html);
+const texto = (s: string) => s.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** Celular ligado ao servidor do programa simulado. Mostra a página que a placa enviou, em um quadro isolado. */
+export function CelularWeb({ web, situacao, pedir }: { web: EstadoWeb | null; situacao: Situacao; pedir: Pedir }) {
+  const quadro = useRef<HTMLIFrameElement>(null), [tela, setTela] = useState<{ html: string; vez: number } | null>(null), [falha, setFalha] = useState(''), [caminho, setCaminho] = useState('/');
+  const pronto = web !== null, vez = useRef(0);
+  const abrir = useCallback(async (c: string, metodo: 'GET' | 'POST' = 'GET', corpo = '') => {
+    const esta = ++vez.current; setFalha('');
+    let r = await pedir(c, metodo, corpo);
+    // Depois de um comando por formulário, muitos programas mandam o navegador de volta.
+    for (let i = 0; i < 5 && !('falha' in r) && r.status >= 300 && r.status < 400 && r.cabecalhos.location; i++) { c = r.cabecalhos.location.replace(/^https?:\/\/[^/]+/, '') || '/'; r = await pedir(c); }
+    if (esta !== vez.current) return;
+    if ('falha' in r) { setFalha(r.falha); setTela(null); return; }
+    setCaminho(c); setTela({ html: comPonte(/html/i.test(r.tipo) ? r.corpo : `<pre style="color:#eef3f8;white-space:pre-wrap">${texto(r.corpo)}</pre>`), vez: esta });
+  }, [pedir]);
+  useEffect(() => { if (pronto) void abrir('/'); else { vez.current++; setTela(null); setFalha(''); setCaminho('/'); } }, [pronto, abrir]);
+  useEffect(() => {
+    const ouvir = (e: MessageEvent) => {
+      const alvo = quadro.current?.contentWindow, d = e.data as { celular?: string; id: number; caminho: string; metodo: string; corpo: string } | null;
+      if (!alvo || e.source !== alvo || !d?.celular || typeof d.caminho !== 'string') return;
+      const metodo = d.metodo === 'POST' ? 'POST' : 'GET', corpo = String(d.corpo ?? '');
+      if (d.celular === 'abrir') void abrir(d.caminho, metodo, corpo);
+      else void pedir(d.caminho, metodo, corpo).then((r) => alvo.postMessage({ ...r, id: d.id }, '*'));
+    };
+    window.addEventListener('message', ouvir);
+    return () => window.removeEventListener('message', ouvir);
+  }, [abrir, pedir]);
+
+  return (
+    <section aria-label="Celular">
+      <h2>Celular</h2>
+      <p className="mb-3 text-sm text-grafite">A página é a que o programa da placa envia. Nada sai deste computador.</p>
+      <Aparelho barra={<><span className="min-w-0 flex-1 truncate" data-endereco>{web ? `${web.ip}${caminho === '/' ? '' : caminho}` : 'sem conexão'}</span><button type="button" className="grid size-8 place-items-center rounded hover:bg-black/10 disabled:opacity-40" title="Recarregar" aria-label="Recarregar a página do celular" disabled={!web} onClick={() => void abrir(caminho)}><RotateCw size={16} /></button></>}>
+        {tela ? <iframe key={tela.vez} ref={quadro} title="Página servida pela placa" sandbox="allow-scripts" srcDoc={tela.html} className="min-h-0 w-full flex-1 border-0" />
+          : <Vazio>{falha || (situacao === 'parada' || situacao === 'erro' ? 'Inicie a simulação para a placa abrir a página.' : web ? 'Abrindo a página…' : 'Esperando a placa abrir o servidor…')}</Vazio>}
+      </Aparelho>
+      <details className="mt-3"><summary className="min-h-9 cursor-pointer font-medium">Usar no celular de verdade</summary>
+        <ol className="mt-1 list-decimal space-y-1 pl-5">
+          <li>No arquivo segredos.h, preencha a senha e grave o programa na placa.</li>
+          <li>{web?.rede ? <>No celular, conecte-se à rede <strong>{web.rede}</strong>, criada pela placa.</> : 'Conecte o celular à mesma rede da placa.'} Ele pode avisar que ela não tem internet: escolha continuar conectado.</li>
+          <li>Abra <strong>http://{web?.ip ?? '192.168.4.1'}</strong> no navegador. O endereço também aparece no monitor serial.</li>
+        </ol>
+      </details>
+    </section>
+  );
+}
+
+/** Aplicativo de terminal Bluetooth. Os botões vêm das letras que as regras do projeto reconhecem. */
+export function CelularBluetooth({ conteudo: c, itemId, recebido, ativo, enviar }: { conteudo: ConteudoProjeto; itemId: string; recebido: string; ativo: boolean; enviar: (texto: string) => void }) {
+  const { componentes } = useCatalogo(), [linha, setLinha] = useState('');
+  const acoes = new Map<string, string[]>();
+  for (const r of c.logica.regras) for (const k of r.condicoes) if (k.item === itemId && k.op === 'igual') {
+    const alvo = c.itens.find((i) => i.id === r.acao.item), nome = componentes.find((x) => x.id === alvo?.componenteId)?.codigo?.comandos.find((x) => x.id === r.acao.comando)?.nome ?? r.acao.comando, letra = String.fromCharCode(k.valor);
+    acoes.set(letra, [...(acoes.get(letra) ?? []), `${nome}${alvo ? ` ${alvo.ref}` : ''}`]);
+  }
+  // Sem regra atendida, o atuador fica em repouso: qualquer outra letra serve para parar.
+  const parar = ['P', '0', 'X'].find((l) => !acoes.has(l));
+  const mandar = (e: FormEvent) => { e.preventDefault(); if (linha) { enviar(linha); setLinha(''); } };
+  return (
+    <section aria-label="Celular">
+      <h2>Celular</h2>
+      <p className="mb-3 text-sm text-grafite">Terminal Bluetooth emparelhado com o HC-05. Os botões enviam as letras usadas nas regras.</p>
+      <Aparelho barra={<span className="min-w-0 flex-1 truncate">HC-05 {ativo ? 'conectado' : 'sem conexão'}</span>}>
+        {!ativo ? <Vazio>Inicie a simulação para conectar.</Vazio> : <div className="flex min-h-0 flex-1 flex-col gap-3 p-4">
+          <div className="grid gap-2">
+            {[...acoes].map(([l, nomes]) => <button key={l} type="button" className="flex min-h-12 items-center gap-3 rounded border border-[#41608c] bg-[#1b3254] px-3 text-left hover:bg-[#25457a]" onClick={() => enviar(l)}><strong className="serigrafia w-5 text-lg">{l}</strong>{nomes.join(', ')}</button>)}
+            {acoes.size > 0 && parar && <button type="button" className="flex min-h-12 items-center gap-3 rounded border border-[#41608c] bg-[#1b3254] px-3 text-left hover:bg-[#25457a]" onClick={() => enviar(parar)}><strong className="serigrafia w-5 text-lg">{parar}</strong>Parar</button>}
+          </div>
+          <pre aria-label="Recebido no celular" className="min-h-0 flex-1 overflow-y-auto rounded bg-black/30 p-2 text-sm whitespace-pre-wrap">{recebido}</pre>
+          <form className="flex gap-2" onSubmit={mandar}><input aria-label="Texto para enviar por Bluetooth" className="min-h-10 min-w-0 flex-1 rounded border border-[#41608c] bg-[#0b1627] px-3" value={linha} maxLength={80} onChange={(e) => setLinha(e.target.value)} /><button className="rounded bg-[#2f7de0] px-3 font-medium">Enviar</button></form>
+        </div>}
+      </Aparelho>
+    </section>
+  );
+}

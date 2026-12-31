@@ -54,7 +54,7 @@ export function Assistente({ conteudo, alterar, desfazer }: PropsAba) {
       <p className="max-w-prose text-grafite">Cite a placa e os componentes. Você confere as alterações antes de aplicar.</p>
       <div className="mt-3 grid max-w-4xl gap-3">
         <textarea aria-label="Pedido" className="campo min-h-24 py-2" maxLength={10000} value={pedido} onChange={(e) => setPedido(e.target.value)}
-          placeholder={conteudo.ideia.descricao ? 'Em branco, vale a descrição acima. Ex.: Inclua um buzzer' : 'Ex.: Irrigação com ESP32-C3, sensor de umidade do solo, display OLED e módulo relé'} />
+          placeholder={conteudo.ideia.descricao ? 'Em branco, vale a descrição do projeto. Ex.: Inclua um buzzer' : 'Ex.: Irrigação com ESP32-C3, sensor de umidade do solo, display OLED e módulo relé'} />
         <div className="flex flex-wrap items-center gap-3">
           {ia?.ativa && (
             <select aria-label="Forma de leitura" className="campo w-auto max-w-full" value={modo} onChange={(e) => setModo(e.target.value as 'ia' | 'texto')}>

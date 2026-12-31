@@ -15,8 +15,9 @@ import { usePcb, type PlacaCalculada } from '../pcb/usePcb.ts';
 const LOCAIS: Record<Local, string> = { dentro: 'dentro da caixa', tampa: 'na tampa', fora: 'fora, com passagem para os fios' };
 const mm = (v: number) => (Math.round(v * 10) / 10).toLocaleString('pt-BR');
 
-export function AbaGabinete({ conteudo: c, alterar }: PropsAba) {
-  const catalogo = useCatalogo(), { placas, componentes } = catalogo, op = c.gabinete;
+/** Gabinete calculado a partir do projeto, fora da página para não travar a tela. */
+export function useGabinete(c: ConteudoProjeto) {
+  const { placas, componentes } = useCatalogo(), op = c.gabinete;
   const { placa } = usePcb(c, op.conteudo === 'pcb');
   const [r, setR] = useState<RespostaGabinete | null>(null), [calculando, setCalculando] = useState(true);
   useEffect(() => {
@@ -28,6 +29,12 @@ export function AbaGabinete({ conteudo: c, alterar }: PropsAba) {
     return () => w.terminate();
     // A placa de circuito, as peças e o nome mudam o gabinete; o resto do projeto, não.
   }, [c.itens, c.ligacoes, c.placaId, c.pcb, c.gabinete, c.encaixes, c.nome, placas, componentes]);
+  return { r, calculando, placa: op.conteudo === 'pcb' ? placa : null };
+}
+
+export function AbaGabinete({ conteudo: c, alterar }: PropsAba) {
+  const catalogo = useCatalogo(), op = c.gabinete;
+  const { r, calculando, placa } = useGabinete(c);
 
   const mudar = (parte: Partial<OpcoesGabinete>, grupo?: string) => alterar((x) => ({ ...x, gabinete: { ...x.gabinete, ...parte } }), grupo);
   const abertura = (id: string, parte: Partial<AberturaExtra>) => mudar({ aberturas: op.aberturas.map((a) => (a.id === id ? { ...a, ...parte } : a)) });
@@ -37,7 +44,7 @@ export function AbaGabinete({ conteudo: c, alterar }: PropsAba) {
   return (
     <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_21rem]">
       <div className="min-w-0">
-        {r?.ok ? <Vista r={r} c={c} placa={op.conteudo === 'pcb' ? placa : null} /> : r && !calculando ? <p role="alert">{r.motivo}</p> : <p role="status">Montando o gabinete…</p>}
+        {r?.ok ? <VistaGabinete r={r} c={c} placa={placa} /> : r && !calculando ? <p role="alert">{r.motivo}</p> : <p role="status">Montando o gabinete…</p>}
         {g && <>
           <p role="status" data-gabinete={calculando ? 'calculando' : 'pronto'} className="mt-2">{calculando ? 'Refazendo o gabinete…' : `Por fora: ${mm(g.externo.x)} × ${mm(g.externo.y)} × ${mm(g.externo.z)} mm. Por dentro: ${mm(g.interno.x)} × ${mm(g.interno.y)} × ${mm(g.interno.z)} mm.`}</p>
           {g.avisos.length > 0 && <ul aria-label="Avisos do gabinete" data-erros={erros} className="mt-3 divide-y divide-linha border-y border-linha">{g.avisos.map((a) => <li key={a.texto} className="flex items-center gap-2 py-2">{a.nivel === 'erro' ? <OctagonAlert size={18} className="shrink-0 text-erro" aria-label="Erro" /> : <TriangleAlert size={18} className="shrink-0 text-alerta" aria-label="Alerta" />}{a.texto}</li>)}</ul>}
@@ -114,7 +121,7 @@ function Impressao({ r, nome, bloqueado, erros, folga }: { r: RespostaGabinete &
 }
 
 const MODOS: Record<Modo, string> = { fechado: 'Fechado', aberto: 'Tampa erguida', lado: 'Tampa ao lado', dentro: 'Por dentro', raiox: 'Raio X', desmontado: 'Desmontado' };
-function Vista({ r, c, placa }: { r: RespostaGabinete & { ok: true }; c: ConteudoProjeto; placa: PlacaCalculada | null }) {
+export function VistaGabinete({ r, c, placa }: { r: RespostaGabinete & { ok: true }; c: ConteudoProjeto; placa: PlacaCalculada | null }) {
   const catalogo = useCatalogo(), [cena, setCena] = useState<CenaGabinete | null>(null), [modo, setModo] = useState<Modo>('aberto'), [pecas, setPecas] = useState(true), [etiquetas, setEtiquetas] = useState(true), [girando, setGirando] = useState(false);
   // Só refaz a cena quando o gabinete ou a placa muda, com o projeto que deu origem a eles.
   const projeto = useRef(c); projeto.current = c;

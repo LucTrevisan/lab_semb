@@ -40,6 +40,12 @@ export interface RetratoPino {
 /** Trecho de um sinal: menor, maior e média da tensão em cada intervalo de "passoUs". */
 export interface Tracos { passoUs: number; inicioUs: number; sinais: { gpio: number; min: number[]; max: number[]; med: number[] }[] }
 
+/** Pedido do celular simulado à placa. "caminho" inclui o que vem depois do "?". */
+export interface PedidoWeb { id: number; metodo: 'GET' | 'POST'; caminho: string; corpo: string }
+export type RespostaWeb = { id: number; status: number; tipo: string; corpo: string; cabecalhos: Record<string, string> } | { id: number; falha: string };
+/** Página servida pela placa. rede: a que a própria placa cria, ou null se ela entrou em outra. */
+export interface EstadoWeb { ip: string; rede: string | null; senha: string }
+
 export interface Publicacao { topico: string; mensagem: string; us: number }
 export interface Retrato {
   us: number;

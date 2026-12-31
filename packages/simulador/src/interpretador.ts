@@ -6,6 +6,7 @@ import { Execucao, type Gerador } from './cpp/execucao.ts';
 import { Tradutor } from './cpp/gerador.ts';
 import { ErroPrograma, falhar, preparar } from './cpp/lexico.ts';
 import { SaidaSerial, type Motor } from './motor.ts';
+import type { EstadoWeb, PedidoWeb, RespostaWeb } from './tipos.ts';
 
 const ARQ_MACRO = { avr: 'ARDUINO_ARCH_AVR', esp32: 'ARDUINO_ARCH_ESP32', rp2040: 'ARDUINO_ARCH_RP2040' } as const;
 
@@ -49,6 +50,14 @@ export class MotorComportamental implements Motor {
   agora() { return this.exec.us; }
   enviarSerial(texto: string) { if (this.exec.serialAberta) this.exec.entrada.push(...new TextEncoder().encode(texto)); }
   lerSerial() { return this.saida.tomar(); }
+  /** Entrega um pedido do celular ao servidor do programa. A resposta sai em respostasWeb(). */
+  pedirWeb(p: PedidoWeb) { if (this.estadoWeb()) this.exec.web.pedir(p, this.exec.us); else this.exec.web.responder({ id: p.id, falha: 'A placa ainda não abriu o servidor.' }); }
+  respostasWeb(): RespostaWeb[] { return this.exec.web.tomar(this.exec.us); }
+  estadoWeb(): EstadoWeb | null {
+    const { web } = this.exec, w = (this.exec as Execucao & { wifi?: { status(): number; localIP(): string } }).wifi;
+    if (!web.aberto) return null;
+    return web.ponto ? { ...web.ponto } : w?.status() === 3 ? { ip: w.localIP(), rede: null, senha: '' } : null;
+  }
   executar(ateUs: number, parar: () => boolean) {
     const r = this.exec;
     r.limite = ateUs;

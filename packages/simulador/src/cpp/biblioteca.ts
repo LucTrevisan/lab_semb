@@ -2,8 +2,10 @@ import type { Bmp280, Ina219 } from '../sensores.ts';
 import type { ApiUart } from '../pecas.ts';
 import type { Lcd1602 } from '../telas.ts';
 import type { EscravoI2c } from '../tipos.ts';
+import { paraBytes } from './lexico.ts';
 import { copiarTexto, deFloat, formatar, txt, type Execucao, type Gerador } from './execucao.ts';
 import { FONTE_5X7 } from './fonte.ts';
+import type { PedidoWeb } from '../tipos.ts';
 
 /**
  * Assinaturas em texto curto: "nome:retorno(parâmetros)".
@@ -365,9 +367,44 @@ class Wifi {
   constructor(r: Execucao) { this.r = r; }
   begin(rede = '') { this.nome = rede; this.desde = this.r.us; if (!rede) this.r.bancada.avisar('O nome da rede Wi-Fi está vazio em segredos.h. A simulação conecta mesmo assim; a placa real não conecta.'); return this.status(); }
   status() { return this.desde >= 0 && n(this.r.rede.valor) && this.r.us - this.desde > 1_500_000 ? 3 : 6; } isConnected() { return this.status() === 3; } waitForConnectResult() { return this.status(); }
+  softAP(rede: string, senha?: unknown) {
+    const s = txt(senha);
+    if (s && s.length < 8) { this.r.bancada.avisar('A senha do softAP() precisa de 8 caracteres ou mais. A placa não cria a rede.'); return false; }
+    this.r.web.ponto = { rede: deBytes(rede), senha: deBytes(s), ip: this.r.arq === 'rp2040' ? '192.168.42.1' : '192.168.4.1' }; this.r.avancar(1000); return true;
+  }
+  softAPIP() { return this.r.web.ponto?.ip ?? '0.0.0.0'; } softAPdisconnect() { this.r.web.ponto = null; return true; } softAPgetStationNum() { return this.r.web.ponto && this.r.web.usado ? 1 : 0; }
   mode() { return true; } disconnect() { this.desde = -1; return true; } reconnect() { this.desde = this.r.us; return true; } setSleep() { return true; } setAutoReconnect() { return true; } setHostname() { return true; }
   localIP() { return this.status() === 3 ? '192.168.0.50' : '0.0.0.0'; } macAddress() { return '02:00:00:00:00:01'; } SSID() { return this.nome; } RSSI() { return this.status() === 3 ? -55 : 0; }
 }
+const deBytes = (s: string) => new TextDecoder().decode(Uint8Array.from(s, (c) => c.charCodeAt(0) & 255));
+/** Servidor de páginas. Atende um pedido por chamada de handleClient(), como o da placa. */
+class ServidorWeb {
+  private r: Execucao; private rotas: { caminho: string; metodo: number; f: () => Gerador }[] = []; private outra: (() => Gerador) | null = null;
+  private atual: PedidoWeb | null = null; private pares: [string, string][] = []; private resposta: { status: number; tipo: string; corpo: string } | null = null; private cabecalhos: Record<string, string> = {};
+  constructor(r: Execucao) { this.r = r; }
+  on(caminho: string, a: unknown, b?: unknown) { const f = b ?? a; if (typeof f !== 'function') this.r.erro('servidor.on() espera o nome de uma função'); this.rotas.push({ caminho, metodo: b === undefined ? 0 : n(a), f: f as () => Gerador }); }
+  onNotFound(f: unknown) { this.outra = f as () => Gerador; }
+  begin() { this.r.web.aberto = true; } close() { this.r.web.aberto = false; } stop() { this.close(); } enableCORS() { /* a página e a placa têm a mesma origem */ }
+  *handleClient(): Gerador {
+    this.r.avancar(5);
+    const p = this.r.web.proximo(); if (!p) return undefined;
+    this.atual = p; this.resposta = null; this.cabecalhos = {};
+    const [caminho = '/', consulta = ''] = p.caminho.split('?');
+    this.pares = [...new URLSearchParams([consulta, p.metodo === 'POST' ? p.corpo : ''].filter(Boolean).join('&'))].map(([k, v]) => [paraBytes(k), paraBytes(v)]);
+    yield* this.r.esperar(2000);
+    const rota = this.rotas.find((x) => x.caminho === caminho && (!x.metodo || METODOS_HTTP[x.metodo] === p.metodo));
+    if (rota) yield* rota.f(); else if (this.outra) yield* this.outra(); else this.send(404, 'text/plain', `Not found: ${caminho}`);
+    const s = this.resposta as { status: number; tipo: string; corpo: string } | null;
+    if (!s) this.r.bancada.avisar(`A função de ${caminho} terminou sem chamar send(). O celular fica sem resposta.`);
+    this.r.web.responder(s ? { id: p.id, status: s.status, tipo: s.tipo, corpo: deBytes(s.corpo), cabecalhos: this.cabecalhos } : { id: p.id, falha: 'A placa recebeu o pedido, mas não respondeu.' });
+    this.atual = null; return undefined;
+  }
+  send(status: number, tipo = 'text/html', corpo = '') { if (!this.atual) return; if (this.resposta) { this.r.bancada.avisar('O programa chamou send() duas vezes no mesmo pedido. Só a primeira resposta vale.'); return; } this.resposta = { status, tipo, corpo }; this.r.avancar(corpo.length * 1.5); }
+  send_P(status: number, tipo?: string, corpo?: string) { this.send(status, tipo, corpo); } sendHeader(k: string, v: string) { this.cabecalhos[k.toLowerCase()] = v; }
+  arg(k: string) { return this.pares.find((x) => x[0] === k)?.[1] ?? ''; } hasArg(k: string) { return this.pares.some((x) => x[0] === k); } args() { return this.pares.length; } argName(i: number) { return this.pares[i]?.[0] ?? ''; }
+  uri() { return paraBytes(this.atual?.caminho.split('?')[0] ?? ''); } method() { return METODOS_HTTP.indexOf(this.atual?.metodo ?? 'GET'); }
+}
+const METODOS_HTTP = ['', 'GET', '', 'POST'];
 class ClienteRede { constructor(_r: Execucao) { /* só serve de base para o PubSubClient */ } setInsecure() { /* sem efeito */ } stop() { /* sem efeito */ } }
 class Mqtt {
   private r: Execucao; private servidor = ''; private ligado = false; private assinou = false;
@@ -406,7 +443,8 @@ export const CLASSES: Record<string, Classe> = {
   Adafruit_NeoPixel: { cria: Fita, args: 'ii?i', metodos: ['begin:b()', 'show:v()', 'canShow:b()', 'numPixels:i()', 'setPin:v(i)', 'Color:u(iii?i)', 'setPixelColor:v(ii?iii)', 'getPixelColor:u(i)', 'fill:v(?iii)', 'clear:v()', 'setBrightness:v(i)', 'getBrightness:8()', 'gamma32:u(i)', 'ColorHSV:u(i?ii)'] },
   MFRC522: { cria: Rfid, args: 'i?i', campos: { uid: 'uid' }, metodos: ['PCD_Init:v(?ii)', 'PICC_IsNewCardPresent:b()', 'PICC_ReadCardSerial:b()', 'PICC_HaltA:i()', 'PCD_StopCrypto1:v()'] },
   Servo: { cria: Servo, args: '', metodos: ['attach:i(i?ii)', 'detach:v()', 'attached:b()', 'write:v(i)', 'writeMicroseconds:v(i)', 'read:i()', 'readMicroseconds:i()', 'setPeriodHertz:v(i)'] },
-  WiFiClass: { cria: Wifi, args: '', metodos: ['begin:i(?ss)', 'status:i()', 'isConnected:b()', 'waitForConnectResult:i()', 'mode:b(i)', 'disconnect:b(?ii)', 'reconnect:b()', 'setSleep:b(i)', 'setAutoReconnect:b(i)', 'setHostname:b(s)', 'localIP:s()', 'macAddress:s()', 'SSID:s()', 'RSSI:l()'] },
+  WiFiClass: { cria: Wifi, args: '', metodos: ['begin:i(?ss)', 'status:i()', 'isConnected:b()', 'waitForConnectResult:i()', 'mode:b(i)', 'disconnect:b(?ii)', 'reconnect:b()', 'setSleep:b(i)', 'setAutoReconnect:b(i)', 'setHostname:b(s)', 'localIP:s()', 'macAddress:s()', 'SSID:s()', 'RSSI:l()', 'softAP:b(s?xiiii)', 'softAPIP:s()', 'softAPdisconnect:b(?i)', 'softAPgetStationNum:i()'] },
+  WebServer: { cria: ServidorWeb, args: '?i', metodos: ['on:v(sx?x)', 'onNotFound:v(x)', 'begin:v(?i)', '*handleClient:v()', 'close:v()', 'stop:v()', 'enableCORS:v(?i)', 'send:v(i?ss)', 'send_P:v(i?ss)', 'sendHeader:v(ss?i)', 'arg:s(s)', 'hasArg:b(s)', 'args:i()', 'argName:s(i)', 'uri:s()', 'method:i()'] },
   WiFiClient: { cria: ClienteRede, args: '', metodos: ['stop:v()'] }, WiFiClientSecure: { cria: ClienteRede, args: '', metodos: ['setInsecure:v()', 'stop:v()'] },
   PubSubClient: { cria: Mqtt, args: '?x', metodos: ['setServer:v(si)', 'setCallback:v(x)', 'setBufferSize:b(i)', 'setKeepAlive:v(i)', '*connect:b(s?xxxxxx)', 'connected:b()', 'disconnect:v()', 'state:i()', 'loop:b()', 'subscribe:b(s?i)', 'publish:b(ss?i)'] },
   SPIClass: { cria: Spi, args: '?i', metodos: ['begin:v(?iiii)', 'end:v()', 'setSCK:b(i)', 'setRX:b(i)', 'setTX:b(i)', 'setCS:b(i)', 'beginTransaction:v(x)', 'endTransaction:v()', 'transfer:8(i)'] }, SPISettings: { cria: Vazia, args: '?iii', metodos: [] },
@@ -421,7 +459,8 @@ export const BIBLIOTECAS: Record<string, { classes?: string[]; objetos?: Record<
   'Adafruit_SSD1306.h': { classes: ['Adafruit_SSD1306'], constantes: { SSD1306_SWITCHCAPVCC: 2, SSD1306_EXTERNALVCC: 1, SSD1306_WHITE: 1, SSD1306_BLACK: 0, SSD1306_INVERSE: 2, WHITE: 1, BLACK: 0, INVERSE: 2 } },
   'LiquidCrystal_I2C.h': { classes: ['LiquidCrystal_I2C'] }, 'Adafruit_NeoPixel.h': { classes: ['Adafruit_NeoPixel'], constantes: { NEO_GRB: 0x52, NEO_RGB: 6, NEO_GRBW: 0xd2, NEO_KHZ800: 0, NEO_KHZ400: 256 } },
   'MFRC522.h': { classes: ['MFRC522'] }, 'Servo.h': { classes: ['Servo'], fora: ['esp32'] }, 'ESP32Servo.h': { classes: ['Servo'], fora: ['avr', 'rp2040'] }, 'SoftwareSerial.h': { classes: ['SoftwareSerial'], fora: ['esp32'] }, 'HardwareSerial.h': {},
-  'WiFi.h': { fora: ['avr'], classes: ['WiFiClient', 'WiFiClass'], objetos: { WiFi: 'WiFiClass' }, constantes: { WL_CONNECTED: 3, WL_DISCONNECTED: 6, WL_IDLE_STATUS: 0, WL_NO_SSID_AVAIL: 1, WL_CONNECT_FAILED: 4, WIFI_STA: 1, WIFI_AP: 2, WIFI_OFF: 0 } },
+  'WiFi.h': { fora: ['avr'], classes: ['WiFiClient', 'WiFiClass'], objetos: { WiFi: 'WiFiClass' }, constantes: { WL_CONNECTED: 3, WL_DISCONNECTED: 6, WL_IDLE_STATUS: 0, WL_NO_SSID_AVAIL: 1, WL_CONNECT_FAILED: 4, WIFI_STA: 1, WIFI_AP: 2, WIFI_AP_STA: 3, WIFI_OFF: 0 } },
+  'WebServer.h': { fora: ['avr'], classes: ['WebServer'], constantes: { HTTP_ANY: 0, HTTP_GET: 1, HTTP_POST: 3 } },
   'WiFiClientSecure.h': { fora: ['avr'], classes: ['WiFiClientSecure'] }, 'PubSubClient.h': { classes: ['PubSubClient'] }, 'EEPROM.h': { classes: ['EEPROMClass'], objetos: { EEPROM: 'EEPROMClass' } },
 };
 export const CONSTANTES: Record<string, number> = {

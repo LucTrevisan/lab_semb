@@ -5,6 +5,7 @@ export * from './ligacoes.ts';
 export * from './blocos.ts';
 export * from './materiais.ts';
 export * from './logica.ts';
+export * from './pagina.ts';
 export * from './tracado.ts';
 export * from './codigo.ts';
 export * from './autoligar.ts';

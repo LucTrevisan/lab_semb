@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { base, contexto, finalizar, foto, modelo, page, passo, repositorio, vigiar } from './base.ts';
+import { base, catalogo, contexto, finalizar, foto, modelo, page, passo, repositorio, vigiar } from './base.ts';
 
 await passo('telas cabem em notebook, tablet e celular', async () => {
-  const projeto = repositorio.criar(modelo).id;
+  const projeto = repositorio.criar(modelo).id, carrinho = repositorio.criar(catalogo.modelos.find((m) => m.id === 'carrinho-wifi')!.conteudo).id;
   const telas: Record<string, string> = {
     painel: '/', projetos: '/projetos', placas: '/placas', uno: '/placas/arduino-uno', pico: '/placas/raspberry-pi-pico-w', s3: '/placas/esp32-s3-devkitc-1',
     devkit: '/placas/esp32-devkit', nano: '/placas/arduino-nano', componentes: '/componentes', dht22: '/componentes/dht22', sobre: '/sobre',
-    'editor-ideia': `/projetos/${projeto}/ideia`, 'editor-componentes': `/projetos/${projeto}/componentes`,
+    'editor-ideia': `/projetos/${projeto}/ideia`, 'editor-construir': `/projetos/${projeto}/construir`, 'carrinho-construir': `/projetos/${carrinho}/construir`, 'carrinho-simulacao': `/projetos/${carrinho}/simulacao`, 'editor-componentes': `/projetos/${projeto}/componentes`,
     'editor-materiais': `/projetos/${projeto}/componentes?vista=materiais`, 'editor-montagem': `/projetos/${projeto}/ligacoes`,
     'editor-esquematico': `/projetos/${projeto}/ligacoes?vista=esquematico`, 'editor-blocos': `/projetos/${projeto}/ligacoes?vista=blocos`,
     'editor-protoboard': `/projetos/${projeto}/ligacoes?vista=protoboard`, 'editor-3d': `/projetos/${projeto}/ligacoes?vista=3d`, 'editor-verificacao': `/projetos/${projeto}/verificacao`,
@@ -21,11 +21,15 @@ await passo('telas cabem em notebook, tablet e celular', async () => {
       await p.goto(base + rota);
       await p.locator('h1').first().waitFor({ state: 'attached' });
       if (rota.includes('/projetos/')) await p.locator('[data-estado=salvo]').waitFor();
-      await p.getByText(/^Abrindo (o código|o 3D|a simulação|a placa|o gabinete)…$/).waitFor({ state: 'detached' });
+      await p.getByText(/^Abrindo (o código|a construção|o 3D|a simulação|a placa|o gabinete)…$/).waitFor({ state: 'detached' });
       if (nome === 'editor-3d') await p.waitForFunction('window.cenaOpenLab?.medir().malhas > 0');
       if (nome === 'editor-pcb') await p.locator('[data-pcb=pronta]').waitFor({ timeout: 20_000 });
       if (nome === 'editor-gabinete') { await p.locator('[data-gabinete=pronto]').waitFor({ timeout: 20_000 }); await p.waitForFunction('window.gabineteOpenLab?.medir().malhas > 5'); }
-      if (nome === 'editor-simulacao') { await p.getByRole('button', { name: 'Iniciar' }).click(); await p.locator('[data-tempo]').waitFor(); await p.waitForTimeout(1500); }
+      if (nome === 'editor-construir') await p.waitForFunction('window.cenaOpenLab?.medir().malhas > 0');
+      if (nome === 'carrinho-construir') await p.waitForFunction('window.carroOpenLab?.medir().malhas > 0');
+      if (nome.endsWith('-simulacao')) { await p.getByRole('button', { name: 'Iniciar' }).click(); await p.locator('[data-tempo]').waitFor(); await p.waitForTimeout(1500); }
+      if (nome === 'carrinho-simulacao') await p.frameLocator('iframe[title="Página servida pela placa"]').getByRole('button', { name: 'Avançar' }).waitFor();
+      if (nome === 'carrinho-construir') await p.waitForTimeout(800);
       await p.evaluate('document.fonts.ready');
       if (await p.evaluate('document.documentElement.scrollWidth > innerWidth')) largas.push(`${nome} em ${width}px`);
       // Controle que passa da borda do painel, fora das faixas que rolam de propósito.
@@ -65,15 +69,16 @@ await passo('tema claro e escuro: troca, fica guardado e o texto continua legív
   await p.getByRole('button', { name: 'Tema escuro' }).click(); assert.equal(await tema(), 'escuro');
   await p.reload(); assert.equal(await tema(), 'escuro');
   await p.getByRole('button', { name: 'Tema claro' }).waitFor();
+  const carrinho = repositorio.criar(catalogo.modelos.find((m) => m.id === 'carrinho-wifi')!.conteudo).id;
   const id = repositorio.criar(modelo).id, com = `/projetos/${repositorio.criar({ ...modelo, ligacoes: modelo.ligacoes.slice(3) }).id}`;
   const rotas = ['/', '/projetos', '/turmas', '/placas', '/placas/arduino-uno', '/componentes', '/componentes/dht22', '/sobre', `${com}/verificacao`, `${com}/ligacoes`,
-    ...['ideia', 'componentes', 'componentes?vista=materiais', 'ligacoes', 'ligacoes?vista=3d', 'codigo', 'codigo?vista=funcionamento', 'codigo?vista=gravar', 'simulacao', 'verificacao', 'pcb', 'gabinete', 'documentacao'].map((r) => `/projetos/${id}/${r}`)];
+    `/projetos/${carrinho}/construir`, `/projetos/${carrinho}/simulacao`, ...['ideia', 'construir', 'componentes', 'componentes?vista=materiais', 'ligacoes', 'ligacoes?vista=3d', 'codigo', 'codigo?vista=funcionamento', 'codigo?vista=gravar', 'simulacao', 'verificacao', 'pcb', 'gabinete', 'documentacao'].map((r) => `/projetos/${id}/${r}`)];
   const ruins: string[] = [];
   for (const claro of [false, true]) {
     if (claro) { await p.goto(base); await p.getByRole('button', { name: 'Tema claro' }).click(); }
     for (const rota of rotas) {
       await p.goto(base + rota); await p.locator('h1').first().waitFor({ state: 'attached' }); if (rota.startsWith('/projetos/')) await p.locator('[data-estado=salvo]').waitFor();
-      await p.getByText(/^Abrindo (o código|o 3D|a simulação|a placa|o gabinete)…$/).waitFor({ state: 'detached' });
+      await p.getByText(/^Abrindo (o código|a construção|o 3D|a simulação|a placa|o gabinete)…$/).waitFor({ state: 'detached' });
       if (rota.endsWith('/simulacao')) { await p.getByRole('button', { name: 'Iniciar' }).click(); await p.locator('[data-tempo]').waitFor(); }
       await p.waitForTimeout(700);
       // Contraste de cada texto com o fundo pintado atrás dele. Desenhos em SVG e botões desativados ficam de fora.

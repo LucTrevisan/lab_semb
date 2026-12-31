@@ -10,17 +10,17 @@ import { VistaProtoboard } from './VistaProtoboard.tsx';
 // A biblioteca 3D é grande: só é carregada quando a vista é aberta.
 const Vista3D = lazy(() => import('./Vista3D.tsx').then((m) => ({ default: m.Vista3D })));
 
-interface Props extends PropsAba { modo: 'protoboard' | '3d'; selecao: Selecao; aoSelecionar: (s: Selecao) => void; children: ReactNode }
+interface Props extends PropsAba { modo: 'protoboard' | '3d'; selecao: Selecao; aoSelecionar: (s: Selecao) => void; /** Uma coluna só, sem a lateral de edição. */ compacta?: boolean; passoInicial?: number | null; children?: ReactNode }
 
 /** Vistas de protoboard e 3D. As duas mostram a mesma montagem, calculada a partir das ligações do projeto. */
-export function MontagemFisica({ conteudo: c, alterar, desfazer, modo, selecao, aoSelecionar, children }: Props) {
+export function MontagemFisica({ conteudo: c, alterar, desfazer, modo, selecao, aoSelecionar, compacta = false, passoInicial = null, children }: Props) {
   const catalogo = useCatalogo();
   const avisar = useAvisar();
   const resultado = useMemo(() => montarProtoboard(c, catalogo), [c.placaId, c.itens, c.ligacoes, c.encaixes, catalogo]); // eslint-disable-line
   const m = resultado.ok ? resultado.montagem : null;
   const passos = useMemo(() => (m ? passosMontagem(m) : []), [m]);
   const [fioId, setFioId] = useState<string | null>(null);
-  const [passo, setPasso] = useState<number | null>(null);
+  const [passo, setPasso] = useState<number | null>(passoInicial);
   const [tocando, setTocando] = useState(false);
 
   const n = passo === null ? null : Math.min(passo, passos.length - 1);
@@ -62,7 +62,7 @@ export function MontagemFisica({ conteudo: c, alterar, desfazer, modo, selecao, 
   const ir = (i: number | null) => { setTocando(false); setPasso(i); };
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_16rem] 2xl:grid-cols-[minmax(0,1fr)_20rem]">
+    <div className={compacta ? 'space-y-5' : 'grid gap-4 xl:grid-cols-[minmax(0,1fr)_16rem] 2xl:grid-cols-[minmax(0,1fr)_20rem]'}>
       <div className="min-w-0">
         {modo === 'protoboard'
           ? <><VistaProtoboard {...comuns} aoMover={mover} />
@@ -90,7 +90,7 @@ export function MontagemFisica({ conteudo: c, alterar, desfazer, modo, selecao, 
       </div>
       <aside className="space-y-6">
         {fio && <FioSelecionado m={m} fio={fio} c={c} aoSelecionar={aoSelecionar} />}
-        {peca && (
+        {peca && !compacta && (
           <section aria-label="Encaixe da peça">
             <h2>{peca.id === PLACA ? m.placa!.nome : `${peca.ref}, ${peca.componente!.nome}`}</h2>
             <PinosDaPeca m={m} id={peca.id} c={c} />

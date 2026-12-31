@@ -1,0 +1,282 @@
+{
+  "id": "carrinho-wifi",
+  "resumo": "Cria a própria rede Wi-Fi e abre no celular uma página com os comandos.",
+  "conteudo": {
+    "nome": "Carrinho controlado por Wi-Fi",
+    "autor": "",
+    "turma": "",
+    "ideia": {
+      "descricao": "O ESP32 cria uma rede Wi-Fi e serve uma página de controle. Conecte o celular a essa rede, abra o endereço da placa e segure as setas para dirigir. Funciona em Android e iPhone, sem instalar aplicativo. Se o celular sair do alcance, os motores param.",
+      "requisitos": [
+        {
+          "id": "r1",
+          "texto": "Abrir a página de controle no celular"
+        },
+        {
+          "id": "r2",
+          "texto": "Avançar, recuar e virar enquanto a seta está pressionada"
+        },
+        {
+          "id": "r3",
+          "texto": "Ajustar a velocidade"
+        },
+        {
+          "id": "r4",
+          "texto": "Parar sozinho quando o celular perde a conexão"
+        }
+      ]
+    },
+    "placaId": "esp32-devkit",
+    "itens": [
+      {
+        "id": "m1",
+        "ref": "BT1",
+        "componenteId": "bateria-18650",
+        "parametros": {
+          "celulas": "2 (7,4 V)"
+        }
+      },
+      {
+        "id": "m2",
+        "ref": "U1",
+        "componenteId": "l298n",
+        "parametros": {}
+      },
+      {
+        "id": "m3",
+        "ref": "M1",
+        "componenteId": "motor-dc-tt",
+        "parametros": {}
+      },
+      {
+        "id": "m4",
+        "ref": "M2",
+        "componenteId": "motor-dc-tt",
+        "parametros": {}
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "m5",
+        "de": {
+          "item": "m1",
+          "pino": "-"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m6",
+        "de": {
+          "item": "m2",
+          "pino": "GND"
+        },
+        "para": {
+          "item": "placa",
+          "pino": "GND1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m7",
+        "de": {
+          "item": "m2",
+          "pino": "12V"
+        },
+        "para": {
+          "item": "m1",
+          "pino": "+"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m8",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO17"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "ENA"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m9",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO16"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "IN1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m10",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO23"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "IN2"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m11",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO19"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "IN3"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m12",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO18"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "IN4"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m13",
+        "de": {
+          "item": "placa",
+          "pino": "GPIO32"
+        },
+        "para": {
+          "item": "m2",
+          "pino": "ENB"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m14",
+        "de": {
+          "item": "m2",
+          "pino": "OUT1"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m15",
+        "de": {
+          "item": "m2",
+          "pino": "OUT2"
+        },
+        "para": {
+          "item": "m3",
+          "pino": "2"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m16",
+        "de": {
+          "item": "m2",
+          "pino": "OUT3"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "1"
+        },
+        "sinal": null,
+        "cor": null
+      },
+      {
+        "id": "m17",
+        "de": {
+          "item": "m2",
+          "pino": "OUT4"
+        },
+        "para": {
+          "item": "m4",
+          "pino": "2"
+        },
+        "sinal": null,
+        "cor": null
+      }
+    ],
+    "posicoes": {},
+    "materiais": {
+      "ajustes": {},
+      "extras": []
+    },
+    "logica": {
+      "intervaloMs": 2000,
+      "regras": [],
+      "mqtt": null,
+      "pagina": {
+        "rede": "Carrinho"
+      }
+    },
+    "codigo": {
+      "didatico": true,
+      "manual": null,
+      "versoes": []
+    },
+    "encaixes": {},
+    "pcb": {
+      "largura": null,
+      "altura": null,
+      "camadas": 2,
+      "trilhaMm": 0.4,
+      "trilhaLargaMm": 1,
+      "folgaMm": 0.25,
+      "furosFixacao": true,
+      "fileirasMm": null,
+      "posicoes": {},
+      "conexoes": {}
+    },
+    "gabinete": {
+      "conteudo": "pcb",
+      "paredeMm": 2,
+      "margemMm": 2,
+      "cantoMm": 3,
+      "folgaMm": 0.25,
+      "alturaMm": null,
+      "ventilacao": true,
+      "abas": false,
+      "identificar": true,
+      "texto": null,
+      "locais": {},
+      "naTampa": {},
+      "aberturas": []
+    },
+    "documentacao": {
+      "textos": {},
+      "rubrica": null,
+      "testes": {}
+    },
+    "revisao": null
+  }
+}

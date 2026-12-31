@@ -93,6 +93,10 @@ dados/              Banco SQLite (criado na primeira execução)
 
 **A verificação calcula, não reconhece padrões.** Ela resolve a rede resistiva no pior caso. Regras, limites e o que fica de fora estão em [VERIFICACAO.md](VERIFICACAO.md).
 
+**Construir é outra vista do mesmo circuito.** `AbaConstruir.tsx` não guarda nada próprio: usa `useLigacoes`, o mesmo da etapa Ligações, e reaproveita a protoboard, o diagrama, os materiais e a verificação. Projetos com ponte H e dois motores ganham o carrinho montado (`carro/cena.ts`).
+
+**O celular da simulação abre a página que o programa serve.** O pedido vai da página para a tela por `postMessage`, dela para o Web Worker, e chega ao `WebServer` interpretado. A página fica em um quadro com `sandbox="allow-scripts"` e uma política que bloqueia qualquer rede: o HTML do estudante não alcança a sessão nem a internet.
+
 **A simulação interpreta o programa.** Não há comportamento gravado por projeto: o texto em vigor é traduzido e executado sobre o circuito calculado, então toda edição tem efeito. O que não é suportado vira erro com a linha. Limites em [SIMULACAO.md](SIMULACAO.md).
 
 **O compilador é do servidor e a USB pode ser do navegador.** Assim, um computador com o Arduino IDE atende o laboratório. As portas do servidor só respondem a pedidos do próprio computador.

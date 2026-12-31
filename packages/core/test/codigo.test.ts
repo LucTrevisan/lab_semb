@@ -38,6 +38,22 @@ describe('geração de código', () => {
     expect(gerarCodigo({ ...c, placaId: 'arduino-uno' }, cat).problemas[0]!.texto).toMatch(/não tem Wi-Fi/);
   });
 
+  it('página de controle: a placa cria a rede, serve os botões e para os motores sem comando', () => {
+    const c = cat.modelos.find((m) => m.id === 'carrinho-wifi')!.conteudo, g = gerarCodigo(c, cat), t = g.arquivos[0]!.texto;
+    expect(g.problemas).toEqual([]);
+    expect(g.arquivos.map((a) => a.nome)).toEqual(['principal.ino', 'segredos.h', 'pagina.h']);
+    for (const x of ['WiFi.softAP(REDE_DA_PLACA, SENHA_DA_PLACA);', 'servidor.on("/comando", receberComando);', 'valor = constrain(valor, 0, 255);', 'u1_mover(-valor, -valor);', 'pararSemComando();']) expect(t).toContain(x);
+    for (const x of ['data-acao="frente"', 'data-acao="parar"', 'type="range"']) expect(g.arquivos[2]!.texto).toContain(x);
+    expect(analisarCodigo(codigoAtual(c, cat))).toEqual([]);
+    expect(gerarCodigo({ ...c, placaId: 'arduino-uno' }, cat).problemas.map((p) => p.texto).join()).toMatch(/não tem Wi-Fi. A página/);
+  });
+  it('a página não comanda peça que já tem regra, e o nome do projeto não vira marcação', () => {
+    const c = { ...modelo, nome: '<b>A"&</b>', logica: { ...modelo.logica, pagina: { rede: 'Sala' } } }, g = gerarCodigo(c, cat);
+    expect(g.arquivos[0]!.texto).not.toContain('receberComando');
+    expect(g.arquivos[0]!.texto).toContain('servidor.on("/leituras", enviarLeituras);');
+    expect(g.arquivos.find((a) => a.nome === 'pagina.h')!.texto).not.toContain('<b>A');
+  });
+
   it('mudar uma ligação muda o pino no código', () => {
     const c = { ...modelo, ligacoes: modelo.ligacoes.map((l) => (l.de.pino === 'GPIO10' ? { ...l, de: { item: 'placa', pino: 'GPIO4' } } : l)) };
     expect(programa(c)).toContain('const int PINO_U1 = 4;');
@@ -82,7 +98,7 @@ describe('projetos prontos', () => {
     expect(gerarCodigo(m.conteudo, cat).problemas.filter((x) => x.nivel === 'erro' || /ignorada|fora do código|nenhuma regra/.test(x.texto))).toEqual([]);
     expect(analisarCodigo(codigoAtual(m.conteudo, cat))).toEqual([]);
   });
-  it('são os 13 pedidos mais o de validação', () => expect(cat.modelos).toHaveLength(14));
+  it('são os 13 pedidos, o de validação e o carrinho por Wi-Fi', () => expect(cat.modelos).toHaveLength(15));
 });
 
 describe('ligação automática', () => {
