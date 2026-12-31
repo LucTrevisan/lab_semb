@@ -74,11 +74,11 @@ O ritmo é lento para o olho acompanhar. Os pulsos não representam corrente nem
 
 ## Controle pelo celular
 
-Em placas com Wi-Fi, marque **Servir uma página de controle pela placa** em Código, Funcionamento. A placa cria a própria rede e serve uma página com botões para os atuadores que não têm regra. Peças com regra continuam obedecendo só à regra. Veículos andam enquanto a seta está pressionada. Com **Continuar andando ao soltar**, um toque basta, e o quadrado para. Nos dois casos, eles param em menos de 1 s se o celular sair do alcance.
+Em placas com Wi-Fi, marque **Servir uma página de controle pela placa** em Código, Funcionamento. A placa cria a própria rede e serve uma página com botões para os atuadores que não têm regra. Peças com regra continuam obedecendo só à regra. Veículos andam só enquanto a seta está pressionada, e param em menos de 1 s se o celular sair do alcance.
 
 Na etapa Simulação, o celular ao lado da montagem abre a página enviada pelo programa. Ele aceita `fetch`, links, formulários e um `XMLHttpRequest` básico. Programas escritos à mão também funcionam, desde que usem `WebServer.h` com funções nomeadas: funções anônimas (`[]() { ... }`), arquivos em SPIFFS ou LittleFS, WebSocket e `ESPAsyncWebServer` não são simulados.
 
-Em projetos com HC-05, o celular mostra um terminal Bluetooth com as letras usadas nas regras.
+Em projetos com HC-05, o celular mostra um terminal Bluetooth com as letras usadas nas regras. Nas setas, apertar envia a letra da direção, e soltar envia a letra de parar. Em um aplicativo de terminal comum, você envia as duas.
 
 A **Pista** aparece quando o projeto tem uma ponte H L298N com dois motores e comando pelo celular. A velocidade de cada roda vem da tensão no motor. Não há peso, inércia nem derrapagem, e os sensores do projeto não enxergam a pista.
 

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import type { Locator } from 'playwright-core';
 import { base, catalogo, finalizar, foto, page, passo, repositorio, salvo } from './base.ts';
 
 const criar = (id: string) => repositorio.criar(catalogo.modelos.find((m) => m.id === id)!.conteudo);
@@ -7,6 +8,10 @@ const botao = (name: string | RegExp) => page.getByRole('button', { name, exact:
 type Medida = { pose: { x: number; z: number; rumo: number }; roda: number[]; partes: string[]; fios: number; cruzam: unknown; malhas: number; aberto: number };
 const pista = () => page.evaluate('pistaOpenLab.medir()') as Promise<Medida>;
 const celular = page.getByRole('region', { name: 'Celular' });
+
+const parado = async () => { await page.waitForTimeout(1000); const a = await pista(); await page.waitForTimeout(600); assert.deepEqual((await pista()).pose, a.pose, 'deveria estar parado'); };
+const apertar = async (b: Locator) => { await b.scrollIntoViewIfNeeded(); await b.hover(); const z = (await pista()).pose.z; await page.mouse.down(); await page.waitForFunction((a) => (window as any).pistaOpenLab.medir().pose.z > a + 0.05, z, { timeout: 15_000 }); };
+const tirarOMouse = async (b: Locator) => { await apertar(b); await page.mouse.move(5, 5); await parado(); await page.mouse.up(); };
 
 await passo('construir: carrinho montado, com fichas ligadas à cena', async () => {
   await page.goto(`${base}/projetos/${wifi.id}/construir`);
@@ -69,13 +74,8 @@ await passo('carrinho Wi-Fi: o celular abre a página da placa e dirige na pista
   const dir = await pagina.getByRole('button', { name: /direita/i }).boundingBox();
   await page.mouse.move(dir!.x + dir!.width / 2, dir!.y + dir!.height / 2); await page.mouse.down();
   await page.waitForFunction((r) => (window as any).pistaOpenLab.medir().pose.rumo > r + 0.4, parado.pose.rumo, { timeout: 15_000 }); await page.mouse.up();
-  // Com a trava, a seta continua valendo depois de solta. O quadrado para, e desmarcar também.
-  const trava = pagina.getByLabel('Continuar andando ao soltar'), z = async () => (await pista()).pose.z;
-  const firme = async (d: number) => { const a = await pista(); await page.waitForTimeout(1500); const b = await pista(); const anda = Math.hypot(b.pose.x - a.pose.x, b.pose.z - a.pose.z); assert(d ? anda > 0.05 : anda === 0, `andou ${anda}`); };
-  await botao('Voltar à partida').click(); await trava.check(); await pagina.getByRole('button', { name: 'Avançar' }).click(); await page.mouse.move(5, 5); await firme(1); await foto('pista-trava');
-  await pagina.getByRole('button', { name: 'Parar' }).click(); await page.waitForTimeout(800); await firme(0);
-  await pagina.getByRole('button', { name: 'Recuar' }).click(); await page.waitForTimeout(300); const antes = await z(); await page.waitForTimeout(800); assert(await z() < antes, 'recua travado');
-  await trava.uncheck(); await page.waitForTimeout(800); await firme(0);
+  // Tirar o mouse de cima do botão, ainda apertado, também para.
+  await botao('Voltar à partida').click(); await tirarOMouse(pagina.getByRole('button', { name: 'Avançar' }));
   await botao('Ver de cima').click(); await page.waitForTimeout(900); await foto('pista-cima');
   await botao('Voltar à partida').click(); assert.equal((await pista()).pose.z, p0.pose.z);
   // Em telas menores o celular fica abaixo da pista e continua dirigindo, também pelo teclado.
@@ -92,9 +92,8 @@ await passo('carrinho Wi-Fi: o celular abre a página da placa e dirige na pista
 await passo('carrinho Bluetooth: as letras das regras viram botões', async () => {
   await page.goto(`${base}/projetos/${bt.id}/simulacao`); await botao('Iniciar').click();
   await page.waitForFunction('window.pistaOpenLab?.medir().malhas > 10');
-  const p0 = await pista(); await celular.getByRole('button', { name: /^F/ }).click();
-  await page.waitForFunction((z) => (window as any).pistaOpenLab.medir().pose.z > z + 0.05, p0.pose.z, { timeout: 15_000 }); await foto('pista-bluetooth');
-  await celular.getByRole('button', { name: /Parar$/ }).click(); await page.waitForTimeout(1000);
-  const a = await pista(); await page.waitForTimeout(500); assert.deepEqual((await pista()).pose, a.pose);
+  const frente = celular.getByRole('button', { name: /^F/ });
+  await apertar(frente); await foto('pista-bluetooth'); await page.mouse.up(); await parado();
+  await tirarOMouse(frente);
 });
 await finalizar();

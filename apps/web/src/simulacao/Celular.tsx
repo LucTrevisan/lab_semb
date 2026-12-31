@@ -25,6 +25,11 @@ const espera=new Map();let n=0;
 const local=u=>{const x=new URL(String(u&&u.url||u),'http://placa.local/');if(x.host!=='placa.local'&&!/^192\\.168\\./.test(x.hostname))throw new TypeError('O celular está ligado só à placa');return x.pathname+x.search};
 const pedir=(u,metodo,corpo)=>new Promise(ok=>{const id=++n;espera.set(id,ok);parent.postMessage({celular:'pedir',id,caminho:local(u),metodo,corpo},'*')});
 const abrir=(u,metodo,corpo)=>parent.postMessage({celular:'abrir',caminho:local(u),metodo:metodo||'GET',corpo:corpo||''},'*');
+let preso=null;
+addEventListener('pointerdown',e=>{preso=e.target;parent.postMessage({celular:'apertou'},'*')},true);
+addEventListener('pointerup',()=>{preso=null},true);
+addEventListener('message',e=>{if(e.source!==parent||!e.data.soltar||!preso)return;const b=preso;preso=null;
+for(const t of ['pointerup','mouseup','pointerleave','mouseleave'])b.dispatchEvent(new (t[0]==='p'?PointerEvent:MouseEvent)(t,{bubbles:!t.endsWith('leave')}))});
 addEventListener('message',e=>{const f=e.source===parent&&espera.get(e.data.id);if(f){espera.delete(e.data.id);f(e.data)}});
 const corpoDe=c=>c==null?'':String(c);
 window.fetch=async(u,o={})=>{const r=await pedir(u,(o.method||'GET').toUpperCase()==='GET'?'GET':'POST',corpoDe(o.body));if(r.falha)throw new TypeError(r.falha);return new Response(r.status===204||r.status===304?null:r.corpo,{status:r.status,headers:{'content-type':r.tipo}})};
@@ -50,15 +55,21 @@ export function CelularWeb({ web, situacao, pedir }: { web: EstadoWeb | null; si
   }, [pedir]);
   useEffect(() => { if (pronto) void abrir('/'); else { vez.current++; setTela(null); setFalha(''); setCaminho('/'); } }, [pronto, abrir]);
   useEffect(() => {
+    // Se o mouse sai do celular com um botão apertado, o navegador avisa só esta página. O aviso é repassado para o botão ser solto.
+    let apertado = false;
+    const soltar = () => { if (apertado) { apertado = false; quadro.current?.contentWindow?.postMessage({ soltar: true }, '*'); } };
+    const fora = ['pointermove', 'pointerup'] as const;
     const ouvir = (e: MessageEvent) => {
-      const alvo = quadro.current?.contentWindow, d = e.data as { celular?: string; id: number; caminho: string; metodo: string; corpo: string } | null;
+      const alvo = quadro.current?.contentWindow;
+      if (alvo && e.source === alvo && (e.data as { celular?: string } | null)?.celular === 'apertou') { apertado = true; return; }
+      const d = e.data as { celular?: string; id: number; caminho: string; metodo: string; corpo: string } | null;
       if (!alvo || e.source !== alvo || !d?.celular || typeof d.caminho !== 'string') return;
       const metodo = d.metodo === 'POST' ? 'POST' : 'GET', corpo = String(d.corpo ?? '');
       if (d.celular === 'abrir') void abrir(d.caminho, metodo, corpo);
       else void pedir(d.caminho, metodo, corpo).then((r) => alvo.postMessage({ ...r, id: d.id }, '*'));
     };
-    window.addEventListener('message', ouvir);
-    return () => window.removeEventListener('message', ouvir);
+    window.addEventListener('message', ouvir); for (const t of fora) window.addEventListener(t, soltar);
+    return () => { window.removeEventListener('message', ouvir); for (const t of fora) window.removeEventListener(t, soltar); };
   }, [abrir, pedir]);
 
   return (
@@ -96,6 +107,10 @@ export function CelularBluetooth({ conteudo: c, itemId, recebido, ativo, enviar 
   const volante = alvos.size === 1 && ['frente', 're', 'esquerda', 'direita'].every((x) => direcao.has(x));
   if (volante && parar && !direcao.has('parar')) direcao.set('parar', parar);
   const lista = [...acoes].filter(([l]) => !volante || ![...direcao.values()].includes(l)), BOTAO = 'border border-[#2b394d] bg-[#19222f] hover:border-[#25b7e0] active:bg-[#25b7e0] active:text-[#06121a]';
+  // Apertar envia a letra da direção; soltar ou sair de cima do botão envia a de parar.
+  const firme = useRef(false), letraParar = direcao.get('parar');
+  const apertar = (letra: string) => { if (firme.current) return; firme.current = true; enviar(letra); };
+  const soltar = () => { if (!firme.current) return; firme.current = false; if (letraParar) enviar(letraParar); };
   const mandar = (e: FormEvent) => { e.preventDefault(); if (linha) { enviar(linha); setLinha(''); } };
   return (
     <section aria-label="Celular">
@@ -106,9 +121,11 @@ export function CelularBluetooth({ conteudo: c, itemId, recebido, ativo, enviar 
           <div className="grid gap-2">
             {volante && <div className="text-center">
               <h3 className="text-lg leading-snug font-bold text-balance text-inherit">{c.nome}</h3>
-              <p className="mt-1 mb-3 text-sm text-[#93a7bd]">Toque em uma seta para andar e no quadrado para parar</p>
+              <p className="mt-1 mb-3 text-sm text-[#93a7bd]">{letraParar ? 'Segure uma seta para andar' : 'As regras do projeto não têm uma letra para parar'}</p>
               <div className="grid auto-rows-[4rem] grid-cols-[repeat(3,4rem)] justify-center gap-2">
-                {(['frente', 'esquerda', 'parar', 'direita', 're'] as const).map((x) => direcao.has(x) && <button key={x} type="button" aria-label={`${direcao.get(x)} ${ROTULO[x]}`} onClick={() => enviar(direcao.get(x)!)} className={`relative grid place-items-center rounded-2xl ${BOTAO}`} style={{ gridArea: LUGAR[x] }}>
+                {(['frente', 'esquerda', 'parar', 'direita', 're'] as const).map((x) => direcao.has(x) && <button key={x} type="button" aria-label={`${direcao.get(x)} ${ROTULO[x]}`} onPointerDown={(e) => { if (e.button) return; if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); apertar(direcao.get(x)!); }}
+                  onPointerUp={soltar} onPointerCancel={soltar} onPointerLeave={soltar} onBlur={soltar} onContextMenu={(e) => e.preventDefault()} onKeyUp={soltar} onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); apertar(direcao.get(x)!); } }}
+                  className={`relative touch-none select-none grid place-items-center rounded-2xl ${BOTAO}`} style={{ gridArea: LUGAR[x] }}>
                   <svg viewBox="0 0 24 24" className="size-6 fill-current" aria-hidden><path d={SETA[x]} /></svg><span className="serigrafia absolute right-2 bottom-1 text-xs" aria-hidden>{direcao.get(x)}</span>
                 </button>)}
               </div>

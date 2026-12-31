@@ -19,7 +19,6 @@ button:active,button.firme{background:#25b7e0;border-color:#25b7e0;color:#06121a
 .cruz button{padding:0;border-radius:18px}.cruz svg{width:28px;height:28px;fill:currentColor;vertical-align:middle;pointer-events:none}
 .frente{grid-area:1/2}.esquerda{grid-area:2/1}.parar{grid-area:2/2}.direita{grid-area:2/3}.re{grid-area:3/2}
 .linha{display:flex;flex-wrap:wrap;gap:8px}label{display:block;margin:20px auto 0;max-width:260px;text-align:center;font-size:.9rem;color:#93a7bd}output{color:#f2f6fa;font-weight:700}input{accent-color:#25b7e0}input[type=range]{display:block;width:100%;height:40px;margin:0}
-.trava{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;margin-top:8px;color:inherit}.trava input{width:22px;height:22px;margin:0}
 dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}`;
 
 /** Desenho de cada comando de direção, em um quadro de 24 por 24. */
@@ -41,21 +40,18 @@ async function enviar(peca,acao,valor){
 }
 const valorDe=s=>{const i=s.querySelector('[type=range]');return i?i.value:''};
 for(const s of document.querySelectorAll('section[data-peca]')){
-  const peca=s.dataset.peca,faixa=s.querySelector('[type=range]'),mostra=s.querySelector('output'),trava=s.querySelector('[type=checkbox]');
-  const parar=()=>{let havia=false;for(const x of s.querySelectorAll('.firme')){x.fim();havia=true}if(havia)enviar(peca,'parar','')};
-  // Desmarcar a trava ou sair da pagina para o veiculo.
-  if(trava){trava.onchange=()=>{if(!trava.checked)parar()};document.addEventListener('visibilitychange',()=>{if(document.hidden)parar()})}
+  const peca=s.dataset.peca,faixa=s.querySelector('[type=range]'),mostra=s.querySelector('output');
   if(faixa)faixa.oninput=()=>{mostra.textContent=faixa.value;if(faixa.dataset.acao)enviar(peca,faixa.dataset.acao,faixa.value)};
   for(const b of s.querySelectorAll('button')){
     const acao=b.dataset.acao;
     if(!b.closest('.cruz')){b.onclick=()=>enviar(peca,acao,b.dataset.valor||valorDe(s));continue}
-    b.fim=()=>{b.classList.remove('firme');clearInterval(b.t);b.t=0};
-    // Com a trava marcada, soltar nao para: so o quadrado, outra seta ou a perda da conexao.
-    const soltar=()=>{if(!b.t||(trava.checked&&acao!=='parar'))return;b.fim();enviar(peca,'parar','')};
-    // Enquanto o comando vale, ele se repete. Sem repeticao, a placa para sozinha.
-    const apertar=()=>{if(b.t)return;for(const x of s.querySelectorAll('.firme'))x.fim();b.classList.add('firme');enviar(peca,acao,valorDe(s));b.t=setInterval(()=>enviar(peca,acao,valorDe(s)),250)};
-    b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);apertar()};
-    b.onpointerup=b.onpointercancel=b.onlostpointercapture=soltar;
+    let t=0;
+    // Enquanto o botao esta firme, o comando se repete. Soltar ou sair de cima dele para.
+    const soltar=()=>{if(!t)return;clearInterval(t);t=0;b.classList.remove('firme');enviar(peca,'parar','')};
+    const apertar=()=>{if(t)return;b.classList.add('firme');enviar(peca,acao,valorDe(s));t=setInterval(()=>enviar(peca,acao,valorDe(s)),250)};
+    b.onpointerdown=e=>{if(e.button)return;if(b.hasPointerCapture(e.pointerId))b.releasePointerCapture(e.pointerId);apertar()};
+    b.onpointerup=b.onpointercancel=b.onpointerleave=soltar;
+    addEventListener('blur',soltar);document.addEventListener('visibilitychange',soltar);
     b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();apertar()}};
     b.onkeyup=b.onblur=soltar;b.oncontextmenu=e=>e.preventDefault();
   }
@@ -75,7 +71,7 @@ export function paginaDeControle(titulo: string, alvos: AlvoPagina[], comLeitura
   const secoes = alvos.map((p) => {
     const numero = p.comandos.find((k) => k.argumento?.tipo === 'numero'), arg = numero?.argumento?.tipo === 'numero' ? numero.argumento : null;
     const corpo = ehTracao(p.comandos)
-      ? [`<div class="cruz">${p.comandos.filter((k) => SETA[k.id]).map((k) => `<button class="${k.id}" data-acao="${k.id}" aria-label="${html(k.nome)}"><svg viewBox="0 0 24 24"><path d="${SETA[k.id]}"/></svg></button>`).join('')}</div>`, ...(arg ? [faixa(arg.nome, arg)] : []), '<label class="trava"><input type="checkbox">Continuar andando ao soltar</label>']
+      ? [`<div class="cruz">${p.comandos.filter((k) => SETA[k.id]).map((k) => `<button class="${k.id}" data-acao="${k.id}" aria-label="${html(k.nome)}"><svg viewBox="0 0 24 24"><path d="${SETA[k.id]}"/></svg></button>`).join('')}</div>`, ...(arg ? [faixa(arg.nome, arg)] : [])]
       : [`<div class="linha">${p.comandos.flatMap((k) => (k.argumento?.tipo === 'opcao' ? Object.keys(k.argumento.opcoes).map((o) => botao(k.id, o, o)) : k.argumento ? [] : [botao(k.id, k.nome)])).join('')}</div>`, ...(arg && numero ? [faixa(arg.nome, arg, numero.id)] : [])];
     return [`<section data-peca="${p.v}">`, ...(volante ? [] : [`<h2>${html(`${p.nome} (${p.ref})`)}</h2>`]), ...corpo, '</section>'];
   });
