@@ -58,4 +58,49 @@ await passo('etapas mostram o que está feito ou com erro, e a ajuda acompanha a
   await page.getByRole('button', { name: 'Ajuda' }).click(); await ajuda.getByRole('button', { name: 'Fechar' }).click(); await ajuda.waitFor({ state: 'hidden' });
 });
 
+await passo('tema claro e escuro: troca, fica guardado e o texto continua legível', async () => {
+  const p = vigiar(await contexto.newPage()), tema = () => p.evaluate('document.documentElement.dataset.tema');
+  await p.setViewportSize({ width: 1366, height: 768 });
+  await p.goto(base); assert.equal(await tema(), 'claro');
+  await p.getByRole('button', { name: 'Tema escuro' }).click(); assert.equal(await tema(), 'escuro');
+  await p.reload(); assert.equal(await tema(), 'escuro');
+  await p.getByRole('button', { name: 'Tema claro' }).waitFor();
+  const id = repositorio.criar(modelo).id, com = `/projetos/${repositorio.criar({ ...modelo, ligacoes: modelo.ligacoes.slice(3) }).id}`;
+  const rotas = ['/', '/projetos', '/turmas', '/placas', '/placas/arduino-uno', '/componentes', '/componentes/dht22', '/sobre', `${com}/verificacao`, `${com}/ligacoes`,
+    ...['ideia', 'componentes', 'componentes?vista=materiais', 'ligacoes', 'ligacoes?vista=3d', 'codigo', 'codigo?vista=funcionamento', 'codigo?vista=gravar', 'simulacao', 'verificacao', 'pcb', 'gabinete', 'documentacao'].map((r) => `/projetos/${id}/${r}`)];
+  const ruins: string[] = [];
+  for (const claro of [false, true]) {
+    if (claro) { await p.goto(base); await p.getByRole('button', { name: 'Tema claro' }).click(); }
+    for (const rota of rotas) {
+      await p.goto(base + rota); await p.locator('h1').first().waitFor({ state: 'attached' }); if (rota.startsWith('/projetos/')) await p.locator('[data-estado=salvo]').waitFor();
+      await p.getByText(/^Abrindo (o código|o 3D|a simulação|a placa|o gabinete)…$/).waitFor({ state: 'detached' });
+      if (rota.endsWith('/simulacao')) { await p.getByRole('button', { name: 'Iniciar' }).click(); await p.locator('[data-tempo]').waitFor(); }
+      await p.waitForTimeout(700);
+      // Contraste de cada texto com o fundo pintado atrás dele. Desenhos em SVG e botões desativados ficam de fora.
+      const r = await p.evaluate(`(() => {
+        const tela = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        const cor = (c) => { tela.clearRect(0, 0, 1, 1); tela.fillStyle = c; tela.fillRect(0, 0, 1, 1); const d = tela.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+        const sobre = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3]));
+        const luz = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        const fora = new Set(), w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (w.nextNode()) {
+          const t = w.currentNode.data.trim(), e = w.currentNode.parentElement;
+          if (!t || e.closest('svg, script, style, option, :disabled, [aria-hidden=true], .sr-only') || !e.checkVisibility({ opacityProperty: true })) continue;
+          const camadas = []; let opaco = true, x = e;
+          for (; x; x = x.parentElement) { const s = getComputedStyle(x); if (s.backgroundImage !== 'none' || Number(s.opacity) < 1) { opaco = false; break; } const c = cor(s.backgroundColor); if (c[3]) camadas.push(c); if (c[3] === 1) break; }
+          if (!opaco) continue;
+          const fundo = camadas.reduceRight((b, a) => sobre(a, b), [255, 255, 255]), texto = sobre(cor(getComputedStyle(e).color), fundo);
+          const [a, b] = [luz(texto), luz(fundo)].sort((m, n) => n - m), k = (a + 0.05) / (b + 0.05);
+          if (k < 4.5) fora.add(t.slice(0, 30) + ' ' + k.toFixed(1));
+        }
+        return [...fora].slice(0, 6);
+      })()`) as string[];
+      if (r.length) ruins.push(`${claro ? 'claro' : 'escuro'} ${rota.replace(id, 'x')}: ${r.join('; ')}`);
+      if (!claro) await foto(`escuro${rota.replace(id, 'x').replace(com, '/erros').replaceAll(/[^a-z0-9]+/g, '-')}`, p);
+    }
+  }
+  await p.close();
+  assert.deepEqual(ruins, []);
+});
+
 await finalizar();

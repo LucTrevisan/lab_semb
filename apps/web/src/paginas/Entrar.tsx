@@ -1,4 +1,4 @@
-import { publico } from '../dados/edicao.ts';
+import { Logo } from '../partes/Logo.tsx';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { mensagem } from '../dados/api.ts';
 import { escola, type Usuario } from '../dados/escola.ts';
@@ -8,12 +8,12 @@ export function useEnvio() {
   const enviar = (f: () => Promise<void>) => async (e?: FormEvent) => { e?.preventDefault(); setErro(''); setOcupado(true); try { await f(); } catch (x) { setErro(mensagem(x)); } finally { setOcupado(false); } };
   return { erro, setErro, ocupado, enviar };
 }
-export const Erro = ({ children }: { children: string }) => (children ? <p role="alert" className="whitespace-pre-wrap text-fio-positivo">{children}</p> : null);
+export const Erro = ({ children }: { children: string }) => (children ? <p role="alert" className="whitespace-pre-wrap text-erro">{children}</p> : null);
 function Tela({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <main className="grid min-h-dvh place-items-center bg-manta p-4">
-      <title>{`${titulo} - lab_IoT`}</title>
-      <div className="w-full max-w-md rounded-md border border-linha bg-folha p-6"><img src={publico('logo.png')} alt="lab_IoT" width={297} height={93} className="mb-5 h-14 w-auto" /><h1>{titulo}</h1>{children}</div>
+      <title>{`${titulo} - Lab IoT`}</title>
+      <div className="w-full max-w-md rounded-md border border-linha bg-folha p-6"><Logo alt="Lab IoT" className="mb-5 h-14 w-auto" /><h1>{titulo}</h1>{children}</div>
     </main>
   );
 }

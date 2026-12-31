@@ -20,7 +20,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   useEffect(() => { if (perdida && temUsuario) dialogo.current?.showModal(); }, [perdida, temUsuario]);
   const valor = useMemo<Sessao | null>(() => estado && { ...estado, professor: estado.usuario?.papel === 'professor', atualizar, sair: async () => { await escola.sair(); window.location.assign(import.meta.env.BASE_URL); } }, [estado, atualizar]);
 
-  if (erro) return <main className="mx-auto mt-24 max-w-md p-6"><h1>O lab_IoT não carregou</h1><p className="my-4">{erro}</p><button type="button" className="botao botao-principal" onClick={() => void atualizar()}>Tentar de novo</button></main>;
+  if (erro) return <main className="mx-auto mt-24 max-w-md p-6"><h1>O Lab IoT não carregou</h1><p className="my-4">{erro}</p><button type="button" className="botao botao-principal" onClick={() => void atualizar()}>Tentar de novo</button></main>;
   if (!valor || !estado) return <p className="p-8">Carregando…</p>;
   // Alguém criou a primeira conta enquanto esta página estava aberta.
   if ((estado.contas || perdida) && !estado.usuario) return <Entrar aoEntrar={(u) => { setPerdida(false); setEstado({ contas: true, usuario: u, precisaCodigo: false }); }} />;
@@ -29,7 +29,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     <Ctx value={valor}>
       {children}
       {/* A página continua aberta por baixo, para não perder o que ainda não foi salvo. */}
-      <dialog ref={dialogo} aria-label="Entrar de novo" onCancel={(e) => e.preventDefault()} className="m-auto w-full max-w-md rounded-md bg-folha p-6 text-tinta backdrop:bg-tinta/60">
+      <dialog ref={dialogo} aria-label="Entrar de novo" onCancel={(e) => e.preventDefault()} className="m-auto w-full max-w-md rounded-md bg-folha p-6 text-tinta backdrop:bg-veu">
         {perdida && <Entrar curto aoEntrar={(u: Usuario) => { if (u.id !== estado.usuario?.id) { window.location.assign(import.meta.env.BASE_URL); return; } setPerdida(false); dialogo.current?.close(); }} />}
       </dialog>
     </Ctx>

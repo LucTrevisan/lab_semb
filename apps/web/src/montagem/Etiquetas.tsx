@@ -45,7 +45,7 @@ export function Etiquetas({ ref, montagem, pecaId, visivel, aoSelecionar }: { re
       </svg>
       {montagem.pecas.map((p) => (
         <button key={p.id} type="button" data-etiqueta={p.id} aria-pressed={p.id === pecaId} onClick={() => aoSelecionar(p.id)}
-          className="pointer-events-auto absolute top-0 left-0 flex h-6 max-w-28 items-center gap-1.5 rounded-sm bg-tinta px-2 text-xs text-white hover:bg-mascara aria-pressed:bg-multimetro aria-pressed:text-tinta sm:max-w-52">
+          className="pointer-events-auto absolute top-0 left-0 flex h-6 max-w-28 items-center gap-1.5 rounded-sm bg-marinho px-2 text-xs text-white hover:bg-acao aria-pressed:bg-multimetro aria-pressed:text-marinho sm:max-w-52">
           {p.id === PLACA ? <span className="truncate font-semibold">{montagem.placa!.nome}</span> : <><strong className="serigrafia">{p.ref}</strong><span className="truncate max-sm:hidden">{p.componente!.nome}</span></>}
         </button>
       ))}

@@ -110,7 +110,7 @@ function solta(b: Molde, p: PecaMontada, c: Componente, v: Record<string, string
           b.bloco(amarelo, w * 0.13, h * 0.12, 0, w * 0.1, h * 0.76, d * 0.72, { chanfro: 0.1 });
           b.em(w * 0.16, h / 2, 0, 0, () => { b.torno(mat.escovado(b), 0, 0, [[0, R * 0.86], [w * 0.28, R * 0.86], [w * 0.3, R * 0.78]]); b.cilindro(branco, 0, w * 0.3, 0, R * 0.9, 0.5, 0.06); b.cilindro(mat.lata(b), 0, w * 0.3 + 0.5, 0, 0.5, 0.5); }, 0, -90);
           b.bloco(b.acervo.material('brilhante', '#f3f5f4', 0.55), w * 0.24, h * 0.03, 0, 1.6, h * 0.94, d * 0.86, { r: 0.4 });
-          b.em(-w * 0.34, h / 2, -d / 2 - 1.8, 0, () => { b.cilindro(branco, 0, 0, 0, 2.1, d + 3.6, 0.1, true); b.bloco(b.acervo.material('fosco', '#aeb6b9'), 0, d + 3.6, 0, 0.5, 0.01, 1.2); }, 90);
+          b.em(-w * 0.34, h / 2, -d / 2 - 1.8, 0, () => b.movel('giro', (b) => { b.cilindro(branco, 0, 0, 0, 2.1, d + 3.6, 0.1, true); b.bloco(b.acervo.material('fosco', '#4e565a'), 0, d + 3.6, 0, 0.5, 0.01, 1.7); }), 90);
           for (const [x, z] of [[-w * 0.45, -d * 0.36], [-w * 0.45, d * 0.36], [w * 0.05, -d * 0.36], [w * 0.05, d * 0.36]] as const) { b.cilindro(mat.lata(b), x, h, z, 0.9, 0.14, 0.05); b.bloco(b.acervo.material('fosco', '#4e565a'), x, h + 0.142, z, 0.6, 0.003, 0.12); }
           for (const q of [-1, 1]) b.bloco(b.acervo.material('metal', '#c98d4b'), w * 0.42, h / 2 + q * 0.9, -R * 0.55, 0.5, 0.1, 0.9);
         } else {
@@ -125,7 +125,7 @@ function solta(b: Molde, p: PecaMontada, c: Componente, v: Record<string, string
         b.bloco(azul, 0, 0, 0, w * 0.97, y, d * 0.98, { r: 0.14, chanfro: 0.05, fundo: true }); b.bloco(azul, 0, y * 0.72, 0, w * 1.42, 0.95, d * 0.98, { r: 0.2, chanfro: 0.04, fundo: true });
         for (const q of [-1, 1]) { b.cilindro(b.acervo.material('fosco', '#0f2850'), q * w * 0.62, y * 0.72 + 0.952, 0, 0.8, 0.004); }
         b.cilindro(azul, -w * 0.24, y, 0, d * 0.96, h * 0.13, 0.05); b.cilindro(azul, w * 0.02, y, 0, d * 0.5, h * 0.13, 0.05); b.cilindro(b.acervo.material('metal', '#d6b25a'), -w * 0.24, y + h * 0.13, 0, 1.85, 0.6);
-        b.em(-w * 0.24, y + h * 0.13 + 0.45, 0, 24, () => { b.cilindro(branco, 0, 0, 0, 2.7, 0.62, 0.06); b.bloco(branco, 3, 0.12, 0, 7, 0.45, 1.45, { r: 0.72, chanfro: 0.06, fundo: true }); for (let i = 0; i < 5; i++) b.cilindro(b.acervo.material('fosco', '#7b8488'), 2.4 + i * 0.85, 0.572, 0, 0.34, 0.004); b.cilindro(mat.lata(b), 0, 0.62, 0, 1.1, 0.16, 0.05); });
+        b.em(-w * 0.24, y + h * 0.13 + 0.45, 0, 0, () => b.movel('giro', (b) => { b.cilindro(branco, 0, 0, 0, 2.7, 0.62, 0.06); b.bloco(branco, 3, 0.12, 0, 7, 0.45, 1.45, { r: 0.72, chanfro: 0.06, fundo: true }); for (let i = 0; i < 5; i++) b.cilindro(b.acervo.material('fosco', '#7b8488'), 2.4 + i * 0.85, 0.572, 0, 0.34, 0.004); b.cilindro(mat.lata(b), 0, 0.62, 0, 1.1, 0.16, 0.05); }));
         b.em(0, y * 0.36, -d * 0.4905, 0, () => b.face(b.acervo.pintado('servo', w * 0.8, y * 0.5, 50, (t) => { t.fundo('#17191b', 0.35); t.texto(0, 0.7, 'SG90', 1.25); t.texto(0, -0.9, 'MICRO SERVO 9 g', 0.5); }), 0, 0, 0, w * 0.8, y * 0.5), -90);
         cabos(0.8); topo = h * 1.02; break;
       }
@@ -157,13 +157,13 @@ function solta(b: Molde, p: PecaMontada, c: Componente, v: Record<string, string
           pecas: () => {
             b.bloco(b.acervo.material('plastico', '#1f63c0'), 0, 0, d * 0.09, 6.1, 6, 7.5, { r: 0.12, chanfro: 0.12 });
             b.face(b.acervo.pintado('rele', 5.6, 7, 60, (t) => { t.fundo('#1f63c0', 0.42); t.contorno(0, 0, 5.3, 6.7, '#dfe8f2', 0.06); t.texto(0, 2.1, 'RELÉ 5 V CC', 0.66); t.texto(0, 0.4, '10 A  250 V~', 0.6); t.texto(0, -0.8, '10 A  30 V CC', 0.6); t.texto(0, -2.3, 'SPDT', 0.6); }), 0, 6.004, d * 0.09, 5.6, 7);
-            chip(b, [-2.2, 0, -d * 0.22], 1.8, 1.8, { pernas: 2, h: 0.95, texto: 'OPTO' }); ledSmd(b, [3, 0, -d * 0.24], '#d8342c'); ledSmd(b, [4, 0, -d * 0.24], '#2f9e55'); passivos(b, [[0.6, -d * 0.22], [1.4, -d * 0.22], [2.2, -d * 0.22]]); chip(b, [0.8, 0, -d * 0.3], 1.1, 0.5, { pernas: 3, h: 0.4 });
+            chip(b, [-2.2, 0, -d * 0.22], 1.8, 1.8, { pernas: 2, h: 0.95, texto: 'OPTO' }); ledSmd(b, [3, 0, -d * 0.24], '#d8342c'); ledSmd(b, [4, 0, -d * 0.24], '#2f9e55'); passivos(b, [[0.6, -d * 0.22], [1.4, -d * 0.22], [2.2, -d * 0.22]]); chip(b, [0.8, 0, -d * 0.3], 1.1, 0.5, { pernas: 3, h: 0.4 }); b.marca('luz', 3, 0.3, -d * 0.24);
           } }, 1.6); topo = 7.8; break;
       case 'lcd':
         deitado({ cor: '#1f6a3f', silk: (t) => { furos4(t, l, 0.55); for (let i = 0; i < 16; i++) t.ilha(-w / 2 + 3 + i, d / 2 - 0.65, 0.32); },
           pecas: () => {
             b.corpo(mat.preto(b), 0, -d * 0.02, w * 0.9, d * 0.68, 0.1, [[0, 0], [2.5, 0], [2.7, 0.2], [2.7, 1.5], [2.5, 1.65]], { topo: false });
-            b.face(b.acervo.pintado('lcd', w * 0.9 - 3.3, d * 0.68 - 3.3, 60, (t) => { t.fundo('#93ad22', 0.12); const [W, D] = [w * 0.9 - 3.3, d * 0.68 - 3.3], a = (W - 1.2) / 16; for (let i = 0; i < 16; i++) for (const q of [-1, 1]) t.ret((i - 7.5) * a, q * D * 0.21, a * 0.82, D * 0.35, '#879f1c', 0, 0.12); }), 0, 2.5, -d * 0.02, w * 0.9 - 3.3, d * 0.68 - 3.3);
+            b.face(b.acervo.pintado(`lcd ${p.id}`, w * 0.9 - 3.3, d * 0.68 - 3.3, 60, (t) => { t.fundo('#93ad22', 0.12); const [W, D] = [w * 0.9 - 3.3, d * 0.68 - 3.3], a = (W - 1.2) / 16; for (let i = 0; i < 16; i++) for (const q of [-1, 1]) t.ret((i - 7.5) * a, q * D * 0.21, a * 0.82, D * 0.35, '#879f1c', 0, 0.12); }), 0, 2.5, -d * 0.02, w * 0.9 - 3.3, d * 0.68 - 3.3);
             b.face(b.acervo.material('vidro', '#ffffff', 0.1), 0, 2.62, -d * 0.02, w * 0.9 - 3, d * 0.68 - 3);
           } }, 3.2); b.bloco(b.acervo.material('borda', '#17191c'), 0, 1.6, -d * 0.1, 16, 0.5, 7.2); topo = 6; break;
       case 'pir':
@@ -187,7 +187,7 @@ function solta(b: Molde, p: PecaMontada, c: Componente, v: Record<string, string
       case 'fita-led': {
         const n = Math.min(16, Number.parseInt(v.quantidade ?? '8', 10) || 8);
         pcb(b, 'fita', w, d, '#e9edec', 0.62, (t) => { for (let i = 0; i < n; i++) { t.ret((i - (n - 1) / 2) * (w / n) + w / n / 2, 0.9, 0.5, 0.5, '#d9b061', 1, 0.3); t.ret((i - (n - 1) / 2) * (w / n) + w / n / 2, -0.9, 0.5, 0.5, '#d9b061', 1, 0.3); } }, 0.1);
-        for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * (w / n), a = Math.min(1.97, w / n - 0.6); b.corpo(branco, x, 0, a, a, 0.08, [[0.62, 0], [1.2, 0], [1.2, 0.16], [1.02, 0.26]], { topo: false }); b.cilindro(b.acervo.material('lente', '#efe3b0'), x, 1.02, 0, a * 0.72, 0.03); b.bloco(mat.chip(b), x + 0.1, 1.05, 0, 0.22, 0.02, 0.35); for (const q of [-1, 1]) for (const r of [-1, 1]) b.bloco(mat.solda(b), x + q * a * 0.52, 0.62, r * a * 0.28, 0.2, 0.14, 0.34, { chanfro: 0.04 }); smd(b, [x + w / n / 2, 0.62, 0], 'c', 90, 0.8); }
+        for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * (w / n), a = Math.min(1.97, w / n - 0.6); b.corpo(branco, x, 0, a, a, 0.08, [[0.62, 0], [1.2, 0], [1.2, 0.16], [1.02, 0.26]], { topo: false }); b.cilindro(b.acervo.material('lente', '#efe3b0'), x, 1.02, 0, a * 0.72, 0.03); b.marca(`luz ${i}`, x, 1.3, 0); b.bloco(mat.chip(b), x + 0.1, 1.05, 0, 0.22, 0.02, 0.35); for (const q of [-1, 1]) for (const r of [-1, 1]) b.bloco(mat.solda(b), x + q * a * 0.52, 0.62, r * a * 0.28, 0.2, 0.14, 0.34, { chanfro: 0.04 }); smd(b, [x + w / n / 2, 0.62, 0], 'c', 90, 0.8); }
         for (const q of sinais) solda(b, [q.x, 0.62, -d / 2 + 0.45], 0.36); cabos(0.75, -d / 2 + 0.45); topo = 1.6; break;
       }
       default: { const m = MODULOS[c.id] ?? GENERICO(c); deitado(m, 1.5); topo = Math.max(h, c.id === 'l298n' ? 11.2 : c.id === 'mq2' ? 7.4 : 3); }
@@ -246,11 +246,11 @@ function encaixada(b: Molde, p: PecaMontada, c: Componente, v: Record<string, st
       for (const [i, q] of furos.entries()) { const alvo = (i - (furos.length - 1) / 2) * (rgb ? 0.42 : 0.7), zq = -q.y; b.tubo(estanho, [[q.x, fundo, zq], [q.x, 0.35, zq], [cx + alvo, 1.1, cz], [cx + alvo, y + 0.9, cz]], 0.09, 8); }
       b.bloco(mat.lata(b), cx - 0.2, y + 0.8, cz, 0.5, 0.45, 0.22, { chanfro: 0.08 }); b.bloco(mat.lata(b), cx + 0.3, y + 0.8, cz, 0.16, 0.5, 0.2, { chanfro: 0.04 }); b.cilindro(b.acervo.material('lente', rgb ? '#fff4c8' : cor), cx - 0.2, y + 1.25, cz, 0.24, 0.05);
       const D = Array.from({ length: 8 }, (_, i): [number, number] => { const a = (i / 7) * (Math.PI / 2); return [y + h - R + Math.sin(a) * R, Math.cos(a) * R]; });
-      b.torno(lente, cx, cz, [[y, R * 1.12], [y + 0.4, R * 1.12], [y + 0.42, R], ...D]); topo = y + h; break;
+      b.torno(lente, cx, cz, [[y, R * 1.12], [y + 0.4, R * 1.12], [y + 0.42, R], ...D]); b.marca('luz', cx, y + h - R, cz); topo = y + h; break;
     }
     case 'buzzer': {
       const R = w / 2; cadaFuro(0.4); b.torno(b.acervo.material('plastico', '#16191b'), cx, cz, [[0.15, R], [0.15 + h - 0.12, R], [0.15 + h, R - 0.12], [0.15 + h, 0.62], [0.15 + h - 0.5, 0.52]], false);
-      b.face(b.acervo.pintado('buzzer', R * 1.7, R * 1.7, 60, (t) => { t.fundo('#16191b', 0.4); t.circulo(0, 0, 0.5, '#050606', 0, 1); t.texto(-R * 0.52, 0, '+', 0.95); t.anel(0, 0, 0.62, '#2d3235', 0.08); }), cx, 0.153 + h, cz, R * 1.7, R * 1.7, R * 0.85); topo = 0.2 + h; break;
+      b.face(b.acervo.pintado('buzzer', R * 1.7, R * 1.7, 60, (t) => { t.fundo('#16191b', 0.4); t.circulo(0, 0, 0.5, '#050606', 0, 1); t.texto(-R * 0.52, 0, '+', 0.95); t.anel(0, 0, 0.62, '#2d3235', 0.08); }), cx, 0.153 + h, cz, R * 1.7, R * 1.7, R * 0.85); b.marca('som', cx, 0.3 + h, cz); topo = 0.2 + h; break;
     }
     case 'capacitor-eletrolitico': { cadaFuro(0.4); const menos = p.pernas.find((q) => q.pino === '-')!; eletrolitico(b, [cx, 0.1, cz], w, h, '#1f3f77', '#cdd9e6', menos.x > cx ? 0 : 180); topo = 0.1 + h; break; }
     case 'capacitor-ceramico': {
@@ -315,7 +315,7 @@ function encaixada(b: Molde, p: PecaMontada, c: Componente, v: Record<string, st
         } }, h); break;
     case 'oled':
       topo = emPe({ cor: '#1b3f86', silk: (t, l) => furos4(t, l, 0.42, true), pecas: ({ d: alt }) => {
-        const D = alt * 0.7, W = w * 0.985, z = alt * 0.02; b.bloco(b.acervo.material('vidro', '#0a0d0f'), 0, 0, z, W, 0.5, D, { chanfro: 0.03 }); b.face(b.acervo.pintado('oled', W, D, 50, (t) => { t.fundo('#0a0d0f', 0.05); t.ret(0, D * 0.09, W * 0.86, D * 0.66, '#101a24', 0, 0.05); t.ret(0, -D * 0.42, W * 0.36, D * 0.1, '#8d6a35', 0, 0.3); }), 0, 0.502, z, W, D);
+        const D = alt * 0.7, W = w * 0.985, z = alt * 0.02; b.bloco(b.acervo.material('vidro', '#0a0d0f'), 0, 0, z, W, 0.5, D, { chanfro: 0.03 }); b.face(b.acervo.pintado(`oled ${p.id}`, W, D, 50, (t) => { t.fundo('#0a0d0f', 0.05); t.ret(0, D * 0.09, W * 0.86, D * 0.66, '#101a24', 0, 0.05); t.ret(0, -D * 0.42, W * 0.36, D * 0.1, '#8d6a35', 0, 0.3); }), 0, 0.502, z, W, D);
         b.bloco(b.acervo.material('plastico', '#8a5a26'), 0, 0.02, -alt * 0.36, w * 0.36, 0.06, alt * 0.06);
       } }, h); break;
     default: topo = emPe(MODULOS[c.id] ?? GENERICO(c), h);

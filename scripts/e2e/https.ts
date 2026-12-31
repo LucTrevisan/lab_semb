@@ -12,7 +12,7 @@ const servidor = spawn(process.execPath, ['--disable-warning=ExperimentalWarning
 });
 let navegador;
 try {
-  await new Promise<void>((ok, falha) => { servidor.stdout.on('data', (d) => { if (String(d).includes('lab_IoT em')) ok(); }); servidor.once('exit', () => falha(new Error('O servidor não abriu.'))); setTimeout(() => falha(new Error('O servidor demorou.')), 20_000).unref(); });
+  await new Promise<void>((ok, falha) => { servidor.stdout.on('data', (d) => { if (String(d).includes('Lab IoT em')) ok(); }); servidor.once('exit', () => falha(new Error('O servidor não abriu.'))); setTimeout(() => falha(new Error('O servidor demorou.')), 20_000).unref(); });
   navegador = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
   // A confiança no certificado é conferida em apps/server/test/https.test.ts; aqui o Chrome não o tem instalado.
   const c = await navegador.newContext({ ignoreHTTPSErrors: true, locale: 'pt-BR' }), p = await c.newPage(); c.setDefaultTimeout(8000);

@@ -20,7 +20,7 @@ export function Confirmar({ aberto, titulo, texto, botao, aoConfirmar, aoFechar 
   const d = useRef<HTMLDialogElement>(null);
   useEffect(() => { if (aberto) d.current?.showModal(); else d.current?.close(); }, [aberto]);
   return (
-    <dialog ref={d} aria-label={titulo} onClose={aoFechar} className="m-auto max-w-md rounded-md bg-folha p-6 text-tinta backdrop:bg-tinta/60">
+    <dialog ref={d} aria-label={titulo} onClose={aoFechar} className="m-auto max-w-md rounded-md bg-folha p-6 text-tinta backdrop:bg-veu">
       <h2>{titulo}</h2><p className="mt-2 mb-5">{texto}</p>
       <form method="dialog" className="flex flex-wrap justify-end gap-2"><button className="botao">Cancelar</button><button className="botao botao-perigo" onClick={aoConfirmar}>{botao}</button></form>
     </dialog>

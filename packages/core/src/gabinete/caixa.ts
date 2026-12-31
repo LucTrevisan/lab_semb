@@ -23,7 +23,9 @@ export interface Gabinete {
 }
 export type ResultadoGabinete = { ok: true; gabinete: Gabinete } | { ok: false; motivo: string };
 
-const POSTE = 7, FURO_POSTE = 2.6, PLACA_MM = 1.6, UNO_ABAIXO = 11, MOLDURA = 3;
+/** Lado do poste de cada canto, onde entra o parafuso da tampa. */
+export const POSTE = 7;
+const FURO_POSTE = 2.6, PLACA_MM = 1.6, UNO_ABAIXO = 11, MOLDURA = 3;
 export const MESAS = [{ nome: 'Bambu Lab A1 mini', x: 180, y: 180, z: 180 }, { nome: 'Bambu Lab A1, P1 e X1', x: 256, y: 256, z: 250 }, { nome: 'Mesa de 220 mm', x: 220, y: 220, z: 240 }];
 
 export function localPadrao(k: Componente): Local {

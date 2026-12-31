@@ -18,10 +18,10 @@ async function paraBytes(c: HTMLCanvasElement, tipo: Imagem['tipo']): Promise<Im
   const b = await new Promise<Blob>((ok, falha) => c.toBlob((x) => (x ? ok(x) : falha(new Error('O navegador não gerou a imagem.'))), `image/${tipo}`, 0.9));
   return { dados: new Uint8Array(await b.arrayBuffer()), tipo, w: c.width, h: c.height };
 }
-function foraDaTela(w: number, h: number) { const d = document.createElement('div'); d.style.cssText = `position:fixed;left:-20000px;top:0;width:${w}px;height:${h}px`; d.setAttribute('aria-hidden', 'true'); document.body.append(d); return d; }
+function foraDaTela(w: number, h: number) { const d = document.createElement('div'); d.className = 'papel'; d.style.cssText = `position:fixed;left:-20000px;top:0;width:${w}px;height:${h}px`; d.setAttribute('aria-hidden', 'true'); document.body.append(d); return d; }
 
 const COPIAR = ['fill', 'stroke', 'font-size', 'font-weight', 'font-stretch', 'font-variant-numeric'];
-/** Desenha uma vista do lab_IoT em PNG, do mesmo jeito que aparece na tela. */
+/** Desenha uma vista do Lab IoT em PNG, do mesmo jeito que aparece na tela. */
 async function fotografarSvg(vista: ReactNode): Promise<Imagem> {
   const area = foraDaTela(1200, 800), raiz = createRoot(area);
   try {

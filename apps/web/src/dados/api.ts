@@ -22,7 +22,7 @@ export async function pedir<T>(metodo: string, url: string, corpo?: unknown, sin
       ...(corpo === undefined ? {} : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }),
     });
   } catch {
-    throw new Error('Sem resposta do servidor. Verifique se o lab_IoT está em execução e se há conexão com a rede.');
+    throw new Error('Sem resposta do servidor. Verifique se o Lab IoT está em execução e se há conexão com a rede.');
   }
   if (r.status === 204) return undefined as T;
   const dados = await r.json().catch(() => null) as { codigo?: string; mensagem?: string } | null;

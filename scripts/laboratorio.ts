@@ -1,4 +1,4 @@
-// Abre o lab_IoT para a rede do laboratório, com HTTPS. Requer "npm run build" antes.
+// Abre o Lab IoT para a rede do laboratório, com HTTPS. Requer "npm run build" antes.
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 

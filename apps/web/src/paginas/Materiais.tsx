@@ -49,7 +49,7 @@ export function Materiais({ conteudo: c, alterar }: PropsAba) {
                   <td className="py-1 pr-3">
                     <input type="number" min={0} max={9999} aria-label={`Quantidade de ${l.descricao} ${l.especificacao}`} className="campo w-20 px-2 print:border-0" value={l.quantidade}
                       onChange={(e) => { const n = e.target.valueAsNumber; if (Number.isInteger(n) && n >= 0 && n <= 9999) alterar((x) => ajustarMaterial(x, l, { quantidade: n }), `qtd${l.id}`); }} />
-                    {!l.extra && l.quantidade < l.usadas && <span className="block text-sm text-fio-positivo">menos que o projeto usa</span>}
+                    {!l.extra && l.quantidade < l.usadas && <span className="block text-sm text-erro">menos que o projeto usa</span>}
                   </td>
                   <td className="py-1 pr-3"><CampoPreco key={l.precoCentavos} linha={l} aoMudar={(precoCentavos) => alterar((x) => ajustarMaterial(x, l, { precoCentavos }))} /></td>
                   <td className="py-1 pr-3 tabular-nums">{l.precoCentavos === null ? '' : formatarPreco(l.precoCentavos * l.quantidade)}</td>
@@ -79,9 +79,9 @@ function CampoPreco({ linha, aoMudar }: { linha: LinhaMaterial; aoMudar: (v: num
   const [texto, setTexto] = useState(linha.precoCentavos === null ? '' : formatarPreco(linha.precoCentavos));
   const lido = lerPreco(texto);
   return <>
-    <input inputMode="decimal" aria-label={`Preço de ${linha.descricao} ${linha.especificacao}`} aria-invalid={lido === undefined} className="campo w-28 px-2 aria-[invalid=true]:border-fio-positivo print:border-0" placeholder="0,00" value={texto}
+    <input inputMode="decimal" aria-label={`Preço de ${linha.descricao} ${linha.especificacao}`} aria-invalid={lido === undefined} className="campo w-28 px-2 aria-[invalid=true]:border-erro print:border-0" placeholder="0,00" value={texto}
       onChange={(e) => setTexto(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }}
       onBlur={() => { if (lido !== undefined && lido !== linha.precoCentavos) aoMudar(lido); }} />
-    {lido === undefined && <span className="block text-sm text-fio-positivo">use o formato 12,50</span>}
+    {lido === undefined && <span className="block text-sm text-erro">use o formato 12,50</span>}
   </>;
 }

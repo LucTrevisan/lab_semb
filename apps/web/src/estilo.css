@@ -11,6 +11,22 @@
   --color-linha: #dce4ee;
   --color-mascara: #0b63b6;
   --color-mascara-clara: #084b8c;
+  /* Fundo dos botões cheios, sempre com texto branco. */
+  --color-acao: #0b63b6;
+  --color-acao-forte: #084b8c;
+  --color-marinho: #14294b;
+  --color-caixa: #ffffff;
+  --color-borda-campo: #8a99b0;
+  --color-realce: #e6f1fb;
+  --color-veu: rgb(20 41 75 / 0.6);
+  --color-ok: #2f7a41;
+  --color-ok-fundo: #d9f0df;
+  --color-ok-forte: #1f5c2e;
+  --color-alerta: #8a5a00;
+  --color-aviso-fundo: #fff8e1;
+  --color-erro: #c62f26;
+  --color-mais: #dff1e4;
+  --color-menos: #fbe3e1;
   --color-ciano: #08bfe0;
   --color-multimetro: #f2b705;
   --radius: 0.5rem;
@@ -22,6 +38,24 @@
 }
 
 @layer base {
+  :root { color-scheme: light; --cod-palavra: #14294b; --cod-texto: #7a4a00; --cod-numero: #8a1f5c; --cod-diretiva: #1d6b4f; --cod-linha: #eef4fb; --cod-selecao: #cfe0f5; }
+  /* Tema escuro: só na tela. A impressão sai sempre clara. */
+  @media screen {
+    :root[data-tema='escuro'] {
+      color-scheme: dark;
+      --color-manta: #0e1726; --color-folha: #17233a; --color-caixa: #111c30; --color-tinta: #e6edf7; --color-grafite: #a6b5cc; --color-linha: #2e3f5c;
+      --color-mascara: #74b8f7; --color-mascara-clara: #a6d2fb; --color-acao: #1c6cbf; --color-acao-forte: #15589e; --color-borda-campo: #6d7f9d; --color-realce: #1d3759; --color-veu: rgb(3 8 16 / 0.7);
+      --color-ok: #6fcf8f; --color-ok-fundo: #1c4430; --color-ok-forte: #b4ebc6; --color-alerta: #f0bd55; --color-aviso-fundo: #33290f; --color-erro: #ff9a92; --color-mais: #17402b; --color-menos: #4d2226;
+      --cod-palavra: #8cc6ff; --cod-texto: #f0c27a; --cod-numero: #f2a3cf; --cod-diretiva: #7fd6b4; --cod-linha: #1a2942; --cod-selecao: #2b4d7a;
+    }
+  }
+  /* Papel: desenhos técnicos e documentos ficam claros nos dois temas. O preto do GND precisa de fundo branco. */
+  .papel {
+    color-scheme: light; color: #14294b;
+    --color-manta: #f4f7fb; --color-folha: #ffffff; --color-caixa: #ffffff; --color-tinta: #14294b; --color-grafite: #53637d; --color-linha: #dce4ee;
+    --color-mascara: #0b63b6; --color-mascara-clara: #084b8c; --color-acao: #0b63b6; --color-acao-forte: #084b8c; --color-borda-campo: #8a99b0; --color-realce: #e6f1fb;
+    --color-ok: #2f7a41; --color-alerta: #8a5a00; --color-aviso-fundo: #fff8e1; --color-erro: #c62f26;
+  }
   html { background: var(--color-manta); color: var(--color-tinta); }
   body { font-size: 0.9375rem; line-height: 1.5; }
   h1, h2, h3 { font-weight: 650; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
@@ -33,12 +67,12 @@
 
 @layer components {
   .botao { @apply inline-flex items-center justify-center gap-2 rounded border border-linha bg-folha px-3.5 min-h-10 font-medium whitespace-nowrap transition-colors hover:border-mascara hover:bg-manta disabled:pointer-events-none disabled:opacity-50; }
-  .botao-principal { @apply border-mascara bg-mascara text-white hover:border-mascara-clara hover:bg-mascara-clara; }
+  .botao-principal { @apply border-acao bg-acao text-white hover:border-acao-forte hover:bg-acao-forte; }
   .botao-perigo { @apply border-fio-positivo bg-fio-positivo text-white hover:border-fio-positivo hover:bg-[#9f231b]; }
   .botao-icone { @apply inline-grid size-10 place-items-center rounded text-grafite transition-colors hover:bg-manta hover:text-mascara; }
-  .campo { @apply w-full rounded border border-[#8a99b0] bg-white px-3 min-h-10 placeholder:text-grafite hover:border-mascara aria-invalid:border-fio-positivo; }
+  .campo { @apply w-full rounded border border-borda-campo bg-caixa px-3 min-h-10 placeholder:text-grafite hover:border-mascara aria-invalid:border-erro; }
   .painel { @apply rounded-md border border-linha bg-folha p-5; }
-  .aviso { @apply rounded border border-multimetro bg-[#fff8e1] p-3; }
+  .aviso { @apply rounded border border-multimetro bg-aviso-fundo p-3; }
   .link { @apply font-medium text-mascara underline underline-offset-3 hover:text-mascara-clara; }
 }
 
@@ -52,3 +86,8 @@
   .painel-impressao { padding: 0 !important; border: 0 !important; background: #fff; }
   ::placeholder { color: transparent; }
 }
+
+/* Trilha que se desenha do começo ao fim. O traço tem comprimento 1, dado por pathLength. */
+.percorrer { stroke-dasharray: 1; animation: percorrer 650ms ease-out both; }
+@keyframes percorrer { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .percorrer { animation: none; } }

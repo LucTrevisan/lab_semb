@@ -30,6 +30,8 @@ export interface RetratoPeca {
   /** null: a peça não depende de alimentação própria. */
   alimentacao: 'ok' | 'sem' | 'baixa' | 'alta' | null;
   estado: EstadoPeca | null;
+  /** Quantas vezes o programa conversou com a peça, por I2C, SPI ou biblioteca, desde o início. */
+  acessos: number;
 }
 export interface RetratoPino {
   gpio: number; nome: string; usadoPor: string;

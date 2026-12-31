@@ -42,7 +42,7 @@ function criarAutoridade(nome: string, maquina: string) {
 }
 function criarServidor(autoridade: { chave: string; cert: string }, nomes: string[], ips: string[]) {
   const { publicKey, privateKey } = par(), ca = new X509Certificate(autoridade.cert), assina = createPrivateKey(autoridade.chave);
-  return { chave: pem(privateKey), cert: certificado({ titular: 'lab_IoT', emissor: ca.subject.replace(/^CN=/, ''), publica: publicKey, assina, dias: 390, extensoes: [
+  return { chave: pem(privateKey), cert: certificado({ titular: 'Lab IoT', emissor: ca.subject.replace(/^CN=/, ''), publica: publicKey, assina, dias: 390, extensoes: [
     extensao('551d13', true, seq()), extensao('551d0f', true, der(3, Buffer.from([7, 0x80]))), extensao('551d25', false, seq(oid('2b06010505070301'))),
     extensao('551d23', false, seq(der(0x80, chaveId(createPublicKey(ca.publicKey.export({ type: 'spki', format: 'pem' })))))),
     extensao('551d11', false, seq(...nomes.map((n) => der(0x82, Buffer.from(n))), ...ips.map((i) => der(0x87, ipv4(i))))),
@@ -56,7 +56,7 @@ export interface Tls { key: string; cert: string; autoridade: string; nomes: str
 export function prepararTls(pasta: string, extras: string[] = [], ips = enderecosDaRede(), maquina = hostname().toLowerCase()): Tls {
   mkdirSync(pasta, { recursive: true });
   const arq = (n: string) => join(pasta, n), ler = (n: string) => readFileSync(arq(n), 'utf8'), gravar = (n: string, t: string, mode = 0o600) => writeFileSync(arq(n), t, { mode });
-  if (!existsSync(arq('autoridade.key')) || !existsSync(arq('autoridade.crt'))) { const a = criarAutoridade(`lab_IoT ${maquina} ${randomBytes(3).toString('hex')}`, maquina); gravar('autoridade.key', a.chave); gravar('autoridade.crt', a.cert, 0o644); }
+  if (!existsSync(arq('autoridade.key')) || !existsSync(arq('autoridade.crt'))) { const a = criarAutoridade(`Lab IoT ${maquina} ${randomBytes(3).toString('hex')}`, maquina); gravar('autoridade.key', a.chave); gravar('autoridade.crt', a.cert, 0o644); }
   const autoridade = { chave: ler('autoridade.key'), cert: ler('autoridade.crt') };
   const validos = [...new Set(['127.0.0.1', ...ips, ...extras.filter((e) => /^\d+(\.\d+){3}$/.test(e))])].filter(ipPrivado);
   const nomes = [...new Set(['localhost', maquina, `${maquina}.local`, ...extras.filter((e) => /\.local$/.test(e))])];

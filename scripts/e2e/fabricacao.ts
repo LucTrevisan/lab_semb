@@ -16,6 +16,20 @@ await passo('placa: traça tudo a partir das ligações e destaca a rede tocada'
   await page.getByRole('region', { name: 'Peça selecionada' }).getByText(/^Rede /).waitFor();
   await foto('pcb');
 });
+await passo('placa: vista de cada face, percurso do cobre e montagem em 3D', async () => {
+  const vista = (n: string) => page.getByRole('group', { name: 'Vista da placa' }).getByRole('button', { name: n, exact: true }).click(), trilhas = () => page.locator('[data-trilha]').count();
+  const duas = await trilhas(); await vista('Cobre de cima'); const cima = await trilhas(); await vista('Cobre de baixo'); const baixo = await trilhas();
+  assert(cima > 0 && baixo > 0); assert.equal(cima + baixo, duas); await vista('Duas faces');
+  await page.getByRole('button', { name: 'Percorrer o cobre' }).click(); await page.locator('[data-percurso="0"]').waitFor(); assert(await trilhas() < duas, 'começa por uma rede');
+  await page.locator('[data-percurso="1"]').getByText(/liga .+\..+ e .+\./).waitFor(); await foto('pcb-percurso');
+  await page.getByRole('button', { name: 'Parar' }).click(); assert.equal(await trilhas(), duas);
+  await vista('3D'); await page.waitForFunction('window.pcbOpenLab?.medir().partes.length > 5', null, { timeout: 20_000 });
+  assert.equal(await page.evaluate('pcbOpenLab.medir().animando'), true, 'as peças descem ao abrir');
+  await page.waitForFunction('!pcbOpenLab.medir().animando && pcbOpenLab.medir().partes.every((p) => p.visivel && Math.abs(p.y) < 0.01)', null, { timeout: 20_000 }); await foto('pcb-3d');
+  await page.getByLabel('Virar a placa').check(); await page.waitForFunction('pcbOpenLab.medir().virada === 1');
+  await page.getByLabel('Peças', { exact: true }).uncheck(); assert.equal(await page.evaluate('pcbOpenLab.medir().partes.some((p) => p.visivel)'), false);
+  assert.match((await baixado('Baixar imagem')).nome, /-placa\.png$/); await vista('Duas faces');
+});
 await passo('placa: arrasta, gira, grava e desfaz', async () => {
   const dht = modelo.itens.find((i) => i.componenteId === 'dht22')!, c = (await page.locator(`[data-peca="${dht.id}"]`).boundingBox())!;
   await page.mouse.move(c.x + c.width / 2, c.y + c.height / 2); await page.mouse.down(); await page.mouse.move(c.x + c.width / 2 + 40, c.y + c.height / 2, { steps: 5 }); await page.mouse.up();
@@ -49,13 +63,18 @@ await passo('placa: circuito com erro não vira placa', async () => {
   await page.goto(`${base}/projetos/${ruim}/pcb`); await page.getByRole('heading', { name: 'A placa depende de um circuito sem erros' }).waitFor();
   assert.equal(await page.locator('[data-peca]').count(), 0);
 });
-await passo('gabinete: mostra peças em 3D, abre a tampa e fica transparente', async () => {
+await passo('gabinete: montagem real por dentro, vistas da tampa, animação e imagem', async () => {
   await page.goto(`${base}/projetos/${id}/gabinete`); await caixa();
-  const medir = () => page.evaluate('gabineteOpenLab.medir()') as Promise<{ tampaY: number; pecas: number; alfa: number; malhas: number }>;
-  await page.waitForFunction('window.gabineteOpenLab?.medir().malhas > 5'); assert((await medir()).pecas > 5);
+  const medir = () => page.evaluate('gabineteOpenLab.medir()') as Promise<{ tampaY: number; pecas: number; cabos: number; alfa: number; alfaTampa: number; lado: number; explosao: number; malhas: number }>;
+  const vista = (n: string) => page.getByRole('group', { name: 'Vista do gabinete' }).getByRole('button', { name: n, exact: true }).click(), espera = (x: string) => page.waitForFunction(`(() => { const m = gabineteOpenLab.medir(); return ${x}; })()`, null, { timeout: 15_000 });
+  await page.waitForFunction('window.gabineteOpenLab?.medir().pecas > 5', null, { timeout: 20_000 }); assert((await medir()).cabos >= 4, 'cabos do display até a placa');
   await foto('gabinete');
-  await page.getByLabel('Abrir a tampa').fill('0'); assert.equal((await medir()).tampaY, 0);
-  await page.getByLabel('Transparente').check(); assert((await medir()).alfa < 1); await page.waitForTimeout(300); await foto('gabinete-transparente');
+  await vista('Fechado'); await espera('m.tampaY === 0 && m.alfa === 1');
+  await vista('Tampa ao lado'); await espera('m.lado === 1'); await foto('gabinete-lado');
+  await vista('Por dentro'); await espera('m.alfaTampa === 0 && m.lado === 0'); await foto('gabinete-dentro');
+  await vista('Raio X'); await espera('m.alfa < 0.3 && m.tampaY === 0'); await vista('Desmontado'); await espera('m.explosao === 1 && m.tampaY > 50'); await foto('gabinete-desmontado');
+  await page.getByRole('button', { name: 'Animar montagem' }).click(); await espera('m.animando && m.pecas < 3'); await espera('!m.animando && m.pecas > 5 && m.tampaY === 0');
+  assert.match((await baixado('Baixar imagem')).nome, /-gabinete\.png$/);
   await page.getByLabel('Peças', { exact: true }).uncheck(); assert.equal((await medir()).pecas, 0);
 });
 await passo('gabinete: move a peça da tampa, muda a parede e adiciona abertura', async () => {

@@ -220,7 +220,7 @@ export function gerarCodigo(c: ConteudoProjeto, cat: BaseCatalogo, redes: Rede[]
     ...(c.autor ? [`  Autor: ${comentario(c.autor)}`] : []),
     `  Placa: ${placa.nome}`,
     '',
-    '  Gerado pelo lab_IoT a partir das ligações e das regras do projeto.',
+    '  Gerado pelo Lab IoT a partir das ligações e das regras do projeto.',
     ...(bibliotecas.length ? [`  Bibliotecas: ${bibliotecas.join(', ')}`] : []),
     '*/',
     '',
@@ -269,7 +269,7 @@ export function gerarCodigo(c: ConteudoProjeto, cat: BaseCatalogo, redes: Rede[]
     '}', '',
   ];
   const arquivos: Arquivo[] = [{ nome: ARQUIVO_PRINCIPAL, texto: linhas.join('\n') }];
-  if (mqtt) arquivos.push({ nome: 'segredos.h', texto: '// Dados da rede Wi-Fi. Preencha no computador que vai gravar a placa.\n// Não preencha dentro do lab_IoT: o projeto pode ser visto por outras pessoas.\n#pragma once\n\nconst char* WIFI_REDE = "NOME_DA_REDE";\nconst char* WIFI_SENHA = "SENHA_DA_REDE";\n' });
+  if (mqtt) arquivos.push({ nome: 'segredos.h', texto: '// Dados da rede Wi-Fi. Preencha no computador que vai gravar a placa.\n// Não preencha dentro do Lab IoT: o projeto pode ser visto por outras pessoas.\n#pragma once\n\nconst char* WIFI_REDE = "NOME_DA_REDE";\nconst char* WIFI_SENHA = "SENHA_DA_REDE";\n' });
   return { arquivos, bibliotecas, problemas, pinos };
 }
 
@@ -362,7 +362,7 @@ function condicaoC(k: Condicao, pecas: Peca[]): string {
 
 /** Identifica um conteúdo, como os arquivos do código ou o circuito. Não é criptográfica. */
 /** O programa cita a plataforma pelo nome. Com o nome antigo, edições feitas antes da troca de marca continuam em dia. */
-export const assinarCodigo = (arquivos: Arquivo[]): string => assinar(arquivos.map((a) => ({ ...a, texto: a.texto.replaceAll('lab_IoT', 'Open Lab') })));
+export const assinarCodigo = (arquivos: Arquivo[]): string => assinar(arquivos.map((a) => ({ ...a, texto: a.texto.replaceAll(/Lab IoT|lab_IoT/g, 'Open Lab') })));
 
 export function assinar(conteudo: unknown): string {
   let a = 0xdeadbeef, b = 0x41c6ce57;

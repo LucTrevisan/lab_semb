@@ -46,7 +46,7 @@ export function MontagemFisica({ conteudo: c, alterar, desfazer, modo, selecao, 
     return new Set(fio ? [fio.rede] : []);
   }, [m, selecao, fio]);
 
-  if (!m) return <p role="alert" className="rounded border border-linha bg-white p-5">{(resultado as { motivo: string }).motivo}</p>;
+  if (!m) return <p role="alert" className="rounded border border-linha bg-caixa p-5">{(resultado as { motivo: string }).motivo}</p>;
 
   const mover = (id: string, dc: number, dy: number) => {
     const r = moverPeca(c, catalogo, m, id, dc, dy);
@@ -78,7 +78,7 @@ export function MontagemFisica({ conteudo: c, alterar, desfazer, modo, selecao, 
             {n !== null && <button type="button" className="link min-h-10 px-2" onClick={() => ir(null)}>Mostrar tudo montado</button>}
           </div>
           {n !== null && (
-            <div aria-live="polite" className="mt-2 rounded border border-linha bg-white p-3">
+            <div aria-live="polite" className="mt-2 rounded border border-linha bg-caixa p-3">
               <p className="font-semibold">Passo {n + 1} de {passos.length}: {passos[n]!.titulo}</p>
               <ul className="mt-1">{passos[n]!.detalhes.map((d) => <li key={d}>{d}</li>)}</ul>
             </div>

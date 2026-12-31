@@ -24,7 +24,7 @@ export function Componentes() {
   const visiveis = filtrar(componentes, busca, categoria);
   return (
     <div className="max-w-6xl">
-      <title>Componentes - lab_IoT</title>
+      <title>Componentes - Lab IoT</title>
       <h1>Componentes</h1>
       <div className="mt-6 flex flex-wrap gap-3">
         <label className="min-w-64 flex-1 font-medium">Buscar<input type="search" className="campo mt-1 font-normal" placeholder="Ex.: temperatura" value={busca} onChange={(e) => mudar('busca', e.target.value)} /></label>
@@ -62,7 +62,7 @@ export function DetalheComponente() {
   const i = c.corrente;
   return (
     <div className="max-w-6xl">
-      <title>{`${c.nome} - lab_IoT`}</title>
+      <title>{`${c.nome} - Lab IoT`}</title>
       <Voltar para="/componentes">Componentes</Voltar>
       <h1>{c.nome}</h1>
       <p className="mt-2 max-w-prose">{c.descricao}</p>

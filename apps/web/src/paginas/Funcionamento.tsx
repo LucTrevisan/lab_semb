@@ -57,7 +57,7 @@ export function Funcionamento({ conteudo, alterar }: PropsAba) {
                         {comando?.argumento?.tipo === 'numero' && <label className="flex items-center gap-1">{comando.argumento.nome}<CampoNumero className="w-24" rotulo={`${comando.argumento.nome} da regra ${i + 1}`} valor={Number(r.acao.argumento)} min={comando.argumento.min} max={comando.argumento.max} aoMudar={(v) => trocar(r.id, (x) => ({ ...x, acao: { ...x.acao, argumento: String(v) } }), `${r.id}-arg`)} />{comando.argumento.unidade}</label>}
                         {r.condicoes.length < 4 && <button type="button" className="botao" aria-label={`Incluir condição na regra ${i + 1}`} onClick={() => trocar(r.id, (x) => ({ ...x, condicoes: [...x.condicoes, condicaoInicial(sensores[0]!)] }))}><Plus size={16} aria-hidden />Condição</button>}
                       </div>
-                      {problema && <p role="alert" className="text-fio-positivo">{problema} Corrija ou remova a regra.</p>}
+                      {problema && <p role="alert" className="text-erro">{problema} Corrija ou remova a regra.</p>}
                     </div>
                     <div className="flex flex-col sm:flex-row">
                       <button type="button" className="botao-icone disabled:opacity-40" title="Subir" aria-label={`Subir regra ${i + 1}`} disabled={i === 0} onClick={() => mover(i, -1)}><ArrowUp size={18} /></button>
@@ -134,5 +134,5 @@ function CampoTexto({ nome, exemplo, valor, regra, erro, aoMudar }: { nome: stri
   const [texto, setTexto] = useState(valor);
   useEffect(() => { setTexto(valor); }, [valor]);
   const invalido = !regra.test(texto);
-  return <label className="font-medium">{nome}<input className="campo mt-1 font-normal" placeholder={exemplo} value={texto} aria-invalid={invalido} onChange={(e) => { setTexto(e.target.value); if (regra.test(e.target.value)) aoMudar(e.target.value); }} />{invalido && <span role="alert" className="font-normal text-fio-positivo">{erro}</span>}</label>;
+  return <label className="font-medium">{nome}<input className="campo mt-1 font-normal" placeholder={exemplo} value={texto} aria-invalid={invalido} onChange={(e) => { setTexto(e.target.value); if (regra.test(e.target.value)) aoMudar(e.target.value); }} />{invalido && <span role="alert" className="font-normal text-erro">{erro}</span>}</label>;
 }

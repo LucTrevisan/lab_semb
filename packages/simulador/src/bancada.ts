@@ -231,22 +231,24 @@ export class Bancada {
   nivel(gpio: number): boolean { return this.pinos.get(gpio)?.nivel ?? false; }
   private chega(gpio: number, no: number): boolean { return this.alcance.get(gpio)?.has(no) ?? false; }
 
+  private acessos = new Map<string, number>();
+  private contar(itemId: string) { this.acessos.set(itemId, (this.acessos.get(itemId) ?? 0) + 1); }
   /** Escravo I2C que responde nesse par de pinos e endereço. */
   i2c(sda: number, scl: number, endereco: number): EscravoI2c | null {
-    for (const { sim } of this.pecas)
-      if (sim.i2c && this.chega(sda, sim.i2c.sda) && this.chega(scl, sim.i2c.scl) && sim.dispositivo!.vivo() && sim.i2c.escravo.endereco() === endereco) return sim.i2c.escravo;
+    for (const { itemId, sim } of this.pecas)
+      if (sim.i2c && this.chega(sda, sim.i2c.sda) && this.chega(scl, sim.i2c.scl) && sim.dispositivo!.vivo() && sim.i2c.escravo.endereco() === endereco) { this.contar(itemId); return sim.i2c.escravo; }
     return null;
   }
   /** Bytes trocados com as peças SPI selecionadas. Sem nenhuma, a entrada lê 0xFF. */
   spi(sck: number, mosi: number, miso: number, b: number): number {
     let r = 0xff;
-    for (const { sim: { spi } } of this.pecas)
-      if (spi && this.chega(sck, spi.sck) && this.chega(mosi, spi.mosi) && this.v[spi.ss]! < 1) { const x = spi.transferir(b); if (this.chega(miso, spi.miso)) r = x; }
+    for (const { itemId, sim: { spi } } of this.pecas)
+      if (spi && this.chega(sck, spi.sck) && this.chega(mosi, spi.mosi) && this.v[spi.ss]! < 1) { this.contar(itemId); const x = spi.transferir(b); if (this.chega(miso, spi.miso)) r = x; }
     return r;
   }
   /** Peças de um tipo ligadas aos GPIOs informados, para as bibliotecas da simulação comportamental. */
   dispositivos(tipo: TipoDispositivo, gpios: Record<string, number>): Dispositivo[] {
-    return this.pecas.flatMap(({ sim: { dispositivo: d } }) => (d?.tipo === tipo && d.vivo() && Object.entries(gpios).every(([k, g]) => this.chega(g, d.pinos[k] ?? -1)) ? [d] : []));
+    return this.pecas.flatMap(({ itemId, sim: { dispositivo: d } }) => { if (d?.tipo !== tipo || !d.vivo() || !Object.entries(gpios).every(([k, g]) => this.chega(g, d.pinos[k] ?? -1))) return []; this.contar(itemId); return [d]; });
   }
 
   controles(): { itemId: string; ref: string; controles: Controle[] }[] {
@@ -267,7 +269,7 @@ export class Bancada {
     this.integrar();
     const us = this.relogio.agora(), passou = us - this.ultimoRetrato;
     this.ultimoRetrato = us;
-    const pecas = this.pecas.map(({ itemId, ref, sim }) => ({ itemId, ref, alimentacao: sim.alimentacao?.(this.v) ?? null, estado: sim.estado?.(passou) ?? null }));
+    const pecas = this.pecas.map(({ itemId, ref, sim }) => ({ itemId, ref, alimentacao: sim.alimentacao?.(this.v) ?? null, estado: sim.estado?.(passou) ?? null, acessos: this.acessos.get(itemId) ?? 0 }));
     for (const p of pecas) if (p.alimentacao === 'alta') this.avisar(`${p.ref} recebe tensão acima do limite. Em uma montagem real, a peça queimaria.`);
     const pinos = [...this.pinos.values()].filter((p) => p.usadoPor).map((p): RetratoPino => {
       const volts = this.temPwm && p.saida && p.pwm !== null ? p.pwm * this.placa.tensaoLogica : this.volts(p);

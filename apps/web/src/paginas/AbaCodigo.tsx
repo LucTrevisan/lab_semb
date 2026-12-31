@@ -63,7 +63,7 @@ function Programa({ conteudo, alterar, desfazer, c, estado, consultar }: PropsAb
   return (
     <div className="space-y-4">
       {atual.origem === 'manual' && (
-        <div role={atual.desatualizado ? 'alert' : undefined} className={`rounded border bg-white p-3 ${atual.desatualizado ? 'border-fio-positivo' : 'border-linha'}`}>
+        <div role={atual.desatualizado ? 'alert' : undefined} className={`rounded border bg-caixa p-3 ${atual.desatualizado ? 'border-erro' : 'border-linha'}`}>
           <p>{atual.desatualizado ? 'As ligações, as regras ou as opções mudaram depois da sua edição. O programa abaixo ainda não tem essas mudanças.' : 'Você editou este código. Ele não muda mais sozinho quando as ligações ou as regras mudam.'}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <button type="button" className="botao" aria-expanded={comparar} onClick={() => setComparar(!comparar)}>{comparar ? 'Fechar comparação' : 'Comparar com o gerado'}</button>
@@ -91,8 +91,8 @@ function Programa({ conteudo, alterar, desfazer, c, estado, consultar }: PropsAb
             <h2>Verificação</h2>
             {atual.gerado.problemas.length + achados.length === 0 && <p className="mt-1">Nenhum problema encontrado.</p>}
             <ul className="mt-1 space-y-2">
-              {achados.map((a, i) => <li key={i}><button type="button" className="text-left hover:underline" onClick={() => { setAberto(a.arquivo); setIrPara({ linha: a.linha }); }}><strong className="text-fio-positivo">Erro, {a.arquivo === ARQUIVO_PRINCIPAL ? '' : `${a.arquivo}, `}linha {a.linha}.</strong> {a.texto}</button></li>)}
-              {atual.gerado.problemas.map((p, i) => <li key={`g${i}`}><strong className={p.nivel === 'erro' ? 'text-fio-positivo' : ''}>{p.nivel === 'erro' ? 'Erro no projeto.' : 'Atenção.'}</strong> {p.texto}</li>)}
+              {achados.map((a, i) => <li key={i}><button type="button" className="text-left hover:underline" onClick={() => { setAberto(a.arquivo); setIrPara({ linha: a.linha }); }}><strong className="text-erro">Erro, {a.arquivo === ARQUIVO_PRINCIPAL ? '' : `${a.arquivo}, `}linha {a.linha}.</strong> {a.texto}</button></li>)}
+              {atual.gerado.problemas.map((p, i) => <li key={`g${i}`}><strong className={p.nivel === 'erro' ? 'text-erro' : ''}>{p.nivel === 'erro' ? 'Erro no projeto.' : 'Atenção.'}</strong> {p.texto}</li>)}
             </ul>
             <p className="mt-2 text-sm text-grafite">Confere pinos, chaves e funções obrigatórias. O compilador confere o resto.</p>
           </section>
@@ -130,7 +130,7 @@ function Arquivos({ atual, aberto, abrir, alterar }: { atual: CodigoAtual; abert
       {aberto !== ARQUIVO_PRINCIPAL && <button type="button" className="botao-icone" title="Remover arquivo" aria-label={`Remover ${aberto}`} onClick={() => { alterar((c) => editarArquivos(c, catalogo, (l) => l.filter((a) => a.nome !== aberto))); abrir(ARQUIVO_PRINCIPAL); }}><Trash2 size={18} /></button>}
       {novo === null
         ? <button type="button" className="botao-icone" title="Novo arquivo" aria-label="Novo arquivo" disabled={atual.arquivos.length >= 12} onClick={() => setNovo('')}><Plus size={18} /></button>
-        : <form onSubmit={criar} className="flex flex-wrap items-center gap-1"><input autoFocus aria-label="Nome do arquivo" className="campo w-40" placeholder="funcoes.h" value={novo} onChange={(e) => setNovo(e.target.value)} /><button className="botao">Criar</button><button type="button" className="botao" onClick={() => { setNovo(null); setErro(''); }}>Cancelar</button>{erro && <span role="alert" className="text-fio-positivo">{erro}</span>}</form>}
+        : <form onSubmit={criar} className="flex flex-wrap items-center gap-1"><input autoFocus aria-label="Nome do arquivo" className="campo w-40" placeholder="funcoes.h" value={novo} onChange={(e) => setNovo(e.target.value)} /><button className="botao">Criar</button><button type="button" className="botao" onClick={() => { setNovo(null); setErro(''); }}>Cancelar</button>{erro && <span role="alert" className="text-erro">{erro}</span>}</form>}
     </div>
   );
 }
@@ -152,7 +152,7 @@ function Explicacao({ trecho, codigo }: { trecho: string; codigo: string }) {
         {termos.length === 0 && <p className="mt-1">Nenhum comando conhecido nesse trecho. Selecione a linha inteira.</p>}
         <dl className="mt-1 max-h-80 space-y-2 overflow-y-auto">{termos.map((t) => <div key={t.termo}><dt className="font-medium">{t.termo}</dt><dd>{t.texto}</dd></div>)}</dl>
         {ia?.ativa && !ia.problema && !daIa && <button type="button" className="botao mt-3" onClick={() => void perguntar()}>Explicar com IA{ia.local ? '' : ` (envia o código a ${ia.destino})`}</button>}
-        {daIa && <div className="mt-3 border-t border-linha pt-3" aria-live="polite">{daIa.erro ? <p className="text-fio-positivo">{daIa.erro}</p> : daIa.texto ? <><p className="whitespace-pre-wrap">{daIa.texto}</p><p className="mt-1 text-sm text-grafite">Resposta de IA. Confira antes de usar.</p></> : <p>Aguardando a IA…</p>}</div>}
+        {daIa && <div className="mt-3 border-t border-linha pt-3" aria-live="polite">{daIa.erro ? <p className="text-erro">{daIa.erro}</p> : daIa.texto ? <><p className="whitespace-pre-wrap">{daIa.texto}</p><p className="mt-1 text-sm text-grafite">Resposta de IA. Confira antes de usar.</p></> : <p>Aguardando a IA…</p>}</div>}
       </>}
     </section>
   );

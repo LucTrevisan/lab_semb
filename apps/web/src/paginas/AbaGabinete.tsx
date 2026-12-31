@@ -1,20 +1,23 @@
-import { cabeNaMesa, FACES, itensPorFios, localPadrao, MESAS, nomeSketch, zipar, type AberturaExtra, type Local, type OpcoesGabinete } from '@openlab/core';
-import { Download, OctagonAlert, Plus, RotateCcw, RotateCw, Trash2, TriangleAlert, ZoomIn, ZoomOut } from 'lucide-react';
+import { cabeNaMesa, FACES, itensPorFios, localPadrao, MESAS, nomeSketch, zipar, type AberturaExtra, type ConteudoProjeto, type Local, type OpcoesGabinete } from '@openlab/core';
+import { Download, OctagonAlert, Play, Plus, Trash2, TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { baixar } from '../dados/arquivos.ts';
 import { useCatalogo } from '../dados/contexto.tsx';
 import { novoId } from '../dados/ids.ts';
 import type { PropsAba } from '../dados/useProjeto.ts';
-import { CenaGabinete } from '../gabinete/cena.ts';
+import { CenaGabinete, COR_BASE, COR_TAMPA, type Modo } from '../gabinete/cena.ts';
 import { PlantaTampa } from '../gabinete/PlantaTampa.tsx';
 import type { RespostaGabinete } from '../gabinete/trabalhador.ts';
 import { CampoNumero } from '../partes/CampoNumero.tsx';
+import { Marcar, Quadro3D, Segmentos, semMovimento } from '../partes/Quadro3D.tsx';
+import { usePcb, type PlacaCalculada } from '../pcb/usePcb.ts';
 
 const LOCAIS: Record<Local, string> = { dentro: 'dentro da caixa', tampa: 'na tampa', fora: 'fora, com passagem para os fios' };
 const mm = (v: number) => (Math.round(v * 10) / 10).toLocaleString('pt-BR');
 
 export function AbaGabinete({ conteudo: c, alterar }: PropsAba) {
   const catalogo = useCatalogo(), { placas, componentes } = catalogo, op = c.gabinete;
+  const { placa } = usePcb(c, op.conteudo === 'pcb');
   const [r, setR] = useState<RespostaGabinete | null>(null), [calculando, setCalculando] = useState(true);
   useEffect(() => {
     setCalculando(true);
@@ -34,10 +37,10 @@ export function AbaGabinete({ conteudo: c, alterar }: PropsAba) {
   return (
     <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_21rem]">
       <div className="min-w-0">
-        {r?.ok ? <Vista r={r} /> : r && !calculando ? <p role="alert">{r.motivo}</p> : <p role="status">Montando o gabinete…</p>}
+        {r?.ok ? <Vista r={r} c={c} placa={op.conteudo === 'pcb' ? placa : null} /> : r && !calculando ? <p role="alert">{r.motivo}</p> : <p role="status">Montando o gabinete…</p>}
         {g && <>
           <p role="status" data-gabinete={calculando ? 'calculando' : 'pronto'} className="mt-2">{calculando ? 'Refazendo o gabinete…' : `Por fora: ${mm(g.externo.x)} × ${mm(g.externo.y)} × ${mm(g.externo.z)} mm. Por dentro: ${mm(g.interno.x)} × ${mm(g.interno.y)} × ${mm(g.interno.z)} mm.`}</p>
-          {g.avisos.length > 0 && <ul aria-label="Avisos do gabinete" data-erros={erros} className="mt-3 divide-y divide-linha border-y border-linha">{g.avisos.map((a) => <li key={a.texto} className="flex items-center gap-2 py-2">{a.nivel === 'erro' ? <OctagonAlert size={18} className="shrink-0 text-fio-positivo" aria-label="Erro" /> : <TriangleAlert size={18} className="shrink-0 text-[#8a5a00]" aria-label="Alerta" />}{a.texto}</li>)}</ul>}
+          {g.avisos.length > 0 && <ul aria-label="Avisos do gabinete" data-erros={erros} className="mt-3 divide-y divide-linha border-y border-linha">{g.avisos.map((a) => <li key={a.texto} className="flex items-center gap-2 py-2">{a.nivel === 'erro' ? <OctagonAlert size={18} className="shrink-0 text-erro" aria-label="Erro" /> : <TriangleAlert size={18} className="shrink-0 text-alerta" aria-label="Alerta" />}{a.texto}</li>)}</ul>}
           <section aria-label="Tampa" className="mt-6">
             <h2>Tampa vista de cima</h2>
             <p className="text-grafite">{g.pecasTampa.length ? 'Arraste as peças amarelas para mudar o lugar delas na tampa.' : 'Nenhuma peça está presa na tampa.'}</p>
@@ -110,31 +113,25 @@ function Impressao({ r, nome, bloqueado, erros, folga }: { r: RespostaGabinete &
   );
 }
 
-function Vista({ r }: { r: RespostaGabinete & { ok: true } }) {
-  const canvas = useRef<HTMLCanvasElement>(null), [cena, setCena] = useState<CenaGabinete | null>(null), [falha, setFalha] = useState(false);
-  const [abertura, setAbertura] = useState(0.5), [transparente, setTransparente] = useState(false), [pecas, setPecas] = useState(true), [etiquetas, setEtiquetas] = useState(true);
-  useEffect(() => {
-    let k: CenaGabinete;
-    try { k = new CenaGabinete(canvas.current!); } catch (e) { console.warn('3D indisponível', e); setFalha(true); return; }
-    setCena(k); (window as { gabineteOpenLab?: CenaGabinete }).gabineteOpenLab = k;
-    return () => { setCena(null); k.fechar(); delete (window as { gabineteOpenLab?: CenaGabinete }).gabineteOpenLab; };
-  }, []);
-  useEffect(() => { cena?.aplicar({ abertura, transparente, pecas, etiquetas }); }, [cena, abertura, transparente, pecas, etiquetas]);
-  useEffect(() => { cena?.mostrar(r.gabinete, r.base.malha, r.tampa.malha); }, [cena, r]);
-  if (falha) return <p role="alert" className="rounded border border-linha bg-white p-5">Este navegador não conseguiu iniciar o 3D. Os arquivos para impressão podem ser baixados mesmo assim.</p>;
-  const chave = (rotulo: string, v: boolean, m: (v: boolean) => void) => <label className="flex min-h-10 items-center gap-2"><input type="checkbox" className="size-5 accent-mascara" checked={v} onChange={(e) => m(e.target.checked)} />{rotulo}</label>;
+const MODOS: Record<Modo, string> = { fechado: 'Fechado', aberto: 'Tampa erguida', lado: 'Tampa ao lado', dentro: 'Por dentro', raiox: 'Raio X', desmontado: 'Desmontado' };
+function Vista({ r, c, placa }: { r: RespostaGabinete & { ok: true }; c: ConteudoProjeto; placa: PlacaCalculada | null }) {
+  const catalogo = useCatalogo(), [cena, setCena] = useState<CenaGabinete | null>(null), [modo, setModo] = useState<Modo>('aberto'), [pecas, setPecas] = useState(true), [etiquetas, setEtiquetas] = useState(true), [girando, setGirando] = useState(false);
+  // Só refaz a cena quando o gabinete ou a placa muda, com o projeto que deu origem a eles.
+  const projeto = useRef(c); projeto.current = c;
+  useEffect(() => { cena?.aplicar({ modo, pecas, etiquetas, animar: !semMovimento() }); }, [cena, modo, pecas, etiquetas]);
+  useEffect(() => { cena?.mostrar(r.gabinete, r.base.malha, r.tampa.malha, { c: projeto.current, cat: catalogo, placa }); }, [cena, r, placa, catalogo]);
+  useEffect(() => { cena?.girarSozinho(girando); }, [cena, girando]);
   return (
     <div>
-      <div className="relative h-[30rem] overflow-hidden rounded border border-linha bg-manta">
-        <canvas ref={canvas} tabIndex={0} className="size-full touch-none outline-none focus-visible:ring-2 focus-visible:ring-mascara" aria-label="Gabinete em 3D. Use as setas para girar." />
-        <div className="absolute right-2 bottom-2 flex rounded border border-linha bg-folha">
-          {([['Girar para a esquerda', RotateCcw, () => cena?.girar(-30)], ['Girar para a direita', RotateCw, () => cena?.girar(30)], ['Afastar', ZoomOut, () => cena?.aproximar(1.25)], ['Aproximar', ZoomIn, () => cena?.aproximar(0.8)]] as const).map(([n, Icone, f]) => <button key={n} type="button" className="botao-icone" title={n} aria-label={n} onClick={f}><Icone size={18} /></button>)}
-        </div>
+      <div className="mb-3 flex flex-wrap items-center gap-3">
+        <Segmentos rotulo="Vista do gabinete" opcoes={MODOS} atual={modo} aoMudar={setModo} />
+        <button type="button" className="botao" disabled={!cena} onClick={() => { setPecas(true); setModo('fechado'); setTimeout(() => cena?.montar()); }}><Play size={18} aria-hidden />Animar montagem</button>
       </div>
+      <Quadro3D<CenaGabinete> criar={(k) => new CenaGabinete(k)} aoAbrir={setCena} rotulo="Gabinete em 3D" arquivo={`${nomeSketch(c.nome)}-gabinete`} global="gabineteOpenLab" falhou="Os arquivos para impressão podem ser baixados mesmo assim." altura="h-[34rem]" />
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
-        <span className="flex gap-2"><button type="button" className="botao" onClick={() => cena?.olhar()}>Ver em perspectiva</button><button type="button" className="botao" onClick={() => cena?.olhar(true)}>Ver de cima</button></span>
-        <label className="flex min-h-10 items-center gap-2">Abrir a tampa<input type="range" min="0" max="1" step="0.05" value={abertura} onChange={(e) => setAbertura(Number(e.target.value))} className="w-36 accent-mascara" /></label>
-        {chave('Transparente', transparente, setTransparente)}{chave('Peças', pecas, setPecas)}{chave('Etiquetas', etiquetas, setEtiquetas)}
+        <span className="flex gap-2"><button type="button" className="botao" onClick={() => cena?.olhar()}>Centralizar</button><button type="button" className="botao" onClick={() => cena?.olhar(true)}>Ver de cima</button></span>
+        <Marcar rotulo="Peças" valor={pecas} aoMudar={setPecas} /><Marcar rotulo="Etiquetas" valor={etiquetas} aoMudar={setEtiquetas} /><Marcar rotulo="Girar sozinho" valor={girando} aoMudar={setGirando} />
+        <span className="flex flex-wrap gap-x-4 text-sm">{([['Base', COR_BASE], ['Tampa', COR_TAMPA]] as const).map(([n, cor]) => <span key={n} className="flex items-center gap-1.5"><span className="size-3.5 rounded-sm border border-borda-campo" style={{ background: cor }} aria-hidden />{n}</span>)}<span className="text-grafite">As cores são só da tela: a peça sai na cor do filamento.</span></span>
       </div>
     </div>
   );

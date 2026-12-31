@@ -36,7 +36,7 @@ O servidor usa o arduino-cli do `PATH` ou a cópia que vem no Arduino IDE 2. Ins
 - **Uno e Nano**: `Arduino AVR Boards`.
 - **Pico**: `Raspberry Pi Pico/RP2040`, de Earle F. Philhower, com o endereço adicional `https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json`.
 
-As bibliotecas instaladas pelo lab_IoT ficam em `dados/firmware`. As do Arduino IDE são usadas e nunca alteradas. A instalação de bibliotecas precisa de internet.
+As bibliotecas instaladas pelo Lab IoT ficam em `dados/firmware`. As do Arduino IDE são usadas e nunca alteradas. A instalação de bibliotecas precisa de internet.
 
 Um pedido é compilado por vez, e os demais esperam. A primeira compilação de um ESP32 leva vários minutos.
 
@@ -50,7 +50,7 @@ O servidor recusa `#include` com caminho, `.incbin`, `##`, `asm` além de instru
 | Pelo navegador (Web Serial) | A placa está no computador do aluno. Requer Chrome ou Edge e endereço `https` ou `localhost` |
 | Baixando o arquivo | Pico (UF2) ou outro gravador |
 
-Em `http://IP-DO-SERVIDOR`, o navegador não libera a USB. Para gravar nos computadores dos alunos, coloque um proxy HTTPS na frente do servidor ou instale o lab_IoT em cada um. Não é preciso aplicativo auxiliar no Windows.
+Em `http://IP-DO-SERVIDOR`, o navegador não libera a USB. Para gravar nos computadores dos alunos, coloque um proxy HTTPS na frente do servidor ou instale o Lab IoT em cada um. Não é preciso aplicativo auxiliar no Windows.
 
 **Nenhuma gravação foi testada em placa real.** O protocolo do Uno e do Nano foi testado com uma placa simulada. O dos ESP32 é o da biblioteca `esptool-js`, da Espressif.
 
@@ -61,3 +61,13 @@ node scripts/conferir-firmware.ts PASTA-DE-TRABALHO [projeto...]
 ```
 
 Compila os projetos prontos e, nos de Uno e Nano, compara a serial do firmware com a da simulação comportamental. Requer o arduino-cli e as bibliotecas instaladas em `PASTA-DE-TRABALHO/arduino/libraries` ou no Arduino IDE.
+
+## Montagem em 3D
+
+A aba Simulação mostra a montagem em 3D com o estado calculado: LEDs, displays, servos, motores e relés. Os pulsos nos fios têm três cores:
+
+- laranja: nível alto saindo da placa, mais espaçado quando há PWM;
+- azul: nível alto chegando à placa;
+- roxo: conversa de dados com a peça, por I2C, SPI ou biblioteca.
+
+O ritmo é lento para o olho acompanhar. Os pulsos não representam corrente nem cada bit. Se o sistema pede menos movimento, eles não aparecem.

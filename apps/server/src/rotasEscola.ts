@@ -44,7 +44,7 @@ const loginDoNome = (nome: string) => {
 
 export interface Escola { contas: RepositorioContas; escola: RepositorioEscola }
 
-/** Contas, turmas e entregas. Sem nenhuma conta criada, o lab_IoT funciona aberto, como em um computador pessoal. */
+/** Contas, turmas e entregas. Sem nenhuma conta criada, o Lab IoT funciona aberto, como em um computador pessoal. */
 export function rotasEscola(app: FastifyInstance, projetos: RepositorioProjetos, catalogo: Catalogo, codigoInstalacao: string | null): Escola {
   const contas = new RepositorioContas(projetos.db), escola = new RepositorioEscola(projetos);
   const porPessoa = new LimiteTentativas(8, 5 * 60_000), porConta = new LimiteTentativas(60, 5 * 60_000);

@@ -54,7 +54,7 @@ export function AbaDocumentacao({ conteudo: c, alterar }: PropsAba) {
           {tabela?.t === 'tabela' && <button type="button" className="botao" title={`Tabela: ${TABELA_CSV[id]}`} onClick={() => baixar(`${id}-${nomeArquivo(c.nome)}.csv`, paraCsv(tabela.colunas, tabela.linhas), 'text/csv')}><Download size={18} aria-hidden />Baixar CSV</button>}
         </span>
       </div>
-      <article className="mt-5 max-w-4xl rounded border border-linha bg-white p-5 sm:p-8" aria-label={VISTAS[id]} data-documento={id} data-imagens={pronto ? 'prontas' : 'gerando'}>
+      <article className="papel mt-5 max-w-4xl rounded border border-linha bg-caixa p-5 sm:p-8" aria-label={VISTAS[id]} data-documento={id} data-imagens={pronto ? 'prontas' : 'gerando'}>
         <p className="text-grafite">{doc.titulo}</p><h2 className="text-2xl">{doc.projeto}</h2>
         {doc.dados.length > 0 && <p className="mt-1 text-grafite">{doc.dados.map(([k, x]) => `${k}: ${x}`).join('. ')}</p>}
         {doc.secoes.map((s) => {

@@ -20,7 +20,7 @@
     "senha": "node --disable-warning=ExperimentalWarning scripts/redefinir-senha.ts",
     "typecheck": "concurrently -g \"tsc -p packages/core\" \"tsc -p packages/simulador\" \"tsc -p apps/server\" \"tsc -p apps/web\"",
     "test": "vitest run",
-    "e2e": "concurrently -g -m 2 \"node scripts/e2e/projetos.ts\" \"node scripts/e2e/ligacoes.ts\" \"node scripts/e2e/codigo.ts\" \"node scripts/e2e/simulacao.ts\" \"node scripts/e2e/montagem.ts\" \"node scripts/e2e/fabricacao.ts\" \"node scripts/e2e/telas.ts\" \"node scripts/e2e/escola.ts\" \"node scripts/e2e/https.ts\"",
+    "e2e": "concurrently -g -m 2 \"node scripts/e2e/projetos.ts\" \"node scripts/e2e/ligacoes.ts\" \"node scripts/e2e/codigo.ts\" \"node scripts/e2e/simulacao.ts\" \"node scripts/e2e/montagem.ts\" \"node scripts/e2e/fabricacao.ts\" \"node scripts/e2e/fios.ts\" \"node scripts/e2e/telas.ts\" \"node scripts/e2e/escola.ts\" \"node scripts/e2e/https.ts\"",
     "e2e:demo": "node scripts/e2e/demo.ts",
     "modelos": "node --disable-warning=ExperimentalWarning scripts/gerar-modelos.ts",
     "kicad": "node --disable-warning=ExperimentalWarning scripts/conferir-kicad.ts",

@@ -15,8 +15,8 @@ export function Comparacao({ antes, depois, legenda }: { antes: Arquivo[]; depoi
       <p className="text-grafite">{legenda}</p>
       {partes.map(({ nome, linhas, perto }) => (
         <div key={nome}><h3>{nome}</h3>
-          <pre className="mt-1 max-h-96 overflow-auto border border-linha bg-white text-sm">{linhas.map((l, i) => perto[i]
-            ? <div key={i} className={`w-max min-w-full px-2 ${l.tipo === 'mais' ? 'bg-[#dff1e4]' : l.tipo === 'menos' ? 'bg-[#fbe3e1]' : ''}`}>{l.tipo === 'mais' ? '+ ' : l.tipo === 'menos' ? '- ' : '  '}{l.texto}</div>
+          <pre className="mt-1 max-h-96 overflow-auto border border-linha bg-caixa text-sm">{linhas.map((l, i) => perto[i]
+            ? <div key={i} className={`w-max min-w-full px-2 ${l.tipo === 'mais' ? 'bg-mais' : l.tipo === 'menos' ? 'bg-menos' : ''}`}>{l.tipo === 'mais' ? '+ ' : l.tipo === 'menos' ? '- ' : '  '}{l.texto}</div>
             : perto[i - 1] ? <div key={i} className="px-2 text-grafite">…</div> : null)}</pre>
         </div>
       ))}

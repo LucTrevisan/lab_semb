@@ -9,17 +9,23 @@ import { basicSetup } from 'codemirror';
 import { useEffect, useRef } from 'react';
 
 const cores = HighlightStyle.define([
-  { tag: [tags.keyword, tags.controlKeyword, tags.typeName, tags.standard(tags.typeName)], color: '#14294b', fontWeight: '600' },
-  { tag: [tags.string, tags.character], color: '#7a4a00' },
-  { tag: [tags.comment, tags.lineComment, tags.blockComment], color: '#4b5d67', fontStyle: 'italic' },
-  { tag: [tags.number, tags.bool], color: '#8a1f5c' },
-  { tag: [tags.processingInstruction, tags.meta], color: '#1d6b4f' },
+  { tag: [tags.keyword, tags.controlKeyword, tags.typeName, tags.standard(tags.typeName)], color: 'var(--cod-palavra)', fontWeight: '600' },
+  { tag: [tags.string, tags.character], color: 'var(--cod-texto)' },
+  { tag: [tags.comment, tags.lineComment, tags.blockComment], color: 'var(--color-grafite)', fontStyle: 'italic' },
+  { tag: [tags.number, tags.bool], color: 'var(--cod-numero)' },
+  { tag: [tags.processingInstruction, tags.meta], color: 'var(--cod-diretiva)' },
 ]);
 const tema = EditorView.theme({
-  '&': { height: '100%', fontSize: '0.875rem', backgroundColor: '#fff' },
+  '&': { height: '100%', fontSize: '0.875rem', backgroundColor: 'var(--color-caixa)', color: 'var(--color-tinta)' },
   '.cm-scroller': { fontFamily: 'ui-monospace, Consolas, "Cascadia Mono", monospace', lineHeight: '1.55' },
-  '.cm-gutters': { backgroundColor: '#eef2f3', color: '#4b5d67', borderRight: '1px solid #c3cfd4' },
-  '&.cm-focused': { outline: '3px solid #f2b705' },
+  '.cm-gutters': { backgroundColor: 'var(--color-manta)', color: 'var(--color-grafite)', borderRight: '1px solid var(--color-linha)' },
+  '&.cm-focused': { outline: '3px solid var(--color-mascara)' },
+  '.cm-content': { caretColor: 'var(--color-tinta)' },
+  '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--color-tinta)' },
+  '.cm-activeLine, .cm-activeLineGutter': { backgroundColor: 'var(--cod-linha)' },
+  '.cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground': { background: 'var(--cod-selecao)' },
+  '.cm-tooltip, .cm-panels, .cm-foldPlaceholder': { backgroundColor: 'var(--color-folha)', color: 'var(--color-tinta)', borderColor: 'var(--color-linha)' },
+  '.cm-selectionMatch': { backgroundColor: 'var(--cod-selecao)' },
 });
 
 interface Props {

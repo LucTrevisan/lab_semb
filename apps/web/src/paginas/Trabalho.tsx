@@ -18,7 +18,7 @@ export function QuadroRubrica({ rubrica, notas, aoEscolher }: { rubrica: Rubrica
           <legend className="font-semibold">{c.nome} <span className="font-normal text-grafite">peso {c.peso}</span></legend>
           {!aoEscolher && notas ? <p>{NIVEIS_RUBRICA[notas[c.id] ?? -1]?.nome ?? 'Sem nível'}. {c.niveis[notas[c.id] ?? -1]}</p> :
             <div className="mt-1 grid gap-1.5 sm:grid-cols-2">{NIVEIS_RUBRICA.map((n, i) => aoEscolher
-              ? <label key={n.nome} className="flex cursor-pointer gap-2 rounded border border-linha bg-white p-2 hover:border-grafite has-checked:border-tinta has-checked:bg-multimetro/20"><input type="radio" name={`nivel-${c.id}`} className="mt-0.5 size-4 shrink-0 accent-mascara" checked={notas?.[c.id] === i} onChange={() => aoEscolher(c.id, i)} /><span><strong className="font-medium">{n.nome}</strong><span className="block text-sm">{c.niveis[i]}</span></span></label>
+              ? <label key={n.nome} className="flex cursor-pointer gap-2 rounded border border-linha bg-caixa p-2 hover:border-grafite has-checked:border-tinta has-checked:bg-multimetro/20"><input type="radio" name={`nivel-${c.id}`} className="mt-0.5 size-4 shrink-0 accent-mascara" checked={notas?.[c.id] === i} onChange={() => aoEscolher(c.id, i)} /><span><strong className="font-medium">{n.nome}</strong><span className="block text-sm">{c.niveis[i]}</span></span></label>
               : <p key={n.nome} className="text-sm"><strong className="font-medium">{n.nome}.</strong> {c.niveis[i]}</p>)}</div>}
         </fieldset>
       ))}
@@ -32,7 +32,7 @@ export function PaginaTrabalho() {
   const { trabalho: w, atividade: a } = dado, nome = a.publicacao.modo === 'equipe' ? w.nome : w.membros[0]?.nome ?? w.nome;
   return (
     <div className="max-w-6xl">
-      <title>{`${nome} - lab_IoT`}</title>
+      <title>{`${nome} - Lab IoT`}</title>
       <Voltar para={`/atividades/${a.id}`}>{a.conteudo.titulo}</Voltar>
       <h1>{nome}</h1>
       {a.publicacao.modo === 'equipe' && <p className="text-grafite">{w.membros.map((m) => m.nome).join(', ')}</p>}

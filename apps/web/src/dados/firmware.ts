@@ -14,7 +14,7 @@ export interface PortaSerial { porta: string; nome: string; placa: string | null
 type Evento = { tipo: 'saida'; texto: string } | { tipo: 'fila'; antes: number } | { tipo: 'fim'; resultado: unknown } | { tipo: 'erro'; mensagem: string };
 
 async function erroDe(r: Response): Promise<Error> { const d = await r.json().catch(() => null) as { mensagem?: string } | null; return new Error(d?.mensagem ?? `O servidor respondeu com o erro ${r.status}.`); }
-const SEM_SERVIDOR = 'Sem resposta do servidor. Verifique se o lab_IoT está em execução.';
+const SEM_SERVIDOR = 'Sem resposta do servidor. Verifique se o Lab IoT está em execução.';
 
 /** Pedido demorado: o servidor manda uma linha JSON por evento. */
 async function acompanhar<T>(url: string, corpo: object, sinal: AbortSignal, aoSair: (texto: string) => void): Promise<T> {

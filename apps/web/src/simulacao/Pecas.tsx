@@ -24,7 +24,7 @@ function Oled({ pixels, ligado }: { pixels: Uint8Array; ligado: boolean }) {
 }
 function Lcd({ linhas, luz, ligado }: { linhas: string[]; luz: boolean; ligado: boolean }) {
   return (
-    <div role="img" aria-label={ligado ? `Display LCD: ${linhas.map((l) => l.trim()).join(' / ')}` : 'Display LCD apagado'} className={`w-max max-w-full overflow-x-auto rounded border-4 border-tinta p-2 ${luz && ligado ? 'bg-[#bfd730] text-tinta' : 'bg-[#6d7a2c] text-tinta/80'}`}>
+    <div role="img" aria-label={ligado ? `Display LCD: ${linhas.map((l) => l.trim()).join(' / ')}` : 'Display LCD apagado'} className={`w-max max-w-full overflow-x-auto rounded border-4 border-marinho p-2 ${luz && ligado ? 'bg-[#bfd730] text-marinho' : 'bg-[#6d7a2c] text-marinho/80'}`}>
       {linhas.map((l, i) => <div key={i} className="flex gap-px font-mono text-base leading-6">{[...(ligado ? l : ''.padEnd(16))].map((ch, k) => <span key={k} className="grid h-6 w-3.5 place-items-center bg-black/8">{ch === ' ' ? '\u00a0' : ch}</span>)}</div>)}
     </div>
   );
@@ -33,7 +33,7 @@ function Lcd({ linhas, luz, ligado }: { linhas: string[]; luz: boolean; ligado: 
 function Motor({ volts, velocidade, nome }: { volts: number; velocidade?: number; nome?: string }) {
   const giro = velocidade ?? (Math.abs(volts) < 1 ? 0 : volts / 6), rapidez = Math.min(1, Math.abs(giro));
   return (
-    <span className="flex items-center gap-3"><svg viewBox="0 0 40 40" className="size-12" aria-hidden><circle cx="20" cy="20" r="17" fill="#fff" stroke="var(--color-grafite)" strokeWidth="2" />
+    <span className="flex items-center gap-3"><svg viewBox="0 0 40 40" className="papel size-12" aria-hidden><circle cx="20" cy="20" r="17" fill="#fff" stroke="var(--color-grafite)" strokeWidth="2" />
       <g className={rapidez > 0.02 ? 'origin-center animate-spin' : ''} style={rapidez > 0.02 ? { animationDuration: `${0.5 / rapidez}s`, animationDirection: giro < 0 ? 'reverse' : 'normal' } : undefined}><path d="M20 5V35" stroke="var(--color-mascara)" strokeWidth="4" /><circle cx="20" cy="8" r="3" fill="var(--color-mascara)" /></g></svg>
       <span>{nome && <span className="block font-medium">{nome}</span>}{rapidez > 0.02 ? (giro > 0 ? 'Girando para a frente' : 'Girando para trás') : 'Parado'}, {v(volts)} V</span></span>
   );
@@ -46,12 +46,12 @@ export function EstadoVisivel({ e }: { e: EstadoPeca }) {
     case 'fita': { const acesos = e.leds.filter((l) => l.some(Boolean)).length; return <div><div className="flex flex-wrap">{e.leds.map((l, i) => { const m = Math.max(...l); return <Lampada key={i} menor cor={m ? `rgb(${l.map((c) => Math.round((c / m) * 255)).join(' ')})` : '#888'} brilho={m / 255} />; })}</div><p>{acesos} de {e.leds.length} LEDs acesos</p></div>; }
     case 'motor': return <Motor volts={e.volts} velocidade={e.velocidade} />;
     case 'motores': return <div className="space-y-2">{e.motores.map((m) => <Motor key={m.nome} {...m} />)}</div>;
-    case 'servo': return <span className="flex items-center gap-3"><svg viewBox="0 0 40 24" className="h-10 w-16" aria-hidden><path d="M3 21A17 17 0 0 1 37 21Z" fill="#fff" stroke="var(--color-grafite)" strokeWidth="1.5" />{e.angulo !== null && <path d={`M20 21L${20 - 15 * Math.cos((e.angulo * Math.PI) / 180)} ${21 - 15 * Math.sin((e.angulo * Math.PI) / 180)}`} stroke="var(--color-mascara)" strokeWidth="3" strokeLinecap="round" />}</svg><span>{e.angulo === null ? 'Sem sinal de posição' : `${e.angulo}°`}</span></span>;
+    case 'servo': return <span className="flex items-center gap-3"><svg viewBox="0 0 40 24" className="papel h-10 w-16" aria-hidden><path d="M3 21A17 17 0 0 1 37 21Z" fill="#fff" stroke="var(--color-grafite)" strokeWidth="1.5" />{e.angulo !== null && <path d={`M20 21L${20 - 15 * Math.cos((e.angulo * Math.PI) / 180)} ${21 - 15 * Math.sin((e.angulo * Math.PI) / 180)}`} stroke="var(--color-mascara)" strokeWidth="3" strokeLinecap="round" />}</svg><span>{e.angulo === null ? 'Sem sinal de posição' : `${e.angulo}°`}</span></span>;
     case 'rele': return <span className="flex items-center gap-3"><svg viewBox="0 0 48 24" className="h-8 w-16" aria-hidden><path d="M2 16H16M32 16H46" stroke="var(--color-tinta)" strokeWidth="2.5" /><path d={e.ligado ? 'M16 16H32' : 'M16 16L31 6'} stroke="var(--color-tinta)" strokeWidth="2.5" strokeLinecap="round" /><circle cx="16" cy="16" r="2.5" /><circle cx="32" cy="16" r="2.5" /></svg><span>{e.ligado ? 'Acionado: COM ligado a NO' : 'Em repouso: COM ligado a NC'}</span></span>;
     case 'som': return <span>{e.tocando ? `Tocando${e.hz ? `, ${Math.round(e.hz)} Hz` : ''}` : 'Em silêncio'}</span>;
     case 'lcd': return <Lcd {...e} />;
     case 'oled': return <Oled {...e} />;
-    case 'texto': return <div><p className="text-grafite">{e.rotulo}</p><pre className="max-h-32 min-h-9 overflow-auto rounded border border-linha bg-white p-2 text-sm whitespace-pre-wrap">{e.texto.replaceAll('\r', '')}</pre></div>;
+    case 'texto': return <div><p className="text-grafite">{e.rotulo}</p><pre className="max-h-32 min-h-9 overflow-auto rounded border border-linha bg-caixa p-2 text-sm whitespace-pre-wrap">{e.texto.replaceAll('\r', '')}</pre></div>;
     case 'medida': return <span>{e.rotulo}: {v(e.valor, 2)} {e.unidade}</span>;
   }
 }
@@ -84,7 +84,7 @@ function Aperto({ c, definir }: { c: Controle; definir: Definir }) {
   const soltar = () => { if (!manter && apertado) definir(c.id, 0); };
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <button type="button" aria-pressed={apertado} className="botao select-none aria-pressed:border-mascara aria-pressed:bg-mascara aria-pressed:text-white" onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); definir(c.id, 1); }} onPointerUp={soltar} onPointerCancel={soltar}
+      <button type="button" aria-pressed={apertado} className="botao select-none aria-pressed:border-mascara aria-pressed:bg-acao aria-pressed:text-white" onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); definir(c.id, 1); }} onPointerUp={soltar} onPointerCancel={soltar}
         onKeyDown={(e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); definir(c.id, 1); } }} onKeyUp={(e) => { if (e.key === ' ' || e.key === 'Enter') soltar(); }} onBlur={soltar}>{c.nome}</button>
       <label className="flex min-h-10 items-center gap-2"><input type="checkbox" className="size-5 accent-mascara" checked={manter} onChange={(e) => { setManter(e.target.checked); definir(c.id, e.target.checked ? 1 : 0); }} />Manter</label>
     </div>
@@ -99,9 +99,9 @@ function Texto({ c, definir }: { c: Controle; definir: Definir }) {
 export function Peca({ titulo, nome, retrato, controles, definir }: { titulo: string; nome: string; retrato: RetratoPeca | undefined; controles: Controle[]; definir: Definir }) {
   const a = retrato?.alimentacao;
   return (
-    <li className="space-y-3 rounded border border-linha bg-white p-4" data-peca={titulo}>
+    <li className="space-y-3 rounded border border-linha bg-caixa p-4" data-peca={titulo}>
       <h3><span className="serigrafia mr-2 rounded bg-manta px-1.5 py-0.5">{titulo}</span>{nome}</h3>
-      {a && a !== 'ok' && <p className="font-medium text-fio-positivo">{ALIMENTACAO[a]}</p>}
+      {a && a !== 'ok' && <p className="font-medium text-erro">{ALIMENTACAO[a]}</p>}
       {retrato?.estado && <div data-estado-peca>{<EstadoVisivel e={retrato.estado} />}</div>}
       {controles.map((c) => <CampoControle key={c.id} c={c} definir={definir} />)}
     </li>

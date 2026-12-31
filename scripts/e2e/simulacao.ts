@@ -37,7 +37,14 @@ await passo('simulação comportamental no ESP32-C3: display, sensor e serial', 
   await temperatura.fill('41');
   await mensagens.getByText(/41[.,]0/).first().waitFor();
   await foto('simulacao-esp');
-  assert.equal(await page.evaluate("[...document.querySelector('canvas').getContext('2d').getImageData(0,0,128,64).data].some((v,i)=>i%4===0&&v>200)"), true, 'o OLED mostra algo');
+  assert.equal(await page.evaluate("[...document.querySelector('canvas[role=img]').getContext('2d').getImageData(0,0,128,64).data].some((v,i)=>i%4===0&&v>200)"), true, 'o OLED mostra algo');
+});
+await passo('montagem em 3D acompanha a simulação', async () => {
+  await page.waitForFunction('window.bancadaOpenLab?.pulsos().dados > 0', null, { timeout: 20_000 });
+  await page.waitForFunction('bancadaOpenLab.pulsos().telas.length === 1 && bancadaOpenLab.pulsos().luzes > 0');
+  await page.locator('[data-valor]').getByText(/41 °C/).waitFor(); await page.getByText(/^Rodando 0:/).waitFor();
+  await page.getByLabel('Sinais nos fios').uncheck(); await page.waitForFunction('(() => { const p = bancadaOpenLab.pulsos(); return p.sai + p.entra + p.dados === 0; })()'); await page.getByLabel('Sinais nos fios').check();
+  await page.getByRole('button', { name: 'Ocultar o 3D' }).click(); await page.waitForFunction('!window.bancadaOpenLab'); await page.getByRole('button', { name: 'Mostrar o 3D' }).click(); await page.waitForFunction('window.bancadaOpenLab');
 });
 
 await passo('pausa, continua, muda a velocidade e a janela dos sinais', async () => {

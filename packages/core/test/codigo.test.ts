@@ -153,10 +153,10 @@ describe('proposta em texto', () => {
 
 describe('edição e análise', () => {
   const editado = editarArquivos(modelo, cat, (l) => l.map((a) => ({ ...a, texto: a.texto.replace('PINO_U1 = 10', 'PINO_U1 = 5') })));
-  it('código editado antes da troca de nome da plataforma continua em dia', () => {
-    const c = cat.modelos[0]!.conteudo, antigos = gerarCodigo(c, cat).arquivos.map((x) => ({ ...x, texto: x.texto.replaceAll('lab_IoT', 'Open Lab') }));
-    expect(antigos[0]!.texto).toContain('Open Lab');
-    expect(codigoAtual({ ...c, codigo: { ...c.codigo, manual: { arquivos: antigos, assinatura: assinar(antigos) } } }, cat).desatualizado).toBe(false);
+  it.each(['Open Lab', 'lab_IoT'])('código editado quando a plataforma se chamava %s continua em dia', (nome) => {
+    const c = cat.modelos[0]!.conteudo, antigos = gerarCodigo(c, cat).arquivos.map((x) => ({ ...x, texto: x.texto.replaceAll('Lab IoT', nome) }));
+    expect(antigos[0]!.texto).toContain(nome);
+    expect(codigoAtual({ ...c, codigo: { ...c.codigo, manual: { arquivos: antigos, assinatura: assinar(antigos.map((x) => ({ ...x, texto: x.texto.replaceAll(nome, 'Open Lab') }))) } } }, cat).desatualizado).toBe(false);
   });
   it('aponta pino diferente do ligado e detecta código desatualizado', () => {
     expect(analisarCodigo(codigoAtual(editado, cat))).toMatchObject([{ nivel: 'erro', texto: expect.stringMatching(/PINO_U1 vale 5.*pino 10/) }]);

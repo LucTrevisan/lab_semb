@@ -7,8 +7,8 @@ import { useAvisar, useCatalogo } from '../dados/contexto.tsx';
 import type { PropsAba } from '../dados/useProjeto.ts';
 
 const NIVEIS: Record<Nivel, { nome: string; Icone: typeof Info; cor: string; explica: string }> = {
-  erro: { nome: 'Erro', Icone: OctagonAlert, cor: 'text-fio-positivo', explica: 'O projeto não pode ser validado.' },
-  alerta: { nome: 'Alerta', Icone: TriangleAlert, cor: 'text-[#8a5a00]', explica: 'Precisa ser revisado por uma pessoa.' },
+  erro: { nome: 'Erro', Icone: OctagonAlert, cor: 'text-erro', explica: 'O projeto não pode ser validado.' },
+  alerta: { nome: 'Alerta', Icone: TriangleAlert, cor: 'text-alerta', explica: 'Precisa ser revisado por uma pessoa.' },
   info: { nome: 'Informação', Icone: Info, cor: 'text-mascara', explica: 'Orientação técnica.' },
 };
 const SITUACAO: Record<Verificacao['situacao'], { titulo: string; texto: string }> = {

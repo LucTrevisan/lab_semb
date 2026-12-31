@@ -18,7 +18,7 @@ export function CampoNumero({ rotulo, valor, min, max, vazio, unidade = 'mm', ao
         <input inputMode="decimal" className="campo font-normal" value={t} placeholder={vazio} aria-invalid={erro} onChange={(e) => setT(e.target.value)} onBlur={confirmar} onKeyDown={(e) => { if (e.key === 'Enter') confirmar(); }} />
         <span className="font-normal text-grafite">{unidade}</span>
       </span>
-      {erro && <span role="alert" className="block text-sm font-normal text-fio-positivo">Use um valor de {texto(min)} a {texto(max)}.</span>}
+      {erro && <span role="alert" className="block text-sm font-normal text-erro">Use um valor de {texto(min)} a {texto(max)}.</span>}
     </label>
   );
 }

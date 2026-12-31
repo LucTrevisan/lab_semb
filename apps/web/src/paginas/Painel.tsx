@@ -19,7 +19,7 @@ export function Painel() {
 
   return (
     <div className="max-w-6xl">
-      <title>Painel - lab_IoT</title>
+      <title>Painel - Lab IoT</title>
       <h1>O que vamos montar hoje?</h1>
       <div className="mt-6">
         <section className="painel">

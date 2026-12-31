@@ -84,14 +84,14 @@ export function Editor({ entrega = false }: { entrega?: boolean }) {
 
   return (
     <div className="max-w-7xl">
-      <title>{`${conteudo.nome} - lab_IoT`}</title>
+      <title>{`${conteudo.nome} - Lab IoT`}</title>
       <div className="print:hidden">
       {trabalho ? <Voltar para={entrega ? `/trabalhos/${trabalho.id}` : `/atividades/${trabalho.atividadeId}`}>{trabalho.titulo}</Voltar> : <Voltar para="/projetos">Projetos</Voltar>}
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="sr-only">{conteudo.nome}</h1>
         <CampoNome key={id} nome={conteudo.nome} aoMudar={(nome) => alterar((c) => ({ ...c, nome }), 'nome')} />
-        <span role="status" data-estado={gravacao.estado} className={`inline-flex items-center gap-1.5 ${gravacao.estado === 'erro' || gravacao.estado === 'conflito' ? 'font-medium text-fio-positivo' : 'text-grafite'}`}>
-          {soVer ? <Eye size={18} aria-hidden /> : gravacao.estado === 'salvo' ? <CircleCheck size={18} className="text-[#2f7a41]" aria-hidden /> : gravacao.estado === 'erro' || gravacao.estado === 'conflito' ? <CircleAlert size={18} aria-hidden /> : <LoaderCircle size={18} className="animate-spin" aria-hidden />}
+        <span role="status" data-estado={gravacao.estado} className={`inline-flex items-center gap-1.5 ${gravacao.estado === 'erro' || gravacao.estado === 'conflito' ? 'font-medium text-erro' : 'text-grafite'}`}>
+          {soVer ? <Eye size={18} aria-hidden /> : gravacao.estado === 'salvo' ? <CircleCheck size={18} className="text-ok" aria-hidden /> : gravacao.estado === 'erro' || gravacao.estado === 'conflito' ? <CircleAlert size={18} aria-hidden /> : <LoaderCircle size={18} className="animate-spin" aria-hidden />}
           {soVer ? 'Só para ver' : TEXTO_ESTADO[gravacao.estado]}
         </span>
         <span className="flex">
@@ -108,13 +108,13 @@ export function Editor({ entrega = false }: { entrega?: boolean }) {
         </div>
       )}
       {gravacao.estado === 'erro' && (
-        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-md border border-fio-positivo bg-white p-4">
+        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-md border border-erro bg-caixa p-4">
           <span className="flex-1 whitespace-pre-wrap">{gravacao.erro} Mantenha esta página aberta para não perder a alteração.</span>
           <button type="button" className="botao" onClick={() => void gravarAgora()}>Salvar de novo</button>
         </div>
       )}
       {gravacao.estado === 'conflito' && (
-        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-md border border-fio-positivo bg-white p-4">
+        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-md border border-erro bg-caixa p-4">
           <span className="min-w-64 flex-1">Este projeto foi alterado em outra janela ou por outra pessoa. Suas últimas alterações não foram salvas nele.</span>
           <button type="button" className="botao botao-principal" onClick={() => void salvarCopia()}>Salvar a minha como cópia</button>
           <button type="button" className="botao" onClick={recarregar}>Descartar a minha e abrir a atual</button>
@@ -125,7 +125,7 @@ export function Editor({ entrega = false }: { entrega?: boolean }) {
           {ABAS.map((a, i) => (
             <li key={a.id} ref={a.id === aba ? mostrarAba : undefined} className={COMECA_GRUPO.has(a.id) ? 'ml-1 border-l border-linha pl-1' : undefined}>
               <NavLink to={`${base}/${a.id}`} aria-current={a.id === aba ? 'page' : undefined} className={`flex min-h-12 items-center gap-1.5 border-b-2 px-2 font-medium transition-colors 2xl:px-3 ${a.id === aba ? 'border-mascara text-mascara' : 'border-transparent text-grafite hover:text-mascara'}`}>
-                <span className={`grid size-5.5 place-items-center rounded-full text-xs font-semibold ${etapas[a.id] === 'erro' ? 'bg-fio-positivo text-white' : etapas[a.id] === 'feita' ? 'bg-[#d9f0df] text-[#1f5c2e]' : a.id === aba ? 'bg-mascara text-white' : 'bg-linha text-tinta'}`}>{etapas[a.id] === 'erro' ? <TriangleAlert size={13} aria-hidden /> : etapas[a.id] === 'feita' ? <Check size={14} aria-hidden /> : i + 1}</span>
+                <span className={`grid size-5.5 place-items-center rounded-full text-xs font-semibold ${etapas[a.id] === 'erro' ? 'bg-fio-positivo text-white' : etapas[a.id] === 'feita' ? 'bg-ok-fundo text-ok-forte' : a.id === aba ? 'bg-acao text-white' : 'bg-linha text-tinta'}`}>{etapas[a.id] === 'erro' ? <TriangleAlert size={13} aria-hidden /> : etapas[a.id] === 'feita' ? <Check size={14} aria-hidden /> : i + 1}</span>
                 {a.nome}{etapas[a.id] && <span className="sr-only"> ({etapas[a.id] === 'erro' ? 'tem erros' : 'feita'})</span>}
               </NavLink>
             </li>
@@ -169,7 +169,7 @@ function CampoNome({ nome, aoMudar }: { nome: string; aoMudar: (n: string) => vo
   const [texto, setTexto] = useState(nome);
   useEffect(() => { setTexto(nome); }, [nome]);
   return <input aria-label="Nome do projeto" maxLength={120} value={texto}
-    className="min-w-0 flex-1 basis-72 -ml-2 rounded border border-transparent bg-transparent px-2 py-1 text-2xl font-semibold text-ellipsis  hover:border-linha focus:bg-white"
+    className="min-w-0 flex-1 basis-72 -ml-2 rounded border border-transparent bg-transparent px-2 py-1 text-2xl font-semibold text-ellipsis  hover:border-linha focus:bg-caixa"
     onChange={(e) => { setTexto(e.target.value); if (e.target.value.trim()) aoMudar(e.target.value); }}
     onBlur={() => { if (!texto.trim()) setTexto(nome); }} />;
 }
@@ -253,7 +253,7 @@ function Pecas({ conteudo, alterar, desfazer }: PropsAba) {
           </select>
         </label>
         {placa && <p className="mt-2 max-w-prose">{placa.resumo} <Link className="link" to={`/placas/${placa.id}`}>Ver pinagem</Link></p>}
-        {pendencias.length > 0 && <ul role="alert" className="mt-4 rounded border border-fio-positivo bg-white p-3">{pendencias.map((p) => <li key={p.texto}>{p.texto}</li>)}</ul>}
+        {pendencias.length > 0 && <ul role="alert" className="mt-4 rounded border border-erro bg-caixa p-3">{pendencias.map((p) => <li key={p.texto}>{p.texto}</li>)}</ul>}
 
         <h2 className="mt-7">Peças do projeto ({conteudo.itens.length})</h2>
         {conteudo.itens.length === 0 && <p className="mt-2 text-grafite">Nenhuma peça ainda. Adicione a partir da biblioteca.</p>}

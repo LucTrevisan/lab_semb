@@ -7,7 +7,7 @@ export function EditorRubrica({ rubrica, aoMudar }: { rubrica: Rubrica; aoMudar:
   return (
     <div className="space-y-4">
       {rubrica.map((c, n) => (
-        <fieldset key={c.id} className="rounded border border-linha bg-white p-3">
+        <fieldset key={c.id} className="rounded border border-linha bg-caixa p-3">
           <legend className="sr-only">Critério {n + 1}</legend>
           <div className="flex items-end gap-2">
             <label className="min-w-0 flex-1 text-sm font-medium">Critério<input className="campo mt-1 font-normal" required maxLength={120} value={c.nome} onChange={(e) => mudar(c.id, { nome: e.target.value }, 'nome')} /></label>

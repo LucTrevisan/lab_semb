@@ -99,7 +99,7 @@ async function rota(metodo: string, url: URL, corpo: unknown): Promise<unknown> 
     await mudar(id, (p) => { if (!!p.excluidoEm !== definitivo) throw naoEncontrado(); return definitivo ? null : { ...p, excluidoEm: agora() }; });
     return undefined;
   }
-  throw new Erro(404, 'Disponível só na versão instalada do lab_IoT.');
+  throw new Erro(404, 'Disponível só na versão instalada do Lab IoT.');
 }
 
 export async function responder(url: string, init: RequestInit = {}): Promise<Response> {

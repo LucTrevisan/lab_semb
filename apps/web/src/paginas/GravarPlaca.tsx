@@ -44,7 +44,7 @@ export function GravarPlaca({ conteudo, c, estado, consultar }: { conteudo: Cont
   );
 }
 
-function Final({ fim }: { fim: Fim | null }) { return fim && <p role={fim.ok ? 'status' : 'alert'} className={`mt-2 ${fim.ok ? 'font-medium' : 'text-fio-positivo'}`}>{fim.texto}</p>; }
+function Final({ fim }: { fim: Fim | null }) { return fim && <p role={fim.ok ? 'status' : 'alert'} className={`mt-2 ${fim.ok ? 'font-medium' : 'text-erro'}`}>{fim.texto}</p>; }
 
 function PelaUsb({ c, placaId, trava }: { c: Compilacao; placaId: string; trava: boolean }) {
   const [portas, setPortas] = useState<PortaSerial[] | null>(null);
@@ -71,7 +71,7 @@ function PelaUsb({ c, placaId, trava }: { c: Compilacao; placaId: string; trava:
         <button type="button" className="botao-icone" title="Procurar portas" aria-label="Procurar portas" disabled={portas === null} onClick={() => void procurar()}><RefreshCw size={18} /></button>
         <button type="button" className="botao botao-principal" disabled={!porta || !!c.tarefa || trava || !placaId} onClick={() => void gravar()}><Usb size={18} aria-hidden />Gravar na placa</button>
       </div>
-      {erro && <p role="alert" className="mt-2 text-fio-positivo">{erro}</p>}
+      {erro && <p role="alert" className="mt-2 text-erro">{erro}</p>}
       {!c.tarefa && <Final fim={c.erro ? null : fim} />}
     </section>
   );
@@ -97,11 +97,11 @@ function PeloNavegador({ c, placa, semSerial, ocupada, setOcupada }: { c: Compil
     <section aria-label="Gravar pelo navegador">
       <h2>Gravar pelo navegador</h2>
       {semSerial ? <p className="mt-1">{semSerial}</p> : <>
-        <p className="mt-1">Serve para uma placa ligada neste computador, mesmo que o servidor do lab_IoT esteja em outro.{!binario && ' Compile o programa primeiro.'}</p>
+        <p className="mt-1">Serve para uma placa ligada neste computador, mesmo que o servidor do Lab IoT esteja em outro.{!binario && ' Compile o programa primeiro.'}</p>
         <button type="button" className="botao mt-2" disabled={!binario || ocupada || !!c.tarefa} onClick={() => void gravar()}><Plug size={18} aria-hidden />Escolher porta e gravar</button>
         {ocupada && <div className="mt-2"><progress className="h-3 w-full accent-mascara" max={1} value={andamento} aria-label="Progresso da gravação" /><p>{Math.round(andamento * 100)} %. Não retire o cabo.</p></div>}
         <Final fim={fim} />
-        {registro && <details className="mt-2"><summary className="min-h-9 font-medium">Registro da gravação</summary><pre className="max-h-48 overflow-auto rounded border border-linha bg-white p-2 text-xs whitespace-pre-wrap">{registro}</pre></details>}
+        {registro && <details className="mt-2"><summary className="min-h-9 font-medium">Registro da gravação</summary><pre className="max-h-48 overflow-auto rounded border border-linha bg-caixa p-2 text-xs whitespace-pre-wrap">{registro}</pre></details>}
       </>}
     </section>
   );
@@ -133,7 +133,7 @@ function MonitorDaPlaca({ semSerial, taxaInicial, trava }: { semSerial: string |
         <select className="campo w-auto" aria-label="Velocidade da serial" value={taxa} disabled={aberto} onChange={(e) => setTaxa(Number(e.target.value))}>{TAXAS.map((t) => <option key={t} value={t}>{t} bauds</option>)}</select>
         {aberto ? <button type="button" className="botao" onClick={() => void fechar()}><Unplug size={18} aria-hidden />Desconectar</button> : <button type="button" className="botao" disabled={trava} onClick={() => void abrir()}><Plug size={18} aria-hidden />Conectar</button>}
       </MonitorSerial>
-      {erro && <p role="alert" className="mt-2 text-fio-positivo">{erro}</p>}
+      {erro && <p role="alert" className="mt-2 text-erro">{erro}</p>}
       {aberto && <p className="mt-2 text-sm text-grafite">Desconecte antes de gravar: só um programa por vez usa a porta.</p>}
     </div>
   );

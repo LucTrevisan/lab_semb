@@ -34,7 +34,7 @@ export function Blocos({ conteudo, catalogo, redes, selecao, aoSelecionar }: Pro
   linha(grupo('alimentacao'), -meia - H, NOME.alimentacao);
   linha(grupo('comunicacao'), meia, NOME.comunicacao);
 
-  if (!blocos.length) return <p className="rounded border border-linha bg-white p-5">Adicione sensores, atuadores ou módulos para ver o diagrama de blocos.</p>;
+  if (!blocos.length) return <p className="rounded border border-linha bg-caixa p-5">Adicione sensores, atuadores ou módulos para ver o diagrama de blocos.</p>;
   const todos = limites([...caixas.values()]);
   return (
     <Quadro rotulo="Diagrama de blocos" limites={{ ...todos, y: todos.y - 30, h: todos.h + 30 }} chave="blocos" aoClicarFundo={() => aoSelecionar(null)}
@@ -70,7 +70,7 @@ export function Blocos({ conteudo, catalogo, redes, selecao, aoSelecionar }: Pro
           <rect {...caixa(c)} rx="6" fill={FUNDO[b.grupo]} stroke={selecao?.id === b.item.id ? '#f2b705' : '#4b5d67'} strokeWidth={selecao?.id === b.item.id ? 5 : 1.2} strokeDasharray={ligado ? undefined : '6 5'} />
           <FiguraComponente componente={b.componente} parametros={b.item.parametros} caixa={{ x: c.x + 4, y: c.y + 14, width: 60, height: 48 }} />
           <foreignObject x={c.x + 66} y={c.y + 4} width={W - 70} height={H - 8}>
-            <div className="flex h-full flex-col justify-center text-[13px] leading-tight text-tinta"><strong>{b.item.ref}</strong><span>{b.componente.nome}</span>{!ligado && <em className="not-italic text-fio-positivo">sem ligação</em>}</div>
+            <div className="flex h-full flex-col justify-center text-[13px] leading-tight text-tinta"><strong>{b.item.ref}</strong><span>{b.componente.nome}</span>{!ligado && <em className="not-italic text-erro">sem ligação</em>}</div>
           </foreignObject>
         </g>); })}
     </Quadro>

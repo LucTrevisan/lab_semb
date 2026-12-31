@@ -33,10 +33,10 @@ export function Pinagem({ placa }: { placa: Placa }) {
             aria-label={`Pino ${p.rotulo}, ${TIPO[p.tipo]}${temAlerta(p) ? ', com restrição de uso' : ''}`}
             className={`flex h-7 w-full items-center gap-1 rounded-sm hover:bg-manta ${lado === 'esq' ? 'flex-row-reverse' : ''} ${p.id === idPino ? 'bg-multimetro/35' : ''} ${atende(p) ? '' : 'opacity-20'}`}
           >
-            <span className={`h-0.5 w-4 shrink-0 ${p.tipo === 'gnd' ? 'bg-fio-gnd' : p.tipo === 'alimentacao' ? 'bg-fio-positivo' : 'bg-[#8b979e]'}`} />
+            <span className={`h-0.5 w-4 shrink-0 ${p.tipo === 'gnd' ? 'bg-fio-gnd ring-1 ring-grafite/60' : p.tipo === 'alimentacao' ? 'bg-fio-positivo' : 'bg-[#8b979e]'}`} />
             {p.gpio !== undefined && <span className="serigrafia shrink-0 text-sm">{placa.prefixoGpio}{p.gpio}</span>}
-            {p.tipo === 'alimentacao' && <span className="serigrafia shrink-0 text-sm text-fio-positivo">{p.tensao}</span>}
-            {temAlerta(p) && <TriangleAlert size={15} className="shrink-0 text-[#a65a00]" aria-hidden />}
+            {p.tipo === 'alimentacao' && <span className="serigrafia shrink-0 text-sm text-erro">{p.tensao}</span>}
+            {temAlerta(p) && <TriangleAlert size={15} className="shrink-0 text-alerta" aria-hidden />}
             {p.funcoes.map((f) => <span key={f.nome} className={`serigrafia shrink-0 rounded-sm px-1.5 text-[13px] leading-5 whitespace-nowrap ${COR_FUNCAO[f.tipo]}`}>{f.nome}</span>)}
           </button>
         </li>
@@ -61,7 +61,7 @@ export function Pinagem({ placa }: { placa: Placa }) {
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Destacar pinos por função">
         {([null, ...filtros, 'alerta'] as Filtro[]).map((f) => (
           <button key={f ?? 'todos'} type="button" aria-pressed={filtro === f} onClick={() => setFiltro(f)}
-            className="min-h-9 rounded border border-linha bg-white px-3 font-medium aria-pressed:border-mascara aria-pressed:bg-mascara aria-pressed:text-white">
+            className="min-h-9 rounded border border-linha bg-caixa px-3 font-medium aria-pressed:border-mascara aria-pressed:bg-acao aria-pressed:text-white">
             {f === null ? 'Todos os pinos' : f === 'alerta' ? 'Com restrição' : NOMES_FUNCAO[f]}
           </button>
         ))}
@@ -81,7 +81,7 @@ export function Pinagem({ placa }: { placa: Placa }) {
             {coluna('dir')}
           </div>
         </div>
-        <div aria-live="polite" className="rounded border border-linha bg-white p-4 2xl:self-start">
+        <div aria-live="polite" className="rounded border border-linha bg-caixa p-4 2xl:self-start">
           {pino ? (
             <>
               <h3 className="text-lg">{pino.rotulo}{pino.gpio !== undefined && pino.rotulo !== placa.prefixoGpio + pino.gpio && ` (${placa.prefixoGpio}${pino.gpio})`}</h3>
@@ -93,7 +93,7 @@ export function Pinagem({ placa }: { placa: Placa }) {
               )}
               {pino.avisos.map((a) => (
                 <p key={a.texto} className="mt-3 flex gap-2">
-                  {a.nivel === 'alerta' && <TriangleAlert size={18} className="mt-0.5 shrink-0 text-[#a65a00]" aria-label="Atenção:" />}{a.texto}
+                  {a.nivel === 'alerta' && <TriangleAlert size={18} className="mt-0.5 shrink-0 text-alerta" aria-label="Atenção:" />}{a.texto}
                 </p>
               ))}
             </>

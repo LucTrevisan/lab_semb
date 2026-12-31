@@ -16,7 +16,7 @@ Situação: fases 1 a 7 concluídas.
 
 Os 13 projetos prontos e o projeto de validação já têm ligações, regras e código. Nenhum foi montado em bancada: teste cada um antes de usar em aula.
 
-O 3D mostra a montagem na protoboard. O gabinete tem a própria vista em 3D, com as peças dentro.
+O 3D mostra a montagem na protoboard, também durante a simulação. A placa de circuito e o gabinete têm vistas próprias em 3D, com as peças e uma animação de montagem.
 
 ## Dependências a instalar
 

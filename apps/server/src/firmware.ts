@@ -20,7 +20,7 @@ export interface PortaSerial { porta: string; nome: string; placa: string | null
 export interface EstadoFirmware { versao: string; nucleos: { id: string; versao: string }[]; bibliotecas: string[] }
 export type AoSair = (texto: string) => void;
 
-/** Compilador e gravador usados pelo servidor. Sem eles, o restante do lab_IoT continua funcionando. */
+/** Compilador e gravador usados pelo servidor. Sem eles, o restante do Lab IoT continua funcionando. */
 export interface AdaptadorFirmware {
   estado(sinal: AbortSignal): Promise<EstadoFirmware>;
   compilar(fqbn: string, arquivos: Arquivo[], sinal: AbortSignal, aoSair: AoSair): Promise<ResultadoCompilacao>;
@@ -100,10 +100,10 @@ export class ArduinoCli implements AdaptadorFirmware {
   /** Assinatura do que está compilado na pasta de cada placa. */
   private naPasta = new Map<string, string>();
 
-  /** "pasta" guarda bibliotecas instaladas pelo lab_IoT e os arquivos de compilação. As pastas do Arduino IDE não são alteradas. */
+  /** "pasta" guarda bibliotecas instaladas pelo Lab IoT e os arquivos de compilação. As pastas do Arduino IDE não são alteradas. */
   constructor(exe: string, pasta: string) {
     this.exe = exe; this.pasta = pasta;
-    // As chaves e os endereços do lab_IoT não passam para o compilador.
+    // As chaves e os endereços do Lab IoT não passam para o compilador.
     this.env = { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('OPENLAB_'))), ARDUINO_LOCALE: 'en', ARDUINO_UPDATER_ENABLE_NOTIFICATION: 'false' };
   }
 
@@ -178,7 +178,7 @@ export class ArduinoCli implements AdaptadorFirmware {
     if (tem('flash_args')) return lerFlashArgs(ler('flash_args').toString('utf8'), ler);
     if (tem(`${p}.uf2`)) return { formato: 'uf2', dados: ler(`${p}.uf2`).toString('base64') };
     if (tem(`${p}.hex`)) return { formato: 'hex', dados: ler(`${p}.hex`).toString('utf8') };
-    throw new ErroFirmware('O compilador não gerou um arquivo que o lab_IoT saiba gravar.');
+    throw new ErroFirmware('O compilador não gerou um arquivo que o Lab IoT saiba gravar.');
   }
 
   async instalarBibliotecas(nomes: string[], sinal: AbortSignal, aoSair: AoSair): Promise<void> {

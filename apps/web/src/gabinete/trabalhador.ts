@@ -17,7 +17,7 @@ self.onmessage = async (e: MessageEvent<{ conteudo: ConteudoProjeto; catalogo: B
     const [m, fonte] = await Promise.all([Modulo({ locateFile: () => urlWasm }), fetch(urlFonte).then((x) => x.arrayBuffer())]);
     m.setup();
     const letras = criarLetras(parse, fonte), { base, tampa, ...gabinete } = r.gabinete;
-    const parte = (s: typeof base, virar: boolean): Parte => { const solido = avaliar(m, s, letras); return { malha: malhaDe(solido), stl: paraStl(malhaDe(naMesa(solido, virar))), scad: `// lab_IoT. Medidas em milímetros.\n$fn = 48;\n${paraScad(s, letras)}\n` }; };
+    const parte = (s: typeof base, virar: boolean): Parte => { const solido = avaliar(m, s, letras); return { malha: malhaDe(solido), stl: paraStl(malhaDe(naMesa(solido, virar))), scad: `// Lab IoT. Medidas em milímetros.\n$fn = 48;\n${paraScad(s, letras)}\n` }; };
     responder({ ok: true, gabinete, base: parte(base, false), tampa: parte(tampa, true) });
   } catch (erro) { console.error(erro); responder({ ok: false, motivo: 'Não foi possível calcular o gabinete. Recarregue a página e tente de novo.' }); }
 };

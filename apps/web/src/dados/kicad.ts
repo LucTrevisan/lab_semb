@@ -7,7 +7,7 @@ export interface AchadoKicad { origem: 'esquema' | 'placa'; nivel: 'erro' | 'ale
 
 async function pedir(url: string, sinal?: AbortSignal, conteudo?: ConteudoProjeto): Promise<Response> {
   const r = await chamar(url, conteudo ? { method: 'POST', signal: sinal, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ conteudo }) } : { signal: sinal })
-    .catch((e: Error) => { throw e.name === 'AbortError' ? e : new Error('Sem resposta do servidor. Verifique se o lab_IoT está em execução.'); });
+    .catch((e: Error) => { throw e.name === 'AbortError' ? e : new Error('Sem resposta do servidor. Verifique se o Lab IoT está em execução.'); });
   if (r.ok) return r;
   const d = await r.json().catch(() => null) as { mensagem?: string } | null;
   throw new Error(d?.mensagem ?? `O servidor respondeu com o erro ${r.status}.`);

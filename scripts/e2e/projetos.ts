@@ -65,7 +65,7 @@ await passo('projeto de validação: cria, exporta e importa sem perda', async (
 await passo('recusa arquivo que não é projeto', async () => {
   await page.goto(`${base}/projetos`);
   await page.locator('input[type=file]').setInputFiles({ name: 'foto.json', mimeType: 'application/json', buffer: Buffer.from('nada') });
-  await page.getByText('não é um projeto do lab_IoT').waitFor();
+  await page.getByText('não é um projeto do Lab IoT').waitFor();
 });
 
 await passo('conflito entre janelas preserva as duas versões', async () => {

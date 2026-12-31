@@ -6,8 +6,8 @@ export function Sobre() {
   const { placas, componentes, problemas } = useCatalogo();
   return (
     <div className="max-w-3xl">
-      <title>Sobre - lab_IoT</title>
-      <h1>Sobre o lab_IoT</h1>
+      <title>Sobre - Lab IoT</title>
+      <h1>Sobre o Lab IoT</h1>
       <div className="painel mt-6 space-y-3">
         <p>Plataforma educacional livre para projeto de eletrônica, IoT e robótica. Versão 0.7.0, com as sete fases previstas: projetos, placas, componentes, ligações, lista de materiais, código Arduino, montagem por texto, protoboard, 3D, verificação elétrica, simulação, compilação, gravação por USB, placa de circuito, gabinete, documentos didáticos, turmas e avaliação.</p>
         <p>É gratuita e tem licença AGPL-3.0. Você pode usar, estudar, modificar e distribuir. {FONTE ? <>O <a className="link" href={FONTE}>código-fonte</a> e o texto da licença estão no GitHub.</> : 'O código-fonte e o texto da licença ficam na pasta de instalação.'} Quem oferecer uma versão modificada em rede deve disponibilizar o código dela aos usuários.</p>
@@ -44,9 +44,9 @@ function SoInstalada() {
 }
 /** Ocupa o lugar das telas que dependem de contas. */
 export function TurmasNaDemo() {
-  return <div className="max-w-3xl"><title>Turmas - lab_IoT</title><h1>Turmas</h1><p className="mt-3 max-w-prose">Nesta demonstração não há contas. Na versão instalada, o professor cria turmas, publica atividades, acompanha os alunos e avalia com rubricas. Aqui você já pode montar os documentos da aula, na etapa Documentação de cada projeto.</p><SoInstalada /></div>;
+  return <div className="max-w-3xl"><title>Turmas - Lab IoT</title><h1>Turmas</h1><p className="mt-3 max-w-prose">Nesta demonstração não há contas. Na versão instalada, o professor cria turmas, publica atividades, acompanha os alunos e avalia com rubricas. Aqui você já pode montar os documentos da aula, na etapa Documentação de cada projeto.</p><SoInstalada /></div>;
 }
 
 export function NaoEncontrada() {
-  return <div><title>Página não encontrada - lab_IoT</title><h1>Página não encontrada</h1><p className="mt-3">O endereço não existe ou o item saiu do catálogo. <Link className="link" to="/">Ir para o painel</Link></p></div>;
+  return <div><title>Página não encontrada - Lab IoT</title><h1>Página não encontrada</h1><p className="mt-3">O endereço não existe ou o item saiu do catálogo. <Link className="link" to="/">Ir para o painel</Link></p></div>;
 }

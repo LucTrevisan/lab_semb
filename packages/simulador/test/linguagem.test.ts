@@ -1,4 +1,4 @@
-import { conteudoVazio } from '@openlab/core';
+import { codigoAtual, conteudoVazio } from '@openlab/core';
 import { describe, expect, it } from 'vitest';
 import { cat } from '../../core/test/montar.ts';
 import { MotorComportamental } from '../src/index.ts';
@@ -104,4 +104,16 @@ describe('erros com a linha e a causa', () => {
     ['#include <WiFi.h>\nvoid setup() {}\nvoid loop() {}', /WiFi\.h não serve para a placa Arduino Uno/, 1], ['int f(int n) { return f(n + 1); }\nvoid setup() { f(0); }\nvoid loop() {}', /Muitas chamadas/, 1],
     [`${p1}char c[3]; strcpy(c, "abcd");${p2}`, /não cabe no vetor/, 2],
   ])('%#', (codigo, texto, linha) => { const e = erro(codigo); expect(e.mensagem).toMatch(texto); if (linha) expect(e.linha).toBe(linha); });
+});
+
+it('conta as conversas do programa com cada peça', () => {
+  const c = cat.modelos.find((m) => m.id === 'monitor-ambiente-esp32c3')!.conteudo, m = new MotorComportamental(c, cat, codigoAtual(c, cat).arquivos);
+  const de = (tipo: string) => m.bancada.retrato().pecas.find((x) => x.itemId === c.itens.find((i) => i.componenteId === tipo)!.id)!.acessos;
+  expect(de('dht22')).toBe(0);
+  m.executar(6e6, () => false);
+  const [sensor, tela] = [de('dht22'), de('oled-ssd1306')];
+  expect(sensor).toBeGreaterThan(0); expect(tela).toBeGreaterThan(0);
+  m.executar(12e6, () => false); expect(de('dht22')).toBeGreaterThan(sensor);
+  // Um LED não conversa: recebe só o nível do pino.
+  expect(m.bancada.retrato().pecas.find((x) => x.itemId === c.itens.find((i) => i.componenteId.startsWith('led'))!.id)!.acessos).toBe(0);
 });

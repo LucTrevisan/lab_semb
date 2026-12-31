@@ -9,7 +9,7 @@ export function PlantaTampa({ g, parede, aoMover }: { g: Omit<Gabinete, 'base' |
   const limitar = (v: number, min: number, max: number) => Math.round(Math.min(max, Math.max(min, v)) * 2) / 2;
   const mover = (k: Gabinete['pecasTampa'][number], x: number, y: number) => aoMover(k.id, limitar(x, k.w / 2, W - k.w / 2), limitar(y, k.h / 2, H - k.h / 2));
   return (
-    <svg ref={svg} viewBox={`${-p - 1} ${-p - 1} ${W + 2 * p + 2} ${H + 2 * p + 2}`} className="mt-2 max-h-80 w-full touch-none select-none rounded border border-linha bg-white p-2" role="group" aria-label="Tampa vista de cima"
+    <svg ref={svg} viewBox={`${-p - 1} ${-p - 1} ${W + 2 * p + 2} ${H + 2 * p + 2}`} className="papel mt-2 max-h-80 w-full touch-none select-none rounded border border-linha bg-caixa p-2" role="group" aria-label="Tampa vista de cima"
       onPointerMove={(e) => { if (arrasto) { const q = ponto(e); setArrasto({ ...arrasto, dx: q.x - arrasto.x0, dy: q.y - arrasto.y0 }); } }}
       onPointerUp={() => { const k = arrasto && g.pecasTampa.find((q) => q.id === arrasto.id); if (k && Math.hypot(arrasto.dx, arrasto.dy) > 0.5) mover(k, k.x + arrasto.dx, k.y + arrasto.dy); setArrasto(null); }}
       onPointerCancel={() => setArrasto(null)}>

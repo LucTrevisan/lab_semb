@@ -1,4 +1,4 @@
-# lab_IoT
+# Lab IoT
 
 Plataforma educacional livre para projetar dispositivos de eletrônica, IoT e robótica. Gratuita, sem assinatura e sem limite de projetos. Funciona em rede local, sem internet.
 
@@ -49,7 +49,7 @@ npm run laboratorio
 
 Abre o servidor para a rede com HTTPS e mostra o endereço dos alunos. Permita as portas 8443 e 8080 no firewall. Depois crie a conta de professor em **Turmas**: enquanto não houver contas, quem acessar o endereço pode ver, alterar e excluir todos os projetos. O passo a passo, com a instalação do certificado, está em [conduzir uma atividade](docs/ENSINO.md).
 
-Quem usa o lab_IoT sozinho não precisa de conta.
+Quem usa o Lab IoT sozinho não precisa de conta.
 
 | Variável | Padrão | Uso |
 |---|---|---|
@@ -68,7 +68,7 @@ Quem usa o lab_IoT sozinho não precisa de conta.
 
 ### Compilar e gravar (opcional)
 
-Instale o [Arduino IDE 2](https://www.arduino.cc/en/software) ou o arduino-cli no computador do servidor, com o pacote de cada placa. O lab_IoT o encontra ao iniciar. Sem ele, a simulação comportamental e o restante continuam funcionando. A imagem Docker não inclui o arduino-cli. Detalhes em [simulação, compilação e gravação](docs/SIMULACAO.md).
+Instale o [Arduino IDE 2](https://www.arduino.cc/en/software) ou o arduino-cli no computador do servidor, com o pacote de cada placa. O Lab IoT o encontra ao iniciar. Sem ele, a simulação comportamental e o restante continuam funcionando. A imagem Docker não inclui o arduino-cli. Detalhes em [simulação, compilação e gravação](docs/SIMULACAO.md).
 
 ### Fabricar placas (opcional)
 

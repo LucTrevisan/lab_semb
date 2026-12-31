@@ -6,7 +6,7 @@ import { Constants } from '@babylonjs/core/Engines/constants';
 import { ImageProcessingConfiguration } from '@babylonjs/core/Materials/imageProcessingConfiguration';
 import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
-import { Matrix, Vector3 } from '@babylonjs/core/Maths/math.vector';
+import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
@@ -152,7 +152,13 @@ export class Molde {
   readonly acervo: Acervo;
   private lotes = new Map<string, Lote>();
   private base = Matrix.Identity();
+  private marcas: [string, Matrix][] = []; private moveis: [TransformNode, Matrix][] = [];
   constructor(acervo: Acervo) { this.acervo = acervo; }
+
+  /** Ponto com nome, como o lugar de uma luz. Vira um nó sem forma. */
+  marca(nome: string, x: number, y: number, z: number) { this.marcas.push([nome, Matrix.Translation(x, y, z).multiply(this.base)]); }
+  /** Parte que se move sozinha, desenhada em torno da própria origem. O nó com esse nome gira em y. */
+  movel(nome: string, desenhar: (b: Molde) => void) { const m = new Molde(this.acervo); desenhar(m); this.moveis.push([m.concluir(nome), this.base]); }
 
   /** Desenha com outra origem e outro giro (em graus: primeiro em x, depois em y). */
   em(x: number, y: number, z: number, giroY: number, desenhar: () => void, giroX = 0, giroZ = 0) {
@@ -249,6 +255,9 @@ export class Molde {
       v.positions = l.p; v.normals = l.n; v.uvs = l.uv; v.indices = l.i; v.applyToMesh(malha);
       malha.material = l.material; malha.parent = raiz;
     }
+    const colocar = (no: TransformNode, m: Matrix) => { const q = new Quaternion(); m.decompose(no.scaling, q, no.position); no.rotationQuaternion = q; no.parent = raiz; };
+    for (const [n, m] of this.marcas) colocar(new TransformNode(n, this.acervo.scene), m);
+    for (const [no, m] of this.moveis) { const eixo = new TransformNode(`eixo ${no.name}`, this.acervo.scene); colocar(eixo, m); no.parent = eixo; }
     return raiz;
   }
 }

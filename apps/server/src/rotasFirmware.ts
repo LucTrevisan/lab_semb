@@ -54,7 +54,7 @@ export function rotasFirmware(app: FastifyInstance, firmware: AdaptadorFirmware 
   app.post('/api/firmware/bibliotecas', (req, res) => {
     if (req.usuario?.papel === 'aluno') throw new ErroHttp(403, 'so-professor', 'Peça ao professor para instalar a biblioteca no servidor.');
     const f = exigir(), { nomes } = validar(Instalar, req.body), fora = nomes.filter((n) => !conhecidas.has(n));
-    if (fora.length) throw new ErroHttp(400, 'biblioteca-desconhecida', `O lab_IoT instala só as bibliotecas do catálogo. Instale pelo Arduino IDE: ${fora.join(', ')}.`);
+    if (fora.length) throw new ErroHttp(400, 'biblioteca-desconhecida', `O Lab IoT instala só as bibliotecas do catálogo. Instale pelo Arduino IDE: ${fora.join(', ')}.`);
     return acompanhar(res, async (sinal, aoSair) => { await f.instalarBibliotecas(nomes, sinal, aoSair); return { nomes }; });
   });
   app.get('/api/firmware/portas', async (req) => {

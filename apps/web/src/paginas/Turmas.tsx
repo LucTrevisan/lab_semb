@@ -19,13 +19,13 @@ export function Turmas() {
   const { contas, professor, precisaCodigo } = useSessao();
   return (
     <div className="max-w-6xl">
-      <title>Turmas - lab_IoT</title>
+      <title>Turmas - Lab IoT</title>
       <h1>Turmas</h1>
       {!contas ? (
         <section className="painel mt-6">
           <h2>Crie a conta do professor para começar</h2>
           <p className="mt-2 max-w-prose">Com contas, você cadastra turmas, cria atividades, recebe entregas e avalia. Tudo fica neste servidor.</p>
-          <p className="mt-2 max-w-prose"><strong>A partir daí, o lab_IoT pede usuário e senha para todos.</strong> Os projetos que já existem passam para a sua conta.</p>
+          <p className="mt-2 max-w-prose"><strong>A partir daí, o Lab IoT pede usuário e senha para todos.</strong> Os projetos que já existem passam para a sua conta.</p>
           <PrimeiraConta precisaCodigo={precisaCodigo} aoCriar={() => window.location.reload()} />
         </section>
       ) : professor ? <DoProfessor /> : <DoAluno />}
@@ -87,7 +87,7 @@ export function PaginaTurma() {
   const fazer = async (f: () => Promise<unknown>, texto = '') => { try { await f(); if (texto) avisar({ texto }); } catch (e) { avisar({ texto: mensagem(e), erro: true }); } await recarregar(); };
   return (
     <div className="max-w-6xl">
-      <title>{`${t.nome} - lab_IoT`}</title>
+      <title>{`${t.nome} - Lab IoT`}</title>
       <Voltar para="/turmas">Turmas</Voltar>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div><h1>{t.nome}</h1><p className="text-grafite">{[t.periodo, t.arquivada && 'Arquivada: os alunos não veem esta turma'].filter(Boolean).join('. ')}</p></div>

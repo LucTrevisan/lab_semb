@@ -41,7 +41,7 @@ export function Projetos() {
   async function importar(arquivo: File) {
     let dados: unknown;
     try { dados = JSON.parse(await arquivo.text()); }
-    catch { avisar({ texto: `"${arquivo.name}" não é um projeto do lab_IoT. Escolha um arquivo .openlab.json.`, erro: true }); return; }
+    catch { avisar({ texto: `"${arquivo.name}" não é um projeto do Lab IoT. Escolha um arquivo .openlab.json.`, erro: true }); return; }
     try { navegar(`/projetos/${(await api.importar(dados)).id}`); }
     catch (e) { avisar({ texto: `"${arquivo.name}" não pôde ser importado.\n${mensagem(e)}`, erro: true }); }
   }
@@ -50,7 +50,7 @@ export function Projetos() {
 
   return (
     <div className="max-w-6xl">
-      <title>Projetos - lab_IoT</title>
+      <title>Projetos - Lab IoT</title>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1>{lixeira ? 'Lixeira' : 'Projetos'}</h1>
         <div className="flex flex-wrap gap-2">
@@ -99,7 +99,7 @@ export function Projetos() {
           </div>
         )}
       </div>
-      <dialog ref={dialogo} aria-labelledby="titulo-exclusao" className="m-auto max-w-md rounded-md bg-folha p-6 text-tinta backdrop:bg-tinta/60">
+      <dialog ref={dialogo} aria-labelledby="titulo-exclusao" className="m-auto max-w-md rounded-md bg-folha p-6 text-tinta backdrop:bg-veu">
         <h2 id="titulo-exclusao">Excluir "{aExcluir?.nome}" definitivamente?</h2>
         <p className="mt-2 mb-5">O projeto não poderá ser recuperado.</p>
         <form method="dialog" className="flex justify-end gap-2">

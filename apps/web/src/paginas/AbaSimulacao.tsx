@@ -1,6 +1,6 @@
 import { bibliotecasDoCodigo, codigoAtual, PLACA, type ConteudoProjeto } from '@openlab/core';
 import { Pause, Play, RotateCcw, Square } from 'lucide-react';
-import { useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useCompilacao } from '../dados/compilacao.ts';
 import { useCatalogo } from '../dados/contexto.tsx';
@@ -13,12 +13,13 @@ import { Peca } from '../simulacao/Pecas.tsx';
 import { Sinais } from '../simulacao/Sinais.tsx';
 import { useSimulacao } from '../simulacao/useSimulacao.ts';
 
+const Bancada3D = lazy(() => import('../simulacao/Bancada3D.tsx'));
 const VELOCIDADES = [0.01, 0.1, 0.5, 1, 2, 5, 10];
 const vezes = (n: number) => `${n.toLocaleString('pt-BR', { maximumFractionDigits: n < 0.1 ? 3 : n < 10 ? 2 : 0 })}×`;
 const relogio = (us: number) => { const s = us / 1e6; return `${Math.floor(s / 60)}:${(s % 60).toLocaleString('pt-BR', { minimumIntegerDigits: 2, minimumFractionDigits: 1, maximumFractionDigits: 1 })}`; };
 const MODOS: Record<Modo, { nome: string; explica: string; rodando: string }> = {
   comportamental: {
-    nome: 'Simulação comportamental', explica: 'O lab_IoT interpreta o texto do seu programa e usa modelos próprios no lugar das bibliotecas. Funciona em todas as placas, sem compilar.',
+    nome: 'Simulação comportamental', explica: 'O Lab IoT interpreta o texto do seu programa e usa modelos próprios no lugar das bibliotecas. Funciona em todas as placas, sem compilar.',
     rodando: 'Simulação comportamental: o texto do programa está sendo interpretado. Não é o firmware em execução.',
   },
   firmware: {
@@ -38,13 +39,14 @@ export function AbaSimulacao({ conteudo }: PropsAba) {
   const [modo, setModo] = useState<Modo>('comportamental');
   const [velocidade, setVelocidade] = useState(1);
   const [janela, setJanela] = useState(2_000_000);
+  const [ver3d, setVer3d] = useState(true);
   const usado = useRef({ chave: '', modo });
   const chave = useMemo(() => chaveDe(conteudo, arquivos), [conteudo, arquivos]);
 
   if (!placa) return <><h2 className="text-xl">Escolha a placa para simular</h2><p className="mt-1">A simulação usa a placa, as ligações e o código do projeto.</p><p className="mt-3"><Link className="link" to="../componentes" relative="path">Ir para Componentes</Link></p></>;
 
   const temAvr = placa.fqbn.startsWith('arduino:avr:');
-  const semFirmware = temAvr ? motivoSemCompilador(estado, placa.id) : `O lab_IoT executa firmware só do Arduino Uno e do Nano. Para a ${placa.nome}, use a simulação comportamental.`;
+  const semFirmware = temAvr ? motivoSemCompilador(estado, placa.id) : `O Lab IoT executa firmware só do Arduino Uno e do Nano. Para a ${placa.nome}, use a simulação comportamental.`;
   const ativa = s.situacao === 'rodando' || s.situacao === 'pausada' || s.situacao === 'abrindo';
   const mudou = s.situacao !== 'parada' && usado.current.chave !== chave;
   const modoAtivo = MODOS[usado.current.modo];
@@ -74,7 +76,7 @@ export function AbaSimulacao({ conteudo }: PropsAba) {
           {(Object.keys(MODOS) as Modo[]).map((m) => {
             const motivo = m === 'firmware' ? semFirmware : null;
             return (
-              <label key={m} className={`flex gap-3 rounded border p-4 ${modo === m ? 'border-mascara bg-white ring-1 ring-mascara' : 'border-linha'} ${motivo ? '' : 'cursor-pointer'}`}>
+              <label key={m} className={`flex gap-3 rounded border p-4 ${modo === m ? 'border-mascara bg-caixa ring-1 ring-mascara' : 'border-linha'} ${motivo ? '' : 'cursor-pointer'}`}>
                 <input type="radio" name="modo" className="mt-1 size-4 accent-mascara" checked={modo === m} disabled={!!motivo} onChange={() => trocarModo(m)} />
                 <span><strong className="font-medium">{MODOS[m].nome}</strong><span className="block">{MODOS[m].explica}</span>{motivo && <span className="mt-1 block text-grafite">{motivo}</span>}</span>
               </label>
@@ -94,11 +96,16 @@ export function AbaSimulacao({ conteudo }: PropsAba) {
       </div>
 
       {modo === 'firmware' && (compilacao.tarefa || compilacao.erro || !compilacao.resultado?.ok) && <PainelCompilacao c={compilacao} estado={estado} placaId={placa.id} bibliotecas={bibliotecasDoCodigo(arquivos).filter((b) => b.conhecida).map((b) => b.nome)} aoInstalar={consultar} />}
-      {ativa && <p data-modo={usado.current.modo} className="rounded bg-mascara px-4 py-2 font-medium text-white">{modoAtivo.rodando}</p>}
-      {mudou && <div role="alert" className="flex flex-wrap items-center gap-3 rounded border border-fio-positivo bg-white p-3"><span className="min-w-56 flex-1">O projeto mudou depois do início. O que aparece abaixo é da versão anterior.</span><button type="button" className="botao" onClick={() => void iniciar()}>Reiniciar com a versão atual</button></div>}
-      {s.erro && <div role="alert" className="rounded border border-fio-positivo bg-white p-3"><strong className="text-fio-positivo">{s.retrato ? 'O programa parou.' : 'O programa não iniciou.'}</strong> {s.erro.linha ? `${s.erro.arquivo ? `${s.erro.arquivo}, ` : ''}linha ${s.erro.linha}: ` : ''}{s.erro.mensagem} <Link className="link" to="../codigo" relative="path">Abrir o código</Link></div>}
+      {ativa && <p data-modo={usado.current.modo} className="rounded bg-acao px-4 py-2 font-medium text-white">{modoAtivo.rodando}</p>}
+      {mudou && <div role="alert" className="flex flex-wrap items-center gap-3 rounded border border-erro bg-caixa p-3"><span className="min-w-56 flex-1">O projeto mudou depois do início. O que aparece abaixo é da versão anterior.</span><button type="button" className="botao" onClick={() => void iniciar()}>Reiniciar com a versão atual</button></div>}
+      {s.erro && <div role="alert" className="rounded border border-erro bg-caixa p-3"><strong className="text-erro">{s.retrato ? 'O programa parou.' : 'O programa não iniciou.'}</strong> {s.erro.linha ? `${s.erro.arquivo ? `${s.erro.arquivo}, ` : ''}linha ${s.erro.linha}: ` : ''}{s.erro.mensagem} <Link className="link" to="../codigo" relative="path">Abrir o código</Link></div>}
       {s.retrato && s.retrato.avisos.length > 0 && <section aria-label="Avisos da simulação" className="aviso"><h2>Avisos da simulação</h2><ul className="mt-1 list-disc pl-5">{s.retrato.avisos.map((a) => <li key={a}>{a}</li>)}</ul></section>}
       {s.semModelo.length > 0 && ativa && <p>Sem modelo de simulação: {s.semModelo.join(', ')}. Estas peças ficam no circuito, mas não reagem.</p>}
+
+      <section aria-label="Montagem em 3D">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h2>Montagem</h2><button type="button" className="botao" aria-expanded={ver3d} onClick={() => setVer3d(!ver3d)}>{ver3d ? 'Ocultar o 3D' : 'Mostrar o 3D'}</button></div>
+        {ver3d && <Suspense fallback={<p role="status" className="grid h-[30rem] place-items-center rounded border border-linha bg-manta">Montando em 3D…</p>}><Bancada3D conteudo={conteudo} retrato={mudou ? null : s.retrato} grupos={s.grupos} situacao={s.situacao} /></Suspense>}
+      </section>
 
       {!s.retrato && !s.erro && <p className="text-grafite">{conteudo.itens.length === 0 ? 'O projeto ainda não tem peças. A simulação mostra só a placa e a serial.' : 'Ao iniciar, aparecem aqui as peças do projeto, com os valores dos sensores para você alterar.'}</p>}
       {s.retrato && <>

@@ -2,7 +2,7 @@
 
 ## Placa de circuito
 
-A placa sai das redes do projeto. O lab_IoT não cria nem remove ligações: cada rede da placa tem exatamente os pinos da rede do editor, e um teste compara as duas em todos os projetos prontos.
+A placa sai das redes do projeto. O Lab IoT não cria nem remove ligações: cada rede da placa tem exatamente os pinos da rede do editor, e um teste compara as duas em todos os projetos prontos.
 
 1. A verificação elétrica não pode ter erros.
 2. As peças são posicionadas e as trilhas, traçadas automaticamente. Arraste ou gire uma peça, e as trilhas são refeitas.
@@ -27,7 +27,7 @@ Com duas faces, todos os projetos prontos fecham sozinhos. Com uma, para corros�
 
 ### KiCad no servidor
 
-Instale o [KiCad](https://www.kicad.org/download/) 8 ou mais novo no computador do servidor e reinicie o lab_IoT. Se ele não for encontrado, informe o caminho do `kicad-cli` em `OPENLAB_KICAD_CLI`. O servidor gera os arquivos a partir do projeto e não aceita arquivos do KiCad enviados. As configurações ficam em `dados/kicad`, sem mexer nas do usuário.
+Instale o [KiCad](https://www.kicad.org/download/) 8 ou mais novo no computador do servidor e reinicie o Lab IoT. Se ele não for encontrado, informe o caminho do `kicad-cli` em `OPENLAB_KICAD_CLI`. O servidor gera os arquivos a partir do projeto e não aceita arquivos do KiCad enviados. As configurações ficam em `dados/kicad`, sem mexer nas do usuário.
 
 ## Gabinete
 

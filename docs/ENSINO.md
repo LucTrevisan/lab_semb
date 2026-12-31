@@ -13,7 +13,7 @@ O HTTPS protege as senhas e é exigido pelo navegador para gravar placas por USB
 
 ## Turma e alunos
 
-Em **Turmas**, crie a turma e cole a lista de nomes, um por linha. O lab_IoT cria os usuários e as senhas provisórias, que podem ser impressas. Cada aluno escolhe a própria senha no primeiro acesso. Se alguém esquecer, use **Nova senha**.
+Em **Turmas**, crie a turma e cole a lista de nomes, um por linha. O Lab IoT cria os usuários e as senhas provisórias, que podem ser impressas. Cada aluno escolhe a própria senha no primeiro acesso. Se alguém esquecer, use **Nova senha**.
 
 Se o professor administrador esquecer a senha, execute no servidor `npm run senha -- USUARIO`.
 

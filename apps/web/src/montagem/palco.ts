@@ -20,6 +20,8 @@ export class Palco {
   readonly scene: Scene; readonly engine: Engine; readonly camera: ArcRotateCamera; readonly acervo: Acervo; readonly sombra: ShadowGenerator;
   /** Chamado antes de cada quadro. Devolve true se ainda há movimento. */
   aoAvancar: (dt: number) => boolean = () => false;
+  /** Movimento que não muda as sombras, como luzes e pulsos. */
+  aoAnimar: (dt: number) => boolean = () => false;
   aoDesenhar: () => void = () => {};
   girando = false;
   private quadros = 30; private observador: ResizeObserver; private nivel: number; private lentos = 0; private movendo = 0; private antes = 0;
@@ -57,6 +59,7 @@ export class Palco {
     const agora = performance.now(), dt = Math.min(0.05, this.engine.getDeltaTime() / 1000);
     if (this.girando) { this.camera.alpha += dt * 0.28; this.acordar(3); }
     if (this.aoAvancar(dt)) { this.sombrear(); this.acordar(3); }
+    if (this.aoAnimar(dt)) this.acordar(1);
     if (this.quadros <= 0) { this.antes = 0; return; }
     this.quadros--;
     // Em computadores lentos, a imagem perde nitidez enquanto gira e volta ao normal parada.

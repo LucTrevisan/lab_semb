@@ -134,7 +134,7 @@ function esquematico(c: ConteudoProjeto, pcb: Pcb, nome: string, simbolos: Map<s
   });
   flags.forEach((r, i) => { const x = 10 * G + i * (rotulo + 4 * G), y = Math.floor((folha[2] - 20) / G) * G; corpo.push(usar(FLAG, `flag/${i}`, `#FLG${String(i + 1).padStart(2, '0')}`, FLAG, '', 'Rede alimentada por uma fonte do projeto', x, y, 0, ['1'], true), etiqueta(pcb.redes[r]!.nome, x, y, true, `flag/rot/${i}`)); });
   return `(kicad_sch (version 20231120) (generator "openlab") (generator_version "8.0") (uuid "${raiz}") (paper "${folha[0]}")
-  (title_block (title ${s(c.nome)}) (comment 1 "Gerado pelo lab_IoT"))
+  (title_block (title ${s(c.nome)}) (comment 1 "Gerado pelo Lab IoT"))
   (lib_symbols ${[...[...simbolos.values()].map((k) => textoSimbolo(k, 'openlab:')), textoFlag('openlab:')].join('\n  ')})
   ${corpo.join('\n  ')}
   (sheet_instances (path "/" (page "1"))))\n`;
@@ -168,7 +168,7 @@ function placaDeCircuito(c: ConteudoProjeto, pcb: Pcb, rotas: Rotas, nome: strin
   const semRede = (p: PecaPcb, q: PinoSim) => `unconnected-(${p.ref}-${q.nome.replace(/\//g, '{slash}')}-Pad${q.numero})`;
   const livres = [...new Set(pcb.pecas.flatMap((p, i) => p.pegada.ilhas.flatMap((k, j) => (dona.has(`${i}:${j}`) ? [] : [semRede(p, simbolos.get(p.pegada.nome)!.pinos.find((z) => z.numero === numeroDaIlha(p.pegada, k))!)]))))];
   return `(kicad_pcb (version 20240108) (generator "openlab") (generator_version "8.0") (general (thickness 1.6) (legacy_teardrops no)) (paper "A3")
-  (title_block (title ${s(c.nome)}) (comment 1 "Gerado pelo lab_IoT"))
+  (title_block (title ${s(c.nome)}) (comment 1 "Gerado pelo Lab IoT"))
   (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (34 "B.Paste" user) (35 "F.Paste" user) (36 "B.SilkS" user "B.Silkscreen") (37 "F.SilkS" user "F.Silkscreen") (38 "B.Mask" user) (39 "F.Mask" user) (40 "Dwgs.User" user "User.Drawings") (41 "Cmts.User" user "User.Comments") (44 "Edge.Cuts" user) (45 "Margin" user) (46 "B.CrtYd" user "B.Courtyard") (47 "F.CrtYd" user "F.Courtyard") (48 "B.Fab" user) (49 "F.Fab" user))
   (setup (pad_to_mask_clearance 0.05) (allow_soldermask_bridges_in_footprints no) (aux_axis_origin ${n(o)} ${n(o + pcb.altura)}) (grid_origin ${n(o)} ${n(o)}))
   (net 0 "")
@@ -219,7 +219,7 @@ export function projetoKicad(c: ConteudoProjeto, pcb: Pcb, rotas: Rotas): { nome
 }
 function leiaMe(c: ConteudoProjeto, pcb: Pcb, nome: string): string {
   return [
-    c.nome, '', `Abra ${nome}.kicad_pro no KiCad 8 ou mais novo. O esquema e a placa foram derivados das ligações do projeto no lab_IoT.`, '',
+    c.nome, '', `Abra ${nome}.kicad_pro no KiCad 8 ou mais novo. O esquema e a placa foram derivados das ligações do projeto no Lab IoT.`, '',
     `Placa de ${pcb.largura} x ${pcb.altura} mm, ${pcb.camadas === 1 ? 'cobre só na face de baixo' : 'cobre nas duas faces'}.`,
     `Trilhas de sinal com ${pcb.trilha} mm e de alimentação com ${pcb.trilhaLarga} mm.`.replace(/\./g, (m, i: number, t: string) => (/\d/.test(t[i + 1] ?? '') ? ',' : m)), '',
     ehEscudo(pcb.placa) ? `A placa encaixa sobre o ${pcb.placa.nome}, por barras de pinos.` : `${pcb.placa.nome}: encaixada em duas barras de soquete fêmea.`,

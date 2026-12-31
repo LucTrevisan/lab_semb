@@ -92,6 +92,8 @@ class Montador {
   private dono = new Map<string, number>();
   private ocupados = new Set<string>();
   private bloqueados = new Set<string>();
+  /** Furos livres, mas encostados no corpo de peças, e em quantas: o jumper entra apertado. */
+  private apertados = new Map<string, number>();
   private corpos: { x: number; y: number; w: number; h: number }[] = [];
   private pecas: PecaMontada[] = [];
   private fios: FioMontado[] = [];
@@ -128,6 +130,7 @@ class Montador {
     return r;
   }
   private aberto(f: Furo) { const k = chaveFuro(f); return !this.ocupados.has(k) && !this.bloqueados.has(k); }
+  private aperto(e: Extremo) { const n = e.furo ? this.apertados.get(chaveFuro(e.furo)) ?? 0 : 0; return n > 1 ? 9 : n * 3; }
   private vagas(tira: string) { return this.porTira.get(tira)!.filter((f) => this.aberto(f)); }
 
   executar(): Montagem {
@@ -212,6 +215,7 @@ class Montador {
   private fixar(item: string, pernas: Perna[], corpo: { x: number; y: number; w: number; h: number }, redondo: boolean) {
     for (const p of pernas) if (p.furo) { this.ocupados.add(chaveFuro(p.furo)); this.dono.set(tiraDe(p.furo), this.rede(item, p.pino)); }
     for (const f of this.cobertos(corpo, redondo)) if (!this.ocupados.has(chaveFuro(f))) this.bloqueados.add(chaveFuro(f));
+    for (const f of this.cobertos({ x: corpo.x - 0.9, y: corpo.y - 0.9, w: corpo.w + 1.8, h: corpo.h + 1.8 }, redondo)) this.apertados.set(chaveFuro(f), (this.apertados.get(chaveFuro(f)) ?? 0) + 1);
     this.corpos.push(corpo);
   }
 
@@ -250,6 +254,11 @@ class Montador {
     }
     // Toda tira ligada a algo precisa de um furo livre para o fio.
     for (const [t, usados] of usos) if ((this.dono.get(t) ?? novas.get(t) ?? -1) >= 0 && this.vagas(t).length - usados < 1) return null;
+    // Melhor ainda se esse furo não ficar colado ao corpo: ali o jumper não teria por onde sair.
+    if (corpo) {
+      const minhas = new Set(pernas.map((p) => chaveFuro(p.furo))), folgado = (f: Furo) => { const { x, y } = xy(f); return x < corpo.x - 0.6 || x > corpo.x + corpo.w + 0.6 || y < corpo.y - 0.6 || y > corpo.y + corpo.h + 0.6; };
+      for (const t of usos.keys()) if (!novas.has(t) && (this.dono.get(t) ?? -1) >= 0 && !this.vagas(t).some((f) => folgado(f) && !minhas.has(chaveFuro(f)))) custo += 5;
+    }
     return custo;
   }
 
@@ -387,7 +396,7 @@ class Montador {
         const daTrilha = ehTrilha(e);
         for (const { y, p, t, extra } of alvos) {
           // Uma trilha nova custa um fio a mais, mas encurta os próximos.
-          let d = dist(e, p) + extra + (trilhas && !daTrilha && !t ? 40 : 0);
+          let d = dist(e, p) + this.aperto(e) + this.aperto(p) + extra + (trilhas && !daTrilha && !t ? 40 : 0);
           if (melhor && d >= melhor.d) continue;
           if (this.sobreAPlaca(e, p)) d += 14;
           if (!melhor || d < melhor.d) melhor = { d, de: e, x, para: p, y };

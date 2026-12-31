@@ -1,4 +1,4 @@
-# lab_IoT: arquitetura
+# Lab IoT: arquitetura
 
 Plataforma educacional livre (AGPL-3.0) de eletrônica, IoT e robótica, para instalação local em laboratórios do SENAI.
 
@@ -59,7 +59,7 @@ dados/              Banco SQLite (criado na primeira execução)
 | Sólidos do gabinete | manifold-3d | Apache-2.0 | Gera superfícies fechadas no navegador |
 | Letras do gabinete | opentype.js e Archivo | MIT e OFL-1.1 | Transforma o texto em contornos |
 | Placa de circuito | KiCad (programa à parte) | GPL-3.0 | Faz ERC, DRC e Gerber. É executado, e não incorporado |
-| Compilação | arduino-cli | GPL-3.0 | Chamado como processo separado. Não é distribuído com o lab_IoT |
+| Compilação | arduino-cli | GPL-3.0 | Chamado como processo separado. Não é distribuído com o Lab IoT |
 | Gravação de ESP32 pelo navegador | esptool-js | Apache-2.0 | Mantido pela Espressif |
 | PDF | pdf-lib | MIT | Gera o arquivo no navegador |
 | DOCX e PPTX | Escritos pelo próprio projeto | AGPL-3.0 | As bibliotecas avaliadas traziam vulnerabilidades graves |
@@ -82,6 +82,14 @@ dados/              Banco SQLite (criado na primeira execução)
 **Protoboard e 3D mostram a mesma montagem.** O núcleo calcula furos e fios a partir das redes, e uma conferência independente compara o resultado com as ligações. O projeto guarda só os furos que o usuário escolheu.
 
 **Os modelos 3D são gerados por código.** Em `apps/web/src/montagem`, `estudio.ts` traz luz, materiais e formas, `pecinhas.ts` as partes comuns (chips, conectores, solda), e `placas.ts` e `componentes.ts` o desenho de cada peça. Texturas e reflexos são calculados na hora, sem imagens de terceiros. Uma peça nova usa o desenho da sua `forma`, e um módulo ou uma placa sem desenho próprio aparece com um genérico, sem arquivo adicional. As figuras da biblioteca e do carrossel são fotos desses modelos, feitas por `npm run figuras`. A montagem pode ser baixada em GLB.
+
+**PCB, gabinete e simulação usam os mesmos modelos 3D.** `placa3d.ts` monta a placa de circuito com as peças do catálogo, e as abas PCB e Gabinete a compartilham. `vivo.ts` anima a montagem na aba Simulação.
+
+**Os fios em 3D contornam as peças.** `rota.ts` guarda o espaço ocupado em cubos pequenos e escolhe, entre curvas candidatas, a de menor custo sem contato. `npm run e2e` confere por raio, em todos os projetos prontos, que nenhum fio atravessa uma peça.
+
+**Os pulsos nos fios vêm da simulação.** `fluxos.ts` usa o nível, o PWM e o sentido de cada GPIO. A conversa de dados aparece só quando o simulador conta um novo acesso à peça (`acessos`).
+
+**O tema claro ou escuro é aplicado antes da primeira pintura.** `public/tema.js` lê a escolha guardada no navegador ou a preferência do sistema. As cores ficam em `estilo.css`. Desenhos técnicos e documentos continuam em papel branco nos dois temas.
 
 **A verificação calcula, não reconhece padrões.** Ela resolve a rede resistiva no pior caso. Regras, limites e o que fica de fora estão em [VERIFICACAO.md](VERIFICACAO.md).
 

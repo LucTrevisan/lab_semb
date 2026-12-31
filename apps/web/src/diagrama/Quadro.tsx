@@ -60,7 +60,7 @@ export function Quadro({ ref, rotulo, limites, chave, children, aoPressionar, ao
   }), [vista]);
 
   return (
-    <div className="relative h-[34rem] overflow-hidden rounded border border-linha bg-white">
+    <div className="papel relative h-[34rem] overflow-hidden rounded border border-linha bg-caixa">
       <svg ref={svg} role="group" aria-label={rotulo} className="size-full touch-none select-none"
         onPointerDown={(e) => {
           if (e.button !== 0) return;

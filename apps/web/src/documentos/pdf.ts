@@ -13,7 +13,7 @@ export async function gerarPdf(d: Documento, imagens: Imagens): Promise<Uint8Arr
   const normal = await pdf.embedFont(StandardFonts.Helvetica), negrito = await pdf.embedFont(StandardFonts.HelveticaBold), mono = await pdf.embedFont(StandardFonts.Courier);
   const conhecidos = new Set(normal.getCharacterSet());
   const limpar = (t: string) => [...t.normalize('NFC')].map((c) => TROCAS[c] ?? (c === '\n' || conhecidos.has(c.codePointAt(0)!) ? c : '?')).join('');
-  pdf.setTitle(`${d.titulo}: ${d.projeto}`); pdf.setLanguage('pt-BR'); pdf.setCreator('lab_IoT');
+  pdf.setTitle(`${d.titulo}: ${d.projeto}`); pdf.setLanguage('pt-BR'); pdf.setCreator('Lab IoT');
   let pagina: PDFPage = pdf.addPage([W, H]), y = H - MARGEM;
   const nova = () => { pagina = pdf.addPage([W, H]); y = H - MARGEM; };
   const garantir = (h: number) => { if (y - h < BASE) nova(); };

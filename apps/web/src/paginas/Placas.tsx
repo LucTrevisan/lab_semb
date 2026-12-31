@@ -15,7 +15,7 @@ export function Placas() {
   const { placas } = useCatalogo();
   return (
     <div className="max-w-6xl">
-      <title>Placas - lab_IoT</title>
+      <title>Placas - Lab IoT</title>
       <h1>Placas</h1>
       <div className="painel mt-6 overflow-x-auto">
         <table className="w-full min-w-3xl text-left">
@@ -53,7 +53,7 @@ export function DetalhePlaca() {
   if (!p) return <NaoEncontrada />;
   return (
     <div className="max-w-[100rem]">
-      <title>{`${p.nome} - lab_IoT`}</title>
+      <title>{`${p.nome} - Lab IoT`}</title>
       <Voltar para="/placas">Placas</Voltar>
       <h1>{p.nome}</h1>
       <p className="mt-2 max-w-prose">{p.resumo}</p>

@@ -111,12 +111,12 @@ export function AbaLigacoes({ conteudo: c, alterar, desfazer }: PropsAba) {
         </div>}
       </div>
       {problemas.length > 0 && (
-        <ul role="alert" className="mb-3 space-y-1 rounded border border-fio-positivo bg-white p-3">
-          {problemas.map((r) => <li key={r.ligacoes[0]} className="flex gap-2"><TriangleAlert size={18} className="mt-0.5 shrink-0 text-fio-positivo" aria-hidden /><span>{r.problema} <span className="text-grafite">Pinos: {r.pontas.map((p) => nomePonta(c, catalogo, p)).join(', ')}.</span></span></li>)}
+        <ul role="alert" className="mb-3 space-y-1 rounded border border-erro bg-caixa p-3">
+          {problemas.map((r) => <li key={r.ligacoes[0]} className="flex gap-2"><TriangleAlert size={18} className="mt-0.5 shrink-0 text-erro" aria-hidden /><span>{r.problema} <span className="text-grafite">Pinos: {r.pontas.map((p) => nomePonta(c, catalogo, p)).join(', ')}.</span></span></li>)}
         </ul>
       )}
       {elementos.length === 0
-        ? <p className="rounded border border-linha bg-white p-5">Escolha a placa e as peças na etapa <Link className="link" to="../componentes" relative="path">Componentes</Link> para começar a ligar.</p>
+        ? <p className="rounded border border-linha bg-caixa p-5">Escolha a placa e as peças na etapa <Link className="link" to="../componentes" relative="path">Componentes</Link> para começar a ligar.</p>
         : fisica ? <MontagemFisica {...{ conteudo: c, alterar, desfazer, selecao }} modo={vista} aoSelecionar={setSelecao}>{lateral}</MontagemFisica> : (
           <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_16rem] 2xl:grid-cols-[minmax(0,1fr)_20rem]">
             <div className="min-w-0">
@@ -171,7 +171,7 @@ function FormLigacao({ conteudo, inicial, botao, aoSalvar }: { conteudo: Conteud
   return (
     <form onSubmit={(e: FormEvent) => { e.preventDefault(); setErro(aoSalvar(de, para) ?? ''); }}>
       {campo('Origem', de, setDe)}{campo('Destino', para, setPara)}
-      {erro && <p role="alert" className="mt-2 text-fio-positivo">{erro}</p>}
+      {erro && <p role="alert" className="mt-2 text-erro">{erro}</p>}
       <button className="botao mt-3" disabled={!de.pino || !para.pino || igual}>{botao}</button>
     </form>
   );

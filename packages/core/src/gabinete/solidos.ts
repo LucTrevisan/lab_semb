@@ -36,7 +36,7 @@ export function paraScad(s: Solido, letras: Letras, recuo = ''): string {
 /** STL binário, em milímetros. */
 export function stlBinario(vertices: ArrayLike<number>, triangulos: ArrayLike<number>, porVertice = 3): Uint8Array<ArrayBuffer> {
   const total = triangulos.length / 3, b = new DataView(new ArrayBuffer(84 + total * 50)), v = (i: number, k: number) => vertices[triangulos[i]! * porVertice + k]!;
-  [...'lab_IoT, medidas em mm'].forEach((c, i) => b.setUint8(i, c.charCodeAt(0)));
+  [...'Lab IoT, medidas em mm'].forEach((c, i) => b.setUint8(i, c.charCodeAt(0)));
   b.setUint32(80, total, true);
   for (let t = 0; t < total; t++) {
     const o = 84 + t * 50, i = t * 3, a = [0, 1, 2].map((k) => v(i + 1, k) - v(i, k)), c = [0, 1, 2].map((k) => v(i + 2, k) - v(i, k));

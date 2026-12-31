@@ -13,7 +13,7 @@ export function Conta() {
   if (!usuario) return <NaoEncontrada />;
   return (
     <div className="max-w-4xl">
-      <title>Minha conta - lab_IoT</title>
+      <title>Minha conta - Lab IoT</title>
       <h1>{usuario.nome}</h1>
       <p className="mt-1 text-grafite">Usuário {usuario.login}, {usuario.papel === 'aluno' ? 'aluno' : usuario.admin ? 'professor e administrador deste servidor' : 'professor'}.</p>
       <section className="painel mt-6"><h2>Trocar a senha</h2><FormSenha botao="Trocar senha" aoTrocar={() => avisar({ texto: 'Senha trocada. As outras sessões foram encerradas.' })} /></section>

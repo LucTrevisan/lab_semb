@@ -19,7 +19,7 @@ export function ProvedorCatalogo({ children }: { children: ReactNode }) {
   useEffect(carregar, [carregar]);
   if (erro) return (
     <main className="mx-auto mt-24 max-w-md p-6">
-      <h1>O lab_IoT não carregou</h1>
+      <h1>O Lab IoT não carregou</h1>
       <p className="my-4">{erro}</p>
       <button type="button" className="botao botao-principal" onClick={carregar}>Tentar de novo</button>
     </main>
@@ -52,7 +52,7 @@ export function ProvedorAvisos({ children }: { children: ReactNode }) {
       {children}
       <div role="status" className="pointer-events-none fixed print:hidden inset-x-4 bottom-4 z-50 flex justify-center">
         {aviso && (
-          <div key={aviso.id} className="pointer-events-auto flex max-w-xl items-center gap-4 rounded-md bg-tinta px-4 py-2 text-white shadow-lg">
+          <div key={aviso.id} className="pointer-events-auto flex max-w-xl items-center gap-4 rounded-md border border-white/20 bg-marinho px-4 py-2 text-white shadow-lg">
             {aviso.erro ? <CircleAlert size={20} className="shrink-0 text-multimetro" aria-label="Erro" /> : <CircleCheck size={20} className="shrink-0 text-ciano" aria-hidden />}
             <span className="max-h-40 overflow-auto whitespace-pre-wrap">{aviso.texto}</span>
             {aviso.acao && <button type="button" className="min-h-10 font-semibold text-ciano underline underline-offset-4" onClick={() => { aviso.acao!.executar(); setAviso(null); }}>{aviso.acao.rotulo}</button>}

@@ -82,7 +82,7 @@ export function textosGerados(c: ConteudoProjeto, cat: BaseCatalogo): Record<Cha
     desafio: `Projete, monte, programe e teste um dispositivo que atenda aos requisitos abaixo${a.placa ? `, usando ${placa} como controlador` : ''}.`,
     requisitos: req.join('\n'),
     restricoes: linhas([a.placa && `Usar ${placa}`, 'Usar somente os materiais disponíveis no laboratório', 'Montar em protoboard, sem solda', 'Energizar só depois da revisão do professor']),
-    entregaveis: linhas(['Projeto no lab_IoT, com ligações sem erros na verificação', 'Código que compila e atende aos requisitos', 'Protótipo montado e funcionando', 'Relatório técnico com o resultado dos testes']),
+    entregaveis: linhas(['Projeto no Lab IoT, com ligações sem erros na verificação', 'Código que compila e atende aos requisitos', 'Protótipo montado e funcionando', 'Relatório técnico com o resultado dos testes']),
     introducao: descricao,
     funcionamento: regras.length ? `O programa lê as entradas a cada ${(c.logica.intervaloMs / 1000).toLocaleString('pt-BR')} s e segue estas regras:\n${regras.map((r) => `${r}.`).join('\n')}${c.logica.mqtt ? '\nOs dados também são enviados por MQTT.' : ''}` : '',
     resultados: testados.length ? `Dos ${req.length} requisitos, ${testados.length} ${testados.length === 1 ? 'foi testado' : 'foram testados'}: ${quantos('sim')} ${quantos('sim') === 1 ? 'atende' : 'atendem'}, ${quantos('parcial')} em parte e ${quantos('nao')} não ${quantos('nao') === 1 ? 'atende' : 'atendem'}.` : '',

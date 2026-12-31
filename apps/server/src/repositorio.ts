@@ -56,7 +56,7 @@ export class RepositorioProjetos {
 
   private migrar(caminho: string) {
     const { user_version: versao } = this.db.prepare('PRAGMA user_version').get() as { user_version: number };
-    if (versao > MIGRACOES.length) throw new Error('Este banco de dados foi criado por uma versão mais nova do lab_IoT. Atualize o programa.');
+    if (versao > MIGRACOES.length) throw new Error('Este banco de dados foi criado por uma versão mais nova do Lab IoT. Atualize o programa.');
     if (versao < MIGRACOES.length) {
       const temDados = this.db.prepare('SELECT 1 FROM projetos LIMIT 1').get();
       const copia = `${caminho}.antes-da-versao-${versao + 1}`;

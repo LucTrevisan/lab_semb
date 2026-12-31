@@ -13,7 +13,7 @@ export type Criterio = z.infer<typeof Criterio>;
 export const Rubrica = z.array(Criterio).min(1, 'inclua um critério').max(20).refine((r) => new Set(r.map((c) => c.id)).size === r.length, 'há critérios com o mesmo id');
 export type Rubrica = z.infer<typeof Rubrica>;
 
-/** Textos que o lab_IoT propõe e a pessoa pode reescrever. Em "lista", cada linha é um item. */
+/** Textos que o Lab IoT propõe e a pessoa pode reescrever. Em "lista", cada linha é um item. */
 export const TEXTOS = {
   objetivos: { nome: 'Objetivos de aprendizagem', tipo: 'lista' }, competencias: { nome: 'Competências desenvolvidas', tipo: 'lista' },
   tempo: { nome: 'Tempo estimado', tipo: 'texto' }, procedimentos: { nome: 'Procedimentos', tipo: 'lista' },

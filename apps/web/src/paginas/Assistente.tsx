@@ -68,11 +68,11 @@ export function Assistente({ conteudo, alterar, desfazer }: PropsAba) {
         {modo === 'ia' && ia?.ativa && !ia.local && <p className="text-grafite">O pedido e os dados técnicos do projeto serão enviados a {ia.destino}. Autor e turma não são enviados.</p>}
         {ia?.ativa && ia.problema && <p>IA indisponível: {ia.problema}</p>}
         {ia && !ia.ativa && <p className="text-grafite">{DEMO ? 'A IA fica na versão instalada.' : 'Este servidor está sem IA.'} As peças citadas são reconhecidas pelo nome, e o funcionamento é definido na etapa Código.</p>}
-        {erro && <p role="alert" className="text-fio-positivo">{erro}</p>}
+        {erro && <p role="alert" className="text-erro">{erro}</p>}
       </div>
 
       {proposta && previa && (
-        <div role="region" aria-label="Proposta" className="mt-5 max-w-4xl space-y-4 rounded-md border border-mascara bg-white p-5">
+        <div role="region" aria-label="Proposta" className="mt-5 max-w-4xl space-y-4 rounded-md border border-mascara bg-caixa p-5">
           <p className="whitespace-pre-wrap">{proposta.p.explicacao}</p>
           {previa.aceitas.length > 0 && <div><h3>O que muda</h3><ul className="mt-1 divide-y divide-linha">{previa.aceitas.map((a, i) => <li key={i} className="py-1.5"><strong className="font-medium">{a.texto}</strong>{a.motivo && <span className="block text-grafite">{a.motivo}</span>}</li>)}</ul></div>}
           {previa.recusadas.length + proposta.p.descartadas.length > 0 && <div><h3>O que foi recusado</h3><ul className="mt-1 list-disc pl-5">{previa.recusadas.map((a, i) => <li key={i}>{a.texto}: {a.motivo}</li>)}{proposta.p.descartadas.map((d) => <li key={d}>Fora do formato: <code className="break-all">{d}</code></li>)}</ul></div>}

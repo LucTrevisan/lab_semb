@@ -30,7 +30,7 @@ export function PaginaAtividade() {
   const { atividade: a } = dado;
   return (
     <div className="max-w-6xl">
-      <title>{`${a.conteudo.titulo} - lab_IoT`}</title>
+      <title>{`${a.conteudo.titulo} - Lab IoT`}</title>
       {dado.trabalhos ? <VisaoProfessor {...{ a, recarregar }} trabalhos={dado.trabalhos} alunos={dado.alunos ?? []} /> : <VisaoAluno {...{ a, recarregar }} w={dado.trabalho ?? null} />}
     </div>
   );
@@ -157,14 +157,14 @@ export function NovaAtividade() {
   useEffect(() => { if (pedida) void abrir(pedida); }, [pedida]); // eslint-disable-line
   return (
     <div className="max-w-5xl">
-      <title>Nova atividade - lab_IoT</title>
+      <title>Nova atividade - Lab IoT</title>
       <Voltar para={`/turmas/${id}`}>Turma</Voltar><h1>Nova atividade</h1>
       {!c ? (pedida ? <p className="mt-4">Carregando…</p> :
         <form className="painel mt-6 max-w-2xl" onSubmit={(e) => { e.preventDefault(); void abrir(origem); }}>
           <label className="font-medium">Partir de<select className="campo mt-1 font-normal" value={origem} onChange={(e) => setOrigem(e.target.value)}><option value="">Uma atividade em branco</option>
             <optgroup label="Projetos prontos">{catalogo.modelos.map((m) => <option key={m.id} value={`modelo:${m.id}`}>{m.conteudo.nome}</option>)}</optgroup>
             {!!meus.dado?.length && <optgroup label="Meus projetos">{meus.dado.map((p) => <option key={p.id} value={`projeto:${p.id}`}>{p.nome}</option>)}</optgroup>}</select></label>
-          <p className="mt-2 text-grafite">De um projeto, o lab_IoT escreve o desafio, os requisitos, as restrições e a rubrica. Você revisa antes de publicar.</p>
+          <p className="mt-2 text-grafite">De um projeto, o Lab IoT escreve o desafio, os requisitos, as restrições e a rubrica. Você revisa antes de publicar.</p>
           <div className="mt-4 flex flex-wrap gap-2"><button className="botao botao-principal">Continuar</button><Link className="botao" to="/biblioteca">Escolher na biblioteca</Link></div>
         </form>
       ) : <FormAtividade inicial={c} publicacao={PADRAO} botao="Criar atividade" aoSalvar={async (conteudo, publicacao) => { const a = await escola.criarAtividade(id, { conteudo, publicacao }); navegar(`/atividades/${a.id}`, { replace: true }); }} />}
@@ -175,7 +175,7 @@ export function EditarAtividade() {
   const { id = '' } = useParams(), { dado, erro, recarregar } = useCarga(`editar-${id}`, () => escola.atividade(id)), navegar = useNavigate();
   return (
     <div className="max-w-5xl">
-      <title>Editar atividade - lab_IoT</title>
+      <title>Editar atividade - Lab IoT</title>
       <Voltar para={`/atividades/${id}`}>Atividade</Voltar><h1>Editar atividade</h1>
       {!dado ? <Estado erro={erro} recarregar={() => void recarregar()} /> : <FormAtividade inicial={dado.atividade.conteudo} publicacao={dado.atividade.publicacao} travarModo={!!dado.trabalhos?.length} botao="Salvar atividade" aoSalvar={async (conteudo, publicacao) => { await escola.editarAtividade(id, { conteudo, publicacao }); navegar(`/atividades/${id}`); }} />}
     </div>
@@ -228,13 +228,13 @@ export function Biblioteca() {
     let bruto: unknown;
     try { bruto = JSON.parse(await f.text()); } catch { bruto = null; }
     const r = ArquivoAtividade.safeParse(bruto);
-    if (!r.success) { avisar({ texto: `"${f.name}" não é uma atividade do lab_IoT. Escolha um arquivo .atividade.json.`, erro: true }); return; }
+    if (!r.success) { avisar({ texto: `"${f.name}" não é uma atividade do Lab IoT. Escolha um arquivo .atividade.json.`, erro: true }); return; }
     await fazer(() => escola.guardar(r.data.conteudo), 'Atividade importada para a biblioteca');
   }
   const ativas = turmas.dado?.turmas.filter((t) => !t.arquivada) ?? [], visiveis = dado?.filter((b) => contem(`${b.titulo} ${b.resumo} ${b.autor}`, busca)) ?? [];
   return (
     <div className="max-w-6xl">
-      <title>Biblioteca - lab_IoT</title>
+      <title>Biblioteca - Lab IoT</title>
       <Voltar para="/turmas">Turmas</Voltar>
       <div className="flex flex-wrap items-center justify-between gap-3"><div><h1>Biblioteca de atividades</h1><p className="text-grafite">Atividades prontas para reutilizar, comuns a todos os professores deste servidor.</p></div>
         <label className="botao cursor-pointer focus-within:ring-2"><Upload size={18} aria-hidden />Importar atividade<input type="file" accept=".json,application/json" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void importar(f); }} /></label></div>

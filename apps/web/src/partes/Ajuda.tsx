@@ -25,7 +25,7 @@ export function Ajuda({ ref, caminho }: { ref: Ref<HTMLDialogElement>; caminho: 
   const editor = /^\/(?:projetos|entregas)\/[^/]+(?:\/(\w+))?/.exec(caminho), t = editor ? ETAPAS[editor[1] ?? 'ideia'] ?? INICIO : TELAS.find(([r]) => r.test(caminho))?.[1] ?? INICIO;
   const atalhos = [...(editor ? [['Ctrl + Z', 'Desfazer'], ['Ctrl + Y', 'Refazer']] : []), ...(editor?.[1] === 'ligacoes' ? [['Delete', 'Remover a ligação selecionada'], ['Esc', 'Cancelar a ligação em andamento']] : []), ['?', 'Abrir esta ajuda'], ['Esc', 'Fechar janelas']];
   return (
-    <dialog ref={ref} aria-labelledby="titulo-ajuda" onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }} className="m-auto w-full max-w-lg rounded-md bg-folha text-tinta backdrop:bg-tinta/60">
+    <dialog ref={ref} aria-labelledby="titulo-ajuda" onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }} className="m-auto w-full max-w-lg rounded-md bg-folha text-tinta backdrop:bg-veu">
       <div className="p-6">
         <h2 id="titulo-ajuda" className="text-xl">Ajuda: {t.titulo}</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5">{t.passos.map((p) => <li key={p}>{p}</li>)}</ul>
