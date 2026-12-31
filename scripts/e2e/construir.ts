@@ -69,6 +69,13 @@ await passo('carrinho Wi-Fi: o celular abre a página da placa e dirige na pista
   const dir = await pagina.getByRole('button', { name: /direita/i }).boundingBox();
   await page.mouse.move(dir!.x + dir!.width / 2, dir!.y + dir!.height / 2); await page.mouse.down();
   await page.waitForFunction((r) => (window as any).pistaOpenLab.medir().pose.rumo > r + 0.4, parado.pose.rumo, { timeout: 15_000 }); await page.mouse.up();
+  // Com a trava, a seta continua valendo depois de solta. O quadrado para, e desmarcar também.
+  const trava = pagina.getByLabel('Continuar andando ao soltar'), z = async () => (await pista()).pose.z;
+  const firme = async (d: number) => { const a = await pista(); await page.waitForTimeout(1500); const b = await pista(); const anda = Math.hypot(b.pose.x - a.pose.x, b.pose.z - a.pose.z); assert(d ? anda > 0.05 : anda === 0, `andou ${anda}`); };
+  await botao('Voltar à partida').click(); await trava.check(); await pagina.getByRole('button', { name: 'Avançar' }).click(); await page.mouse.move(5, 5); await firme(1); await foto('pista-trava');
+  await pagina.getByRole('button', { name: 'Parar' }).click(); await page.waitForTimeout(800); await firme(0);
+  await pagina.getByRole('button', { name: 'Recuar' }).click(); await page.waitForTimeout(300); const antes = await z(); await page.waitForTimeout(800); assert(await z() < antes, 'recua travado');
+  await trava.uncheck(); await page.waitForTimeout(800); await firme(0);
   await botao('Ver de cima').click(); await page.waitForTimeout(900); await foto('pista-cima');
   await botao('Voltar à partida').click(); assert.equal((await pista()).pose.z, p0.pose.z);
   // Em telas menores o celular fica abaixo da pista e continua dirigindo, também pelo teclado.
